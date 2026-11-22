@@ -11,6 +11,7 @@ import time
 import urllib.error
 import urllib.request
 import urllib.parse
+from datetime import datetime, timedelta, timezone
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:3210"
 STAMP = str(int(time.time()))[-6:]
@@ -215,6 +216,43 @@ def main():
     status, again = alice.req("GET", "/api/play?mode=daily")
     check(status == 200 and again["status"] == "finished", "reopening daily returns finished summary")
 
+    print("\n[share pages]")
+    with urllib.request.urlopen(BASE + f"/share/{daily['runId']}") as response:
+        share_html = response.read().decode(errors="replace")
+    check(
+        response.status == 200 and alice_name in share_html and "175" in share_html,
+        "share page renders result anonymously",
+        str(response.status),
+    )
+    check("reference:" in share_html, "share page reveals round answers")
+    check("/play" in share_html, "share page links to today's dive")
+    try:
+        with urllib.request.urlopen(BASE + "/share/no_such_run_000") as response:
+            check(False, "unknown share id 404s", str(response.status))
+    except urllib.error.HTTPError as error:
+        check(error.code == 404, "unknown share id 404s", str(error.code))
+
+    print("\n[archive days]")
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    yesterday = (datetime.now(timezone.utc) - timedelta(days=1)).strftime("%Y-%m-%d")
+    with urllib.request.urlopen(BASE + f"/archive/{today}") as response:
+        today_html = response.read().decode(errors="replace")
+    check(response.status == 200 and "Sealed" in today_html, "today's day page seals prompts", str(response.status))
+    check("reference:" not in today_html, "today's day page hides answers")
+    with urllib.request.urlopen(BASE + f"/archive/{yesterday}") as response:
+        recap_html = response.read().decode(errors="replace")
+    check(
+        response.status == 200 and "reference:" in recap_html and "The seven prompts" in recap_html,
+        "past day page reveals prompts",
+        str(response.status),
+    )
+    for bad_day in ("2025-12-31", "2099-01-01", "not-a-day"):
+        try:
+            with urllib.request.urlopen(BASE + f"/archive/{bad_day}") as response:
+                check(False, f"archive rejects {bad_day}", str(response.status))
+        except urllib.error.HTTPError as error:
+            check(error.code == 404, f"archive rejects {bad_day}", str(error.code))
+
     status, data = alice.req("GET", "/api/leaderboard")
     alice_entry = next((entry for entry in data["entries"] if entry["username"] == alice_name), None)
     check(status == 200 and alice_entry is not None, "leaderboard shows alice")
@@ -341,7 +379,9 @@ def main():
     check(response.status == 200 and "Follow" not in anon_profile_html, "anonymous profile hides follow button")
 
     print("\n[rate limiting]")
-    fake_ip_headers = {"X-Forwarded-For": "203.0.113.77"}
+    # Use a fresh documentation IP per run so a long-lived dev server does
+    # not retain the previous run's in-memory rate-limit bucket.
+    fake_ip_headers = {"X-Forwarded-For": f"203.0.113.{int(STAMP) % 250 + 1}"}
     limit_client = Client()
     codes = []
     for i in range(6):

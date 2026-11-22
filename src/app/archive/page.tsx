@@ -15,8 +15,8 @@ export default async function ArchivePage() {
       <span className="mono text-xs tracking-[0.2em] text-muted uppercase">Every descent</span>
       <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Archive</h1>
       <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">
-        Past daily dives and the scores they produced. Prompts stay hidden until you have played the
-        day — but the boards are public.
+        Past daily dives, their prompts and how the field answered. Today&apos;s prompts stay sealed
+        until the day ends.
       </p>
 
       <div className="panel mt-8 overflow-hidden">
@@ -27,7 +27,7 @@ export default async function ArchivePage() {
             {days.map((day) => (
               <Link
                 key={day.day}
-                href={`/leaderboard?day=${day.day}`}
+                href={`/archive/${day.day}`}
                 className="flex items-center gap-4 px-5 py-4 transition-colors hover:bg-white/[0.03]"
               >
                 <div className="w-16 shrink-0">
@@ -37,13 +37,14 @@ export default async function ArchivePage() {
                   <p className="text-sm">
                     {day.day}
                     {day.day === today ? <span className="ml-2 text-[10px] text-mint uppercase">today</span> : null}
+                    {day.day < today ? <span className="ml-2 text-[10px] text-lilac uppercase">recap</span> : null}
                   </p>
                   <p className="mt-0.5 text-xs text-muted">
                     {day.players} finisher{day.players === 1 ? "" : "s"}
                     {day.topScore !== null ? ` · top ${day.topScore}/${MAX_SCORE}` : ""}
                   </p>
                 </div>
-                <span className="text-xs text-muted">Board →</span>
+                <span className="text-xs text-muted">Recap →</span>
               </Link>
             ))}
           </div>

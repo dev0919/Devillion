@@ -230,6 +230,7 @@ async function main() {
   await shot("05-play-summary");
   const summary = await text("document.body.innerText");
   if (!summary.includes("/ 175")) problems.push("play: summary max score missing");
+  if (!summary.includes("Share link")) problems.push("play: share link button missing");
   await step("06-leaderboard", "/leaderboard");
   await step("07-friends", "/friends");
   await step("08-rooms", "/rooms");
@@ -237,6 +238,22 @@ async function main() {
   await step("10-archive", "/archive");
   await step("11-unlimited", "/unlimited");
   await step("14-profile", `/users/${username}`);
+
+  // Share page for the finished daily run.
+  const playState = await (
+    await fetch(`${BASE}/api/play?mode=daily`, { headers: { cookie: `dv_session=${token}` } })
+  ).json();
+  const shareBody = await step("15-share", `/share/${playState.summary.runId}`);
+  if (!shareBody.includes(username) || !shareBody.includes("reference:")) {
+    problems.push("share: result or references missing");
+  }
+
+  // Archive day pages: today is sealed, yesterday is revealed.
+  const dayKey = (offset) => new Date(Date.now() + offset * 86_400_000).toISOString().slice(0, 10);
+  const sealedBody = await step("16-archive-today", `/archive/${dayKey(0)}`);
+  if (!sealedBody.includes("Sealed")) problems.push("archive today: sealed notice missing");
+  const recapBody = await step("17-archive-recap", `/archive/${dayKey(-1)}`);
+  if (!recapBody.includes("reference:")) problems.push("archive recap: references missing");
 
   // mobile pass
   await setViewport({ width: 390, height: 844, deviceScaleFactor: 3, mobile: true });

@@ -32,13 +32,17 @@ Built with Next.js 16 (App Router), React 19, Tailwind 4, and SQLite through Nod
   clock expires or ~2.5 seconds after everyone has locked in.
 - **Public profiles** at `/users/<username>` show streak, best/average, and dive history, with a
   follow button for signed-in visitors.
+- **Share pages** at `/share/<runId>` turn a finished dive into a public result card with the
+  score grid, answer breakdown, and profile link.
+- **Archive recaps** at `/archive/<day>` reveal past prompts, rare references, most-matched answers,
+  and the day's leaderboard; the current day stays sealed against spoilers.
 
 ## Features
 
 - Username/password accounts with scrypt hashing, DB-backed sessions, and httpOnly cookies
 - Daily dive, unlimited mode, server-enforced timers, answer reveals with references
 - Global and friends leaderboards with per-round depth grids
-- Streaks, best/average scores, diving history, and a daily archive
+- Streaks, best/average scores, diving history, share pages, and daily archive recaps
 - Follow/unfollow with user search
 - Live rooms: create, join by five-character code, host start, synchronized rounds, final results
 - Fully server-side scoring — the answer bank never reaches the browser
@@ -79,8 +83,8 @@ node scripts/visual.mjs            # headless-Chrome screenshots of every page
 ```
 
 The smoke test exercises signup/login, the full daily run, scoring, leaderboard, follows, search,
-unlimited mode, live-room creation/join/start/seven rounds, authenticated page rendering, and
-anonymous redirects. Point it at another server with:
+unlimited mode, share pages, sealed and revealed archive recaps, live-room creation/join/start/seven
+rounds, authenticated page rendering, and anonymous redirects. Point it at another server with:
 
 ```bash
 python3 scripts/smoke.py http://127.0.0.1:3000
@@ -108,7 +112,8 @@ src/
     leaderboard/             global/friends boards, day navigation
     friends/                 follow management + search
     rooms/ rooms/[code]/     live room lobby, play, results
-    me/ archive/             profile stats and past days
+    me/ archive/             profile stats, archive list, and day recaps
+    share/[runId]/           public shareable result cards
     users/[username]/        public diver profiles
     login/ signup/           auth screens
     api/                     route handlers (auth, play, leaderboard, friends, users, rooms)
@@ -121,6 +126,7 @@ src/
     scoring.ts               normalization and tier matching
     daily.ts                 daily sets, run lifecycle, timers, summaries, streaks
     social.ts                leaderboards, follows, search, profile stats
+    share.ts                 public run cards and archive-day recaps
     rooms.ts                 room lifecycle and synchronized round advancement
     rate-limit.ts            in-memory fixed-window limiter (429 + Retry-After)
     api.ts                   JSON helpers

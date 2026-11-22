@@ -27,6 +27,7 @@ export function PlayClient({ mode }: { mode: Mode }) {
   const [summary, setSummary] = useState<DiveSummary | null>(null);
   const [remaining, setRemaining] = useState(ROUND_MS / 1000);
   const [copied, setCopied] = useState(false);
+  const [linkCopied, setLinkCopied] = useState(false);
 
   const deadlineRef = useRef(0);
   const busyRef = useRef(false);
@@ -187,6 +188,17 @@ export function PlayClient({ mode }: { mode: Mode }) {
     }
   }
 
+  async function copyLink() {
+    if (!summary) return;
+    try {
+      await navigator.clipboard.writeText(`${window.location.origin}/share/${summary.runId}`);
+      setLinkCopied(true);
+      window.setTimeout(() => setLinkCopied(false), 1800);
+    } catch {
+      setError("Clipboard unavailable. Copy the link from the address bar instead.");
+    }
+  }
+
   if (loading) {
     return (
       <div className="panel mx-auto mt-16 max-w-2xl animate-pulse p-10">
@@ -204,7 +216,9 @@ export function PlayClient({ mode }: { mode: Mode }) {
         summary={summary}
         mode={mode}
         copied={copied}
+        linkCopied={linkCopied}
         onCopy={copyShare}
+        onCopyLink={copyLink}
         onNewDive={() => void start()}
       />
     );
@@ -286,7 +300,9 @@ export function PlayClient({ mode }: { mode: Mode }) {
         summary={state.summary}
         mode={mode}
         copied={copied}
+        linkCopied={linkCopied}
         onCopy={copyShare}
+        onCopyLink={copyLink}
         onNewDive={() => void start()}
       />
     );
@@ -444,13 +460,17 @@ function SummaryView({
   summary,
   mode,
   copied,
+  linkCopied,
   onCopy,
+  onCopyLink,
   onNewDive,
 }: {
   summary: DiveSummary;
   mode: Mode;
   copied: boolean;
+  linkCopied: boolean;
   onCopy: () => void;
+  onCopyLink: () => void;
   onNewDive: () => void;
 }) {
   const grid = summary.rounds.map((round) => tierInfo(round.tier).square).join("");
@@ -512,6 +532,9 @@ function SummaryView({
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <button type="button" onClick={onCopy} className="btn btn-primary">
               {copied ? "Copied!" : "Copy result"}
+            </button>
+            <button type="button" onClick={onCopyLink} className="btn btn-ghost">
+              {linkCopied ? "Link copied!" : "Share link"}
             </button>
             <Link href="/leaderboard" className="btn btn-ghost">
               Leaderboard
