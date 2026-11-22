@@ -122,9 +122,6 @@ function advance(code: string): void {
     const room = roomByCode(code);
     if (!room || room.status !== "playing" || room.round_started_at === null) return;
 
-    const players = db()
-      .prepare("SELECT COUNT(*) AS c FROM room_players WHERE code = ?")
-      .get(room.code) as { c: number };
     const elapsed = Date.now() - room.round_started_at;
     const expired = elapsed > ROUND_MS + GRACE_MS;
     const revealDone = room.advance_at !== null && Date.now() >= room.advance_at;

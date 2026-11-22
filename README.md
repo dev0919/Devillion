@@ -30,6 +30,8 @@ Built with Next.js 16 (App Router), React 19, Tailwind 4, and SQLite through Nod
 - **Friends** are one-way follows. The friends leaderboard includes you plus everyone you follow.
 - **Live rooms** run seven synchronized rounds for up to eight players. Rounds advance when the
   clock expires or ~2.5 seconds after everyone has locked in.
+- **Public profiles** at `/users/<username>` show streak, best/average, and dive history, with a
+  follow button for signed-in visitors.
 
 ## Features
 
@@ -60,6 +62,7 @@ the module behind its experimental flag history, so a current Node 24/26 release
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `DEVILION_DATA_DIR` | `./data` | Directory for `devillion.db` (use a persistent volume in production) |
+| `DEVILION_SITE_URL` | `http://localhost:3000` | Canonical origin used for Open Graph/social metadata |
 | `DEVILION_INSECURE_COOKIES` | unset | Set to `1` only for local HTTP smoke tests; never in production |
 
 ## Scripts
@@ -70,6 +73,9 @@ npm run build    # production build (Turbopack)
 npm start        # serve the production build
 npm run lint     # eslint
 npm run smoke    # end-to-end API + page smoke test (Python 3, server must be running)
+
+python3 scripts/validate-bank.py   # validate the prompt bank + smoke cheat sheet
+node scripts/visual.mjs            # headless-Chrome screenshots of every page
 ```
 
 The smoke test exercises signup/login, the full daily run, scoring, leaderboard, follows, search,
@@ -79,6 +85,18 @@ anonymous redirects. Point it at another server with:
 ```bash
 python3 scripts/smoke.py http://127.0.0.1:3000
 ```
+
+### Docker
+
+```bash
+docker build -t devillion .
+docker run -p 3000:3000 -v devillion-data:/data devillion
+```
+
+The image runs the Next.js standalone server on port 3000 and keeps the SQLite database in the
+`/data` volume. Behind a reverse proxy, forward `X-Forwarded-For` so the built-in rate limiter
+(5 signups/hour/IP, 10 logins per 15 min/IP, 60 searches/min, 10 rooms/hour/user) sees real
+client IPs.
 
 ## Architecture
 
@@ -91,20 +109,25 @@ src/
     friends/                 follow management + search
     rooms/ rooms/[code]/     live room lobby, play, results
     me/ archive/             profile stats and past days
+    users/[username]/        public diver profiles
     login/ signup/           auth screens
     api/                     route handlers (auth, play, leaderboard, friends, users, rooms)
-  components/                nav, auth form, play client, friends, rooms
+  components/                nav, auth form, play client, friends, rooms, follow button
   lib/
     db.ts                    node:sqlite connection + schema/migrations
     auth.ts                  scrypt passwords, sessions, cookies
     game-shared.ts           shared types, tiers, timers, share text
-    prompts/                 56-prompt bank (6 category files) + lookup
+    prompts/                 73-prompt bank (6 category files) + lookup
     scoring.ts               normalization and tier matching
     daily.ts                 daily sets, run lifecycle, timers, summaries, streaks
     social.ts                leaderboards, follows, search, profile stats
     rooms.ts                 room lifecycle and synchronized round advancement
+    rate-limit.ts            in-memory fixed-window limiter (429 + Retry-After)
     api.ts                   JSON helpers
 scripts/smoke.py             end-to-end test
+scripts/validate-bank.py    prompt bank + cheat-sheet validator
+scripts/visual.mjs           headless-Chrome screenshot pass
+Dockerfile                   standalone Next.js image (data volume at /data)
 ```
 
 ### Data model
@@ -132,8 +155,9 @@ keeps all players on the same round.
   single Node process (fine for a small game, not for horizontally scaled replicas).
 - Back up `devillion.db` (and its `-wal`/`-shm` files) with the SQLite backup API or by stopping
   the process.
-- There is no email verification, password reset, moderation, or per-IP rate limiting yet; add
-  these before opening a public instance to abuse.
+- There is no email verification, password reset, or moderation yet; add these before opening a
+  public instance to abuse. Basic rate limiting is built in (signups, logins, search, room
+  creation) but an abusive client with many IPs would still get through.
 
 ## Content
 

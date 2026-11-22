@@ -1,7 +1,13 @@
 import { createSession, createUser, findUserByName, validateCredentials } from "@/lib/auth";
 import { fail, json, readJson } from "@/lib/api";
+import { HOUR, limitRequest, tooManyRequests } from "@/lib/rate-limit";
 
 export async function POST(request: Request) {
+  const limit = limitRequest(request, "signup", 5, HOUR);
+  if (limit && !limit.ok) {
+    return tooManyRequests(limit.retryAfterSeconds, "Too many signups from this network. Try again later.");
+  }
+
   const body = await readJson<{ username?: string; password?: string }>(request);
   const parsed = validateCredentials(body?.username, body?.password);
   if (!parsed.ok) return fail(parsed.error);

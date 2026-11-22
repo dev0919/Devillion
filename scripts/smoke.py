@@ -10,6 +10,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+import urllib.parse
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:3210"
 STAMP = str(int(time.time()))[-6:]
@@ -70,7 +71,24 @@ RARE = {
     "Name a cybersecurity company.": "Recorded Future",
     "Name a privacy or anonymity tool.": "Whonix",
     "Name a famous security vulnerability.": "Stagefright",
-    "Name a password hashing scheme or authentication standard.": "FIDO2",
+    "Name a password hashing scheme or authentication standard.": "RADIUS",
+  "Name an esoteric programming language.": "Chicken",
+  "Name a concurrency primitive or model.": "RCU",
+  "Name a package manager or dependency manager.": "Paket",
+  "Name a functional programming language.": "Unison",
+  "Name a top-level domain.": ".wtf",
+  "Name a network protocol.": "Bitmessage",
+  "Name a messaging app or protocol.": "Session",
+  "Name a CPU instruction set architecture.": "Mill",
+  "Name a game console.": "Vectrex",
+  "Name a removable storage format.": "Orb",
+  "Name an AI image generation model.": "eDiff-I",
+  "Name a chatbot.": "SmarterChild",
+  "Name a machine learning library or framework.": "Lasagne",
+  "Name a tech conference.": "Le Web",
+  "Name a company that famously pivoted.": "Fujifilm",
+  "Name a password manager.": "Clipperz",
+  "Name a pioneer of cryptography or computer security.": "James Ellis",
 }
 
 checks = 0
@@ -307,6 +325,42 @@ def main():
         "room page renders for a member",
         str(response.status),
     )
+
+    print("\n[public profiles]")
+    with alice.opener.open(BASE + f"/users/{bob_name}") as response:
+        profile_html = response.read().decode(errors="replace")
+    check(response.status == 200 and bob_name in profile_html, "public profile renders for another user")
+    check("Follow" in profile_html or "Unfollow" in profile_html, "profile shows follow button")
+    try:
+        with alice.opener.open(BASE + "/users/no_such_diver_xyz") as response:
+            check(False, "unknown profile 404s", str(response.status))
+    except urllib.error.HTTPError as error:
+        check(error.code == 404, "unknown profile 404s", str(error.code))
+    with urllib.request.urlopen(BASE + f"/users/{urllib.parse.quote(alice_name)}") as response:
+        anon_profile_html = response.read().decode(errors="replace")
+    check(response.status == 200 and "Follow" not in anon_profile_html, "anonymous profile hides follow button")
+
+    print("\n[rate limiting]")
+    fake_ip_headers = {"X-Forwarded-For": "203.0.113.77"}
+    limit_client = Client()
+    codes = []
+    for i in range(6):
+        request = urllib.request.Request(
+            BASE + "/api/auth/signup",
+            data=json.dumps({"username": f"ratelimit_{STAMP}_{i}", "password": "devillion123"}).encode(),
+            headers={"Content-Type": "application/json", **fake_ip_headers},
+            method="POST",
+        )
+        try:
+            with limit_client.opener.open(request) as response:
+                codes.append(response.status)
+        except urllib.error.HTTPError as error:
+            codes.append(error.code)
+            retry_after = error.headers.get("Retry-After")
+            if error.code == 429:
+                check(retry_after is not None and retry_after.isdigit(), "429 carries Retry-After", str(retry_after))
+    check(codes[:5] == [201] * 5, "first five signups pass", str(codes))
+    check(codes[5] == 429, "sixth signup rate-limited", str(codes))
 
     print("\n[pages]")
     for path in ["/", "/login", "/signup", "/leaderboard", "/archive"]:

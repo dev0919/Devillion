@@ -2,6 +2,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { createRoom } from "@/lib/rooms";
 import { db } from "@/lib/db";
 import { errorMessage, fail, json } from "@/lib/api";
+import { HOUR, rateLimit, tooManyRequests } from "@/lib/rate-limit";
 
 export async function GET() {
   const user = await getCurrentUser();
@@ -31,6 +32,10 @@ export async function GET() {
 export async function POST() {
   const user = await getCurrentUser();
   if (!user) return fail("Sign in to host a room.", 401);
+
+  const limit = rateLimit(`room:${user.id}`, 10, HOUR);
+  if (!limit.ok) return tooManyRequests(limit.retryAfterSeconds, "Too many rooms created. Try again later.");
+
   try {
     const code = createRoom(user.id);
     return json({ code }, 201);

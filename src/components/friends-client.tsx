@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useEffect, useState } from "react";
 import type { FriendRow } from "@/lib/game-shared";
 
@@ -28,12 +30,12 @@ export function FriendsClient() {
 
   useEffect(() => {
     const trimmed = query.trim();
-    if (!trimmed) {
-      setResults(null);
-      return;
-    }
     const controller = new AbortController();
     const id = window.setTimeout(() => {
+      if (!trimmed) {
+        setResults(null);
+        return;
+      }
       fetch(`/api/users/search?q=${encodeURIComponent(trimmed)}`, {
         signal: controller.signal,
         cache: "no-store",
@@ -170,7 +172,9 @@ function DiverRow({ row, busy, onToggle }: { row: FriendRow; busy: boolean; onTo
         {row.username.slice(0, 1).toUpperCase()}
       </div>
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm">{row.username}</p>
+        <Link href={`/users/${row.username}`} className="truncate text-sm hover:text-mint">
+          {row.username}
+        </Link>
         <p className="mono mt-0.5 text-[11px] text-muted">
           {row.streak > 0 ? `${row.streak}d streak` : "no streak"}
           {row.bestScore !== null ? ` · best ${row.bestScore}` : ""}

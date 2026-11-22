@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   CATEGORY_LABELS,
@@ -15,6 +16,7 @@ import {
 } from "@/lib/game-shared";
 
 export function PlayClient({ mode }: { mode: Mode }) {
+  const router = useRouter();
   const [state, setState] = useState<PlayState | null>(null);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
@@ -44,7 +46,7 @@ export function PlayClient({ mode }: { mode: Mode }) {
     try {
       const response = await fetch(`/api/play?mode=${mode}`, { cache: "no-store" });
       if (response.status === 401) {
-        window.location.href = "/login";
+        router.push("/login");
         return;
       }
       const data = (await response.json()) as PlayState & { error?: string };
@@ -67,7 +69,7 @@ export function PlayClient({ mode }: { mode: Mode }) {
     } finally {
       setLoading(false);
     }
-  }, [mode]);
+  }, [mode, router]);
 
   useEffect(() => {
     void refresh();
@@ -123,7 +125,11 @@ export function PlayClient({ mode }: { mode: Mode }) {
       setBusy(false);
     }
   }
-  sendRef.current = send;
+
+  // Keep the latest send for the interval timer without re-subscribing.
+  useEffect(() => {
+    sendRef.current = send;
+  });
 
   useEffect(() => {
     const id = window.setInterval(() => {
@@ -147,7 +153,7 @@ export function PlayClient({ mode }: { mode: Mode }) {
         body: JSON.stringify({ mode }),
       });
       if (response.status === 401) {
-        window.location.href = "/login";
+        router.push("/login");
         return;
       }
       const data = (await response.json()) as PlayState & { error?: string };

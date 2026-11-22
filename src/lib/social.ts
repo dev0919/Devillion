@@ -72,6 +72,14 @@ export function unfollow(followerId: string, followeeId: string): void {
     .run(followerId, followeeId);
 }
 
+export function isFollowing(followerId: string | null, followeeId: string): boolean {
+  if (!followerId || followerId === followeeId) return false;
+  const row = db()
+    .prepare("SELECT 1 FROM follows WHERE follower_id = ? AND followee_id = ?")
+    .get(followerId, followeeId);
+  return Boolean(row);
+}
+
 export function friendRows(viewerId: string): FriendRow[] {
   const users = db()
     .prepare(

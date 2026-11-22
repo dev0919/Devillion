@@ -129,10 +129,13 @@ export default async function LeaderboardPage({ searchParams }: { searchParams: 
               >
                 <span className={`mono text-sm ${entry.rank <= 3 ? "text-mint" : "text-muted"}`}>{entry.rank}</span>
                 <div className="min-w-0">
-                  <p className={`truncate text-sm ${entry.isMe ? "font-semibold text-mint" : ""}`}>
+                  <Link
+                    href={`/users/${entry.username}`}
+                    className={`truncate text-sm hover:text-mint ${entry.isMe ? "font-semibold text-mint" : ""}`}
+                  >
                     {entry.username}
                     {entry.isMe ? <span className="ml-2 text-[10px] text-muted uppercase">you</span> : null}
-                  </p>
+                  </Link>
                   <p className="mono mt-0.5 text-xs tracking-[0.12em] sm:hidden">
                     {entry.grid.map((tier, i) => (
                       <span key={i} title={tierInfo(tier).name}>

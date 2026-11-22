@@ -2,10 +2,24 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { SiteNav } from "@/components/site-nav";
 
+const description =
+  "Seven tech questions a day. Twenty-five seconds each. The obvious answer scores nothing. Find the one-in-a-devillion answer.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.DEVILION_SITE_URL ?? "http://localhost:3000"),
   title: "Devillion — one in a devillion",
-  description:
-    "Seven tech questions a day. Twenty-five seconds each. The obvious answer scores nothing. Find the one-in-a-devillion answer.",
+  description,
+  openGraph: {
+    title: "Devillion — one in a devillion",
+    description,
+    siteName: "Devillion",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Devillion — one in a devillion",
+    description,
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

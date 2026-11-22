@@ -236,6 +236,7 @@ async function main() {
   await step("09-me", "/me");
   await step("10-archive", "/archive");
   await step("11-unlimited", "/unlimited");
+  await step("14-profile", `/users/${username}`);
 
   // mobile pass
   await setViewport({ width: 390, height: 844, deviceScaleFactor: 3, mobile: true });

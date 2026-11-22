@@ -123,7 +123,12 @@ export default async function Home() {
                   }`}
                 >
                   <span className="mono w-6 text-xs text-muted">{entry.rank}</span>
-                  <span className="min-w-0 flex-1 truncate text-sm">{entry.username}</span>
+                  <Link
+                    href={`/users/${entry.username}`}
+                    className="min-w-0 flex-1 truncate text-sm hover:text-mint"
+                  >
+                    {entry.username}
+                  </Link>
                   <span className="mono text-xs text-muted">{entry.grid.map((t) => TIERS[t]?.square).join("")}</span>
                   <span className="mono w-10 text-right text-sm font-semibold text-mint">{entry.score}</span>
                 </li>
