@@ -1,0 +1,34 @@
+export type AnswerSpec = {
+  /** Canonical spelling shown in reveals. */
+  value: string;
+  /** 0 = Surface (obvious), 5 = Devillion (one in a devillion). */
+  tier: number;
+  aliases: string[];
+};
+
+export type Prompt = {
+  id: string;
+  category: CategoryId;
+  text: string;
+  /** The rare exemplar shown after the round. */
+  reference: string;
+  answers: AnswerSpec[];
+};
+
+export const CATEGORIES = {
+  programming: "Programming",
+  internet: "Internet History",
+  hardware: "Hardware",
+  ai: "Artificial Intelligence",
+  startups: "Startups",
+  security: "Security",
+} as const;
+
+export type CategoryId = keyof typeof CATEGORIES;
+
+/** Build an answer: a(tier, canonical, ...aliases) */
+export function a(tier: number, ...values: string[]): AnswerSpec {
+  const [value, ...aliases] = values;
+  if (!value) throw new Error("Answer needs a value");
+  return { value, tier, aliases };
+}
