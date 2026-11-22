@@ -14,19 +14,19 @@ export async function SiteNav() {
   const user = await getCurrentUser();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line/80 bg-abyss/85 backdrop-blur-xl">
-      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3 sm:flex-nowrap sm:px-8">
-        <Link href="/" className="mono flex shrink-0 items-center gap-2 text-sm font-semibold tracking-[0.22em] text-ink">
-          <span className="inline-block h-2 w-2 rounded-full bg-mint shadow-[0_0_16px_rgba(93,242,179,0.9)]" />
-          DEVILION
+    <header className="sticky top-0 z-40 border-b border-line/80 bg-abyss/95">
+      <div className="mx-auto flex w-full max-w-6xl items-center gap-4 px-5 py-3 sm:px-8">
+        <Link href="/" className="mono flex shrink-0 items-center gap-2 text-sm font-bold tracking-[0.2em] text-ink">
+          <span className="inline-block h-2 w-2 bg-mint" />
+          DEVILLION
         </Link>
 
-        <nav className="order-3 -mx-1 flex w-full min-w-0 items-center gap-1 overflow-x-auto text-[13px] sm:order-2 sm:mx-0 sm:w-auto sm:flex-1 sm:text-sm">
+        <nav className="order-3 -mx-1 flex w-full min-w-0 items-center gap-1 overflow-x-auto text-[11px] sm:order-2 sm:mx-0 sm:w-auto sm:flex-1 sm:text-xs">
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="shrink-0 rounded-md px-2.5 py-1.5 text-muted transition-colors hover:bg-white/5 hover:text-ink"
+              className="shrink-0 border border-transparent px-2.5 py-1.5 text-muted transition-colors hover:border-line hover:bg-abyss-800 hover:text-mint"
             >
               {link.label}
             </Link>
@@ -38,7 +38,7 @@ export async function SiteNav() {
             <>
               <Link
                 href="/me"
-                className="mono rounded-md px-2 py-1.5 text-xs text-mint transition-colors hover:bg-white/5"
+                className="mono border border-line px-2 py-1.5 text-[11px] text-mint transition-colors hover:bg-abyss-800"
               >
                 @{user.username}
               </Link>

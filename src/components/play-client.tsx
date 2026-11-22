@@ -314,7 +314,7 @@ export function PlayClient({ mode }: { mode: Mode }) {
   const urgent = remaining <= 5;
 
   return (
-    <div className="mx-auto max-w-3xl">
+    <div className="game-shell">
       <div className="mb-4 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <span className="chip">{mode === "daily" ? `Daily #${state.diveNumber}` : "Unlimited"}</span>
@@ -343,14 +343,13 @@ export function PlayClient({ mode }: { mode: Mode }) {
         </div>
       </div>
 
-      <div className="panel overflow-hidden">
+      <div className="ocean-card overflow-hidden">
         <div className="h-1 w-full bg-white/5">
           <div
             className="h-full transition-[width] duration-200 ease-linear"
             style={{
               width: `${reveal ? 0 : pct}%`,
-              backgroundColor: urgent ? "#ff7a6b" : "#5df2b3",
-              boxShadow: urgent ? "0 0 14px rgba(255,122,107,0.7)" : "0 0 14px rgba(93,242,179,0.5)",
+              backgroundColor: urgent ? "#ff5d8f" : "#4de3ff",
             }}
           />
         </div>
@@ -368,7 +367,7 @@ export function PlayClient({ mode }: { mode: Mode }) {
             )}
           </div>
 
-          <h1 className="mono mt-6 text-balance text-2xl leading-snug sm:text-3xl">{prompt.text}</h1>
+           <h1 className="pixel-title mono mt-6 text-balance text-2xl leading-snug sm:text-3xl">{prompt.text}</h1>
 
           {reveal && tier ? (
             <div key={reveal.index} className="rise mt-8 rounded-2xl border p-6" style={{ borderColor: `${tier.color}55`, backgroundColor: `${tier.color}0f` }}>

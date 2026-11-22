@@ -12,16 +12,16 @@ export default async function Home() {
   const number = diveNumber(day);
 
   return (
-    <div className="flex flex-col gap-20">
-      <section className="relative overflow-hidden rounded-3xl border border-line/80 px-6 py-16 sm:px-12 sm:py-24">
+    <div className="flex flex-col gap-16">
+      <section className="game-shell relative overflow-hidden border-2 border-line bg-abyss-900 px-6 py-14 sm:px-12 sm:py-20">
         <div className="hero-grid pointer-events-none absolute inset-0 opacity-70" />
         <div className="relative mx-auto max-w-3xl text-center">
           <span className="chip mx-auto mb-6">
-            <span className="h-1.5 w-1.5 rounded-full bg-mint breathe" />
-            Dive #{number} is live
+            <span className="h-1.5 w-1.5 bg-mint breathe" />
+            DAILY DIVE #{number}
           </span>
-          <h1 className="text-balance text-5xl font-semibold tracking-tight sm:text-7xl">
-            One in a <span className="text-mint glow-mint">devillion</span>.
+          <h1 className="pixel-title text-balance text-5xl font-bold tracking-tight sm:text-7xl">
+            One in a <span className="text-mint glow-mint">devillion</span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-muted">
             Seven tech questions a day. Twenty-five seconds each. Everyone gets the same prompts.
@@ -42,7 +42,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="grid gap-4 sm:grid-cols-3">
+      <section className="game-shell grid gap-3 sm:grid-cols-3">
         {[
           {
             step: "01",
@@ -60,7 +60,7 @@ export default async function Home() {
             body: "Name the obvious thing and score zero. Reach the abyss and each answer is worth 25.",
           },
         ].map((item) => (
-          <div key={item.step} className="panel p-6">
+          <div key={item.step} className="ocean-card p-5">
             <span className="mono text-xs tracking-[0.2em] text-mint-dim">{item.step}</span>
             <h2 className="mt-3 text-lg font-semibold">{item.title}</h2>
             <p className="mt-2 text-sm leading-relaxed text-muted">{item.body}</p>
@@ -68,7 +68,7 @@ export default async function Home() {
         ))}
       </section>
 
-      <section className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr]">
+      <section className="game-shell grid gap-8 lg:grid-cols-[1fr_0.9fr]">
         <div>
           <span className="mono text-xs tracking-[0.2em] text-muted uppercase">The depth scale</span>
           <h2 className="mt-2 text-3xl font-semibold tracking-tight">How deep can you go?</h2>
@@ -80,7 +80,7 @@ export default async function Home() {
             {TIERS.map((tier) => (
               <div
                 key={tier.id}
-                className="flex items-center gap-4 rounded-xl border border-line/70 bg-white/[0.02] px-4 py-3"
+                className="flex items-center gap-4 border-b border-dashed border-line px-3 py-3"
               >
                 <span className="text-xl leading-none">{tier.square}</span>
                 <div className="min-w-0 flex-1">
@@ -97,7 +97,7 @@ export default async function Home() {
           </div>
         </div>
 
-        <div className="panel p-6 sm:p-7">
+        <div className="ocean-card p-5 sm:p-6">
           <div className="flex items-center justify-between gap-3">
             <div>
               <span className="mono text-xs tracking-[0.2em] text-muted uppercase">Today</span>
@@ -145,7 +145,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden rounded-3xl border border-mint/20 bg-gradient-to-br from-mint/[0.09] via-transparent to-lilac/[0.06] px-6 py-12 text-center sm:px-12">
+      <section className="game-shell relative overflow-hidden border-2 border-mint/30 bg-abyss-900 px-6 py-12 text-center sm:px-12">
         <h2 className="text-3xl font-semibold tracking-tight">Think you know tech?</h2>
         <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-muted">
           Prove it against the daily set, your friends, or a live room of up to eight people.

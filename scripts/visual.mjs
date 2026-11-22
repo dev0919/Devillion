@@ -222,15 +222,21 @@ async function main() {
     );
     if (index === 0) await shot("04-play-reveal");
     if (!revealed) problems.push(`play: reveal did not render on round ${index + 1}`);
-    const advanced = await waitFor("!!document.querySelector('#answer') || document.body.innerText.includes('Copy result')");
+    const advancedExpression = index === 6
+      ? "[...document.querySelectorAll('button')].some((button) => /copy result|share link/i.test(button.textContent ?? ''))"
+      : "!!document.querySelector('#answer')";
+    const advanced = await waitFor(advancedExpression, 15000);
     if (!advanced) problems.push(`play: round ${index + 1} did not advance`);
     shotIndex = index;
   }
   if (shotIndex !== 6) problems.push("play: did not reach seven rounds");
+  await sleep(2400);
+  await waitFor("[...document.querySelectorAll('button')].some((button) => /share link/i.test(button.textContent ?? ''))", 15000);
+  const settledSummary = await text("document.body.innerText");
+  const hasShareButton = await text("[...document.querySelectorAll('button')].some((button) => /share link/i.test(button.textContent ?? ''))");
   await shot("05-play-summary");
-  const summary = await text("document.body.innerText");
-  if (!summary.includes("/ 175")) problems.push("play: summary max score missing");
-  if (!summary.includes("Share link")) problems.push("play: share link button missing");
+  if (!settledSummary.includes("/ 175")) problems.push("play: summary max score missing");
+  if (!hasShareButton) problems.push("play: share link button missing");
   await step("06-leaderboard", "/leaderboard");
   await step("07-friends", "/friends");
   await step("08-rooms", "/rooms");
