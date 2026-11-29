@@ -1,4 +1,5 @@
 import "server-only";
+import { practicePromptIds } from "./daily";
 import { db } from "./db";
 import {
   GRACE_MS,
@@ -9,8 +10,8 @@ import {
   type RoomState,
   type RoomPlayerView,
 } from "./game-shared";
-import { getPrompt, PROMPTS } from "./prompts";
-import { scoreAnswer } from "./scoring";
+import { getPrompt } from "./prompts";
+import { scoreAnswer, suggestAnswer } from "./scoring";
 
 type RoomRow = {
   code: string;
@@ -43,20 +44,9 @@ function roomByCode(code: string): RoomRow | undefined {
     | undefined;
 }
 
-function shuffle<T>(items: T[]): T[] {
-  const copy = [...items];
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j]!, copy[i]!];
-  }
-  return copy;
-}
-
 export function createRoom(userId: string): string {
   const code = makeCode();
-  const ids = shuffle(PROMPTS)
-    .slice(0, ROUNDS_PER_DIVE)
-    .map((p) => p.id);
+  const ids = practicePromptIds();
   db()
     .prepare(
       `INSERT INTO rooms (code, host_id, status, round, prompt_ids, round_started_at, advance_at, created_at)
@@ -88,14 +78,22 @@ export function joinRoom(code: string, userId: string): void {
 export function leaveRoom(code: string, userId: string): void {
   const room = roomByCode(code);
   if (!room) return;
-  db().prepare("DELETE FROM room_players WHERE code = ? AND user_id = ?").run(room.code, userId);
+  const removed = db().prepare("DELETE FROM room_players WHERE code = ? AND user_id = ?").run(room.code, userId);
+  if (!removed.changes) return;
+
+  db().prepare("DELETE FROM room_answers WHERE code = ? AND user_id = ?").run(room.code, userId);
   const remaining = db()
     .prepare("SELECT user_id FROM room_players WHERE code = ? ORDER BY joined_at ASC")
     .all(room.code) as { user_id: string }[];
   if (remaining.length === 0) {
     db().prepare("DELETE FROM rooms WHERE code = ?").run(room.code);
-  } else if (room.host_id === userId) {
-    db().prepare("UPDATE rooms SET host_id = ? WHERE code = ?").run(remaining[0]!.user_id, room.code);
+  } else {
+    if (room.host_id === userId) {
+      db().prepare("UPDATE rooms SET host_id = ? WHERE code = ?").run(remaining[0]!.user_id, room.code);
+    }
+    if (room.status === "playing" && allAnswered(room.code, room.round, remaining.length)) {
+      db().prepare("UPDATE rooms SET advance_at = ? WHERE code = ? AND advance_at IS NULL").run(Date.now() + 2_500, room.code);
+    }
   }
 }
 
@@ -111,7 +109,8 @@ export function startRoom(code: string, userId: string): void {
 
 function allAnswered(code: string, round: number, players: number): boolean {
   const answered = db()
-    .prepare("SELECT COUNT(*) AS c FROM room_answers WHERE code = ? AND round = ?")
+    .prepare(`SELECT COUNT(*) AS c FROM room_answers a JOIN room_players p
+      ON p.code = a.code AND p.user_id = a.user_id WHERE a.code = ? AND a.round = ?`)
     .get(code, round) as { c: number };
   return answered.c >= players;
 }
@@ -143,9 +142,11 @@ function advance(code: string): void {
   }
 }
 
-export function submitRoomAnswer(code: string, userId: string, raw: string): void {
+export function submitRoomAnswer(code: string, userId: string, raw: string, round: number): { rejected: true; error: string; suggestion?: string; round: number } | void {
   const room = roomByCode(code);
   if (!room) throw new Error("Room not found.");
+  if (round <= room.round) return;
+  if (round !== room.round + 1) throw new Error("That round is not active.");
   if (room.status !== "playing" || room.round_started_at === null) throw new Error("The dive is not running.");
   const member = db()
     .prepare("SELECT 1 FROM room_players WHERE code = ? AND user_id = ?")
@@ -163,6 +164,9 @@ export function submitRoomAnswer(code: string, userId: string, raw: string): voi
   const scored = timedOut
     ? { tier: 0, points: 0, matched: false, canonical: cleaned || "No answer" }
     : scoreAnswer(prompt, cleaned);
+  if (!timedOut && !scored.matched && elapsed < ROUND_MS) {
+    return { rejected: true, error: "Not in this question’s answer list. Try another — the clock is still running.", suggestion: suggestAnswer(prompt, cleaned) ?? undefined, round: room.round + 1 };
+  }
 
   const inserted = db()
     .prepare(
@@ -183,7 +187,7 @@ export function submitRoomAnswer(code: string, userId: string, raw: string): voi
     .get(room.code) as { c: number };
   if (allAnswered(room.code, room.round, players.c)) {
     // Everyone is in: show the reveal for ~2.5s, then advance on the next poll.
-    db().prepare("UPDATE rooms SET advance_at = ? WHERE code = ?").run(Date.now() + 2_500, room.code);
+    db().prepare("UPDATE rooms SET advance_at = ? WHERE code = ? AND advance_at IS NULL").run(Date.now() + 2_500, room.code);
   }
 }
 
@@ -203,14 +207,15 @@ export function roomState(code: string, viewerId: string | null): RoomState | nu
   const answeredRows = db()
     .prepare("SELECT user_id FROM room_answers WHERE code = ? AND round = ?")
     .all(room.code, room.round) as { user_id: string }[];
-  const answered = new Set(answeredRows.map((r) => r.user_id));
+  const activePlayers = new Set(players.map((player) => player.user_id));
+  const answered = new Set(answeredRows.map((row) => row.user_id).filter((id) => activePlayers.has(id)));
 
   const isMember = viewerId !== null && players.some((p) => p.user_id === viewerId);
   const isHost = viewerId !== null && room.host_id === viewerId;
   const ids = JSON.parse(room.prompt_ids) as string[];
 
   let myAnswer: RoomState["myAnswer"] = null;
-  if (viewerId) {
+  if (viewerId && isMember) {
     const row = db()
       .prepare("SELECT answer, tier, points FROM room_answers WHERE code = ? AND round = ? AND user_id = ?")
       .get(room.code, room.round, viewerId) as
@@ -228,7 +233,7 @@ export function roomState(code: string, viewerId: string | null): RoomState | nu
   }));
 
   let results: RoomResultView[] | null = null;
-  if (room.status === "finished") {
+  if (room.status === "finished" && isMember) {
     results = players.map((p) => {
       const rows = db()
         .prepare(
@@ -265,7 +270,7 @@ export function roomState(code: string, viewerId: string | null): RoomState | nu
 
   const current = ids[room.round];
   const prompt =
-    room.status === "playing" && current
+    room.status === "playing" && current && isMember
       ? { index: room.round, text: getPrompt(current).text, category: getPrompt(current).category }
       : null;
 

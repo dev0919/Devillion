@@ -2,11 +2,17 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { GameWorld } from "@/components/game-world";
+import { AnswerCorrection } from "@/components/answer-correction";
+import { TechIcon } from "@/components/tech-icon";
+import { useGameAudio } from "@/components/use-game-audio";
+import { METERS_PER_POINT, useDiveMotion } from "@/components/use-dive-motion";
+import { depthZone } from "@/lib/depth-zones";
 import {
   CATEGORY_LABELS,
-  MAX_SCORE,
   ROUND_MS,
+  TIERS,
   type DiveSummary,
   type Mode,
   type PlayState,
@@ -15,25 +21,54 @@ import {
   tierInfo,
 } from "@/lib/game-shared";
 
-export function PlayClient({ mode }: { mode: Mode }) {
+export function PlayClient({ mode, isGuest: initialGuest = false }: { mode: Mode; isGuest?: boolean }) {
   const router = useRouter();
+  const audio = useGameAudio();
   const [state, setState] = useState<PlayState | null>(null);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [answer, setAnswer] = useState("");
+  const [suggestion, setSuggestion] = useState<string | null>(null);
   const [reveal, setReveal] = useState<RoundResult | null>(null);
   const [score, setScore] = useState(0);
   const [summary, setSummary] = useState<DiveSummary | null>(null);
   const [remaining, setRemaining] = useState(ROUND_MS / 1000);
+  const [entering, setEntering] = useState(false);
   const [copied, setCopied] = useState(false);
   const [linkCopied, setLinkCopied] = useState(false);
+  const [isGuest, setIsGuest] = useState(initialGuest);
+  const { depth, descending } = useDiveMotion(score * METERS_PER_POINT, reveal !== null);
+  const soundedReveal = useRef<RoundResult | null>(null);
+  const playSound = audio.play;
+
+  useEffect(() => {
+    if (reveal && !descending && soundedReveal.current !== reveal) {
+      soundedReveal.current = reveal;
+      playSound("reveal", reveal.tier);
+    }
+  }, [reveal, descending, playSound]);
 
   const deadlineRef = useRef(0);
+  const opensRef = useRef(0);
+  const answerRef = useRef("");
+  const expiredRef = useRef(false);
   const busyRef = useRef(false);
   const revealRef = useRef(false);
+  const finishedSummaryRef = useRef<DiveSummary | null>(null);
   const stateRef = useRef<PlayState | null>(null);
   const sendRef = useRef<(raw: string) => Promise<void>>(async () => {});
+
+  const syncClock = useCallback((prompt: Extract<PlayState, { status: "playing" }>["prompt"], requestedAt: number) => {
+    // Account conservatively for transit time; never round a fresh deadline up.
+    const latency = performance.now() - requestedAt;
+    const now = performance.now();
+    opensRef.current = now + prompt.startsInMs;
+    deadlineRef.current = now + prompt.startsInMs + prompt.remainingMs - latency;
+    expiredRef.current = false;
+    setEntering(opensRef.current > now);
+    setRemaining(Math.max(0, Math.min(ROUND_MS, deadlineRef.current - Math.max(now, opensRef.current))) / 1000);
+  }, []);
 
   useEffect(() => {
     stateRef.current = state;
@@ -44,25 +79,30 @@ export function PlayClient({ mode }: { mode: Mode }) {
 
   const refresh = useCallback(async () => {
     setError(null);
+    setSuggestion(null);
     try {
+      const requestedAt = performance.now();
       const response = await fetch(`/api/play?mode=${mode}`, { cache: "no-store" });
       if (response.status === 401) {
-        router.push("/login");
+        router.push(mode === "daily" ? "/" : "/login");
         return;
       }
-      const data = (await response.json()) as PlayState & { error?: string };
+       const data = (await response.json()) as PlayState & { error?: string; isGuest?: boolean };
       if (!response.ok) {
         setError(data.error ?? "Could not load your dive.");
         return;
       }
-      setState(data);
+       setState(data);
+       stateRef.current = data;
+       setIsGuest(data.isGuest ?? false);
       setReveal(null);
+      revealRef.current = false;
       setAnswer("");
+      answerRef.current = "";
       if (data.status === "playing") {
         setScore(data.score);
         setSummary(null);
-        deadlineRef.current = Date.now() + data.prompt.secondsLeft * 1000;
-        setRemaining(data.prompt.secondsLeft);
+        syncClock(data.prompt, requestedAt);
       }
       if (data.status === "finished") setSummary(data.summary);
     } catch {
@@ -70,7 +110,7 @@ export function PlayClient({ mode }: { mode: Mode }) {
     } finally {
       setLoading(false);
     }
-  }, [mode, router]);
+  }, [mode, router, syncClock]);
 
   useEffect(() => {
     void refresh();
@@ -78,16 +118,18 @@ export function PlayClient({ mode }: { mode: Mode }) {
 
   async function send(raw: string) {
     const current = stateRef.current;
-    if (!current || current.status !== "playing" || busyRef.current) return;
+    if (!current || current.status !== "playing" || busyRef.current || revealRef.current || performance.now() < opensRef.current) return;
     busyRef.current = true;
+    audio.play("submit");
     setBusy(true);
     setError(null);
-    deadlineRef.current = Number.POSITIVE_INFINITY;
+    setSuggestion(null);
+    let finishExpiredRejection = false;
     try {
       const response = await fetch("/api/play/answer", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ runId: current.runId, answer: raw }),
+        body: JSON.stringify({ runId: current.runId, answer: raw, index: current.prompt.index }),
       });
       const data = (await response.json()) as {
         result?: RoundResult;
@@ -95,13 +137,23 @@ export function PlayClient({ mode }: { mode: Mode }) {
         finished?: boolean;
         summary?: DiveSummary;
         error?: string;
+        rejected?: boolean;
+        suggestion?: string;
       };
-      if (!response.ok || !data.result) {
-        setError(data.error ?? "Could not lock in that answer.");
-        deadlineRef.current = Date.now() + 5_000;
+      if (data.rejected) {
+        setError(data.error ?? "Answer not recognized. Try another.");
+        if (performance.now() < deadlineRef.current) setSuggestion(data.suggestion ?? null);
+        finishExpiredRejection = expiredRef.current;
         return;
       }
+      if (!response.ok || !data.result) {
+        setError(data.error ?? "Could not lock in that answer.");
+        return;
+      }
+      finishedSummaryRef.current = data.summary ?? null;
       setReveal(data.result);
+      revealRef.current = true;
+      if (data.result.points > 0) audio.play("start");
       setScore(data.score ?? current.score);
       setState((previous) =>
         previous && previous.status === "playing"
@@ -113,17 +165,15 @@ export function PlayClient({ mode }: { mode: Mode }) {
           : previous,
       );
       setAnswer("");
-      if (data.finished && data.summary) {
-        window.setTimeout(() => setSummary(data.summary ?? null), 1900);
-      } else {
-        window.setTimeout(() => void refresh(), 1900);
-      }
+       // Stay on the reveal until the player chooses to continue. This is
+       // deliberately explicit: the reveal is part of the game, not a
+       // transition screen that disappears while the player is reading it.
     } catch {
       setError("Could not reach the server.");
-      deadlineRef.current = Date.now() + 5_000;
     } finally {
       busyRef.current = false;
       setBusy(false);
+      if (finishExpiredRejection) void sendRef.current("");
     }
   }
 
@@ -136,18 +186,26 @@ export function PlayClient({ mode }: { mode: Mode }) {
     const id = window.setInterval(() => {
       const current = stateRef.current;
       if (!current || current.status !== "playing" || revealRef.current || busyRef.current) return;
-      const ms = deadlineRef.current - Date.now();
-      const seconds = Math.max(0, Math.ceil(ms / 1000));
-      setRemaining(seconds);
-      if (ms <= 0) void sendRef.current("");
-    }, 200);
+      const now = performance.now();
+      const ms = deadlineRef.current - now;
+      setEntering(now < opensRef.current);
+      setRemaining(Math.max(0, Math.min(ROUND_MS, ms)) / 1000);
+      if (ms <= 0 && !expiredRef.current) {
+        expiredRef.current = true;
+        void sendRef.current(answerRef.current);
+      }
+    }, 50);
     return () => window.clearInterval(id);
   }, []);
 
   async function start() {
+    if (busyRef.current) return;
+    busyRef.current = true;
     setBusy(true);
+    audio.play("start");
     setError(null);
     try {
+      const requestedAt = performance.now();
       const response = await fetch("/api/play", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -157,22 +215,47 @@ export function PlayClient({ mode }: { mode: Mode }) {
         router.push("/login");
         return;
       }
-      const data = (await response.json()) as PlayState & { error?: string };
+       const data = (await response.json()) as PlayState & { error?: string; isGuest?: boolean };
       if (!response.ok) {
         setError(data.error ?? "Could not start the dive.");
         return;
       }
-      setState(data);
+       setState(data);
+       stateRef.current = data;
+       setReveal(null);
+       revealRef.current = false;
+       setAnswer("");
+       answerRef.current = "";
+       setIsGuest(data.isGuest ?? false);
       if (data.status === "playing") {
+        finishedSummaryRef.current = null;
         setSummary(null);
         setScore(data.score);
-        deadlineRef.current = Date.now() + data.prompt.secondsLeft * 1000;
-        setRemaining(data.prompt.secondsLeft);
+        syncClock(data.prompt, requestedAt);
       }
       if (data.status === "finished") setSummary(data.summary);
     } catch {
       setError("Could not reach the server.");
     } finally {
+      busyRef.current = false;
+      setBusy(false);
+    }
+  }
+
+  async function continueAfterReveal() {
+    if (!reveal || descending || busyRef.current) return;
+    if (finishedSummaryRef.current) {
+      setSummary(finishedSummaryRef.current);
+      finishedSummaryRef.current = null;
+      return;
+    }
+    busyRef.current = true;
+    audio.play("next");
+    setBusy(true);
+    try {
+      await refresh();
+    } finally {
+      busyRef.current = false;
       setBusy(false);
     }
   }
@@ -201,20 +284,18 @@ export function PlayClient({ mode }: { mode: Mode }) {
 
   if (loading) {
     return (
-      <div className="panel mx-auto mt-16 max-w-2xl animate-pulse p-10">
-        <div className="h-3 w-24 rounded bg-white/10" />
-        <div className="mt-6 h-8 w-3/4 rounded bg-white/10" />
-        <div className="mt-3 h-8 w-1/2 rounded bg-white/10" />
-        <div className="mt-10 h-12 w-full rounded bg-white/5" />
-      </div>
+      <GameWorld phase="intro">
+        <p className="game-loading" role="status">Finding the surface…</p>
+      </GameWorld>
     );
   }
 
   if (summary) {
     return (
-      <SummaryView
-        summary={summary}
-        mode={mode}
+         <SummaryView
+           summary={summary}
+           mode={mode}
+           isGuest={isGuest}
         copied={copied}
         linkCopied={linkCopied}
         onCopy={copyShare}
@@ -238,59 +319,27 @@ export function PlayClient({ mode }: { mode: Mode }) {
   if (state.status === "intro") {
     const isDaily = mode === "daily";
     return (
-      <div className="mx-auto max-w-2xl">
-        <div className="panel relative overflow-hidden p-8 sm:p-10">
-          <div className="hero-grid pointer-events-none absolute inset-0 opacity-50" />
-          <div className="relative">
-            <span className="chip">
-              <span className="h-1.5 w-1.5 rounded-full bg-mint breathe" />
-              {isDaily ? `Daily dive #${state.diveNumber}` : "Unlimited dive"}
-            </span>
-            <h1 className="mt-5 text-4xl font-semibold tracking-tight sm:text-5xl">
-              {isDaily ? "Today's seven." : "Go as deep as you want."}
-            </h1>
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted">
-              {isDaily
-                ? "The same seven prompts for everyone. Twenty-five seconds each. Obvious answers score zero, rare ones score up to 25."
-                : "Seven random prompts from the bank. No leaderboard, no streak — just you and the depths. Play again as often as you like."}
-            </p>
-
-            <dl className="mt-8 grid grid-cols-3 gap-3 text-center">
-              {[
-                ["Rounds", "7"],
-                ["Per prompt", "25s"],
-                ["Max score", String(MAX_SCORE)],
-              ].map(([label, value]) => (
-                <div key={label} className="panel-flat px-3 py-4">
-                  <dt className="mono text-[10px] tracking-[0.16em] text-muted uppercase">{label}</dt>
-                  <dd className="mt-1 text-xl font-semibold text-mint">{value}</dd>
-                </div>
-              ))}
-            </dl>
-
-            {state.bestScore !== null ? (
-              <p className="mono mt-5 text-xs text-muted">
-                Your best {isDaily ? "daily" : "unlimited"} score: <span className="text-ink">{state.bestScore}</span>
-              </p>
-            ) : null}
-
-            {error ? <p className="mt-4 text-sm text-coral">{error}</p> : null}
-
-            <button type="button" onClick={() => void start()} disabled={busy} className="btn btn-primary mt-8 !px-7 !py-3.5 text-base">
-              {busy ? "Descending…" : isDaily ? "Begin the dive" : "Start a dive"}
-            </button>
-            {isDaily ? (
-              <p className="mt-4 text-xs text-muted">
-                One shot per day. Want more?{" "}
-                <Link href="/unlimited" className="text-mint hover:underline">
-                  Dive unlimited
-                </Link>
-                .
-              </p>
-            ) : null}
+      <GameWorld phase="intro">
+        <SoundButton enabled={audio.enabled} onToggle={audio.toggle} />
+        <header className="game-intro-title">
+          <h1>DEVILLION</h1>
+          <p className="game-subtitle">{isDaily ? "THE DAILY TECH DIVE" : "THE UNLIMITED DIVE"}</p>
+          <p className="game-instructions">7 prompts · 25 seconds each<br className="sm:hidden" /> · rarer answers sink deeper</p>
+        </header>
+        <div className="game-intro-controls">
+          {error ? <p className="mb-4 text-coral" role="alert">{error}</p> : null}
+          <button type="button" onClick={() => void start()} disabled={busy} className="btn btn-primary game-descent-button">
+            <span aria-hidden="true">▼</span>
+            {busy ? "Descending…" : "Begin descent"}
+            <span aria-hidden="true">▼</span>
+          </button>
+          <div className="game-intro-meta">
+            <span>{isDaily ? `DIVE #${state.diveNumber}` : "UNLIMITED"}</span>
+            <span>{isDaily ? "ONE DIVE PER DAY" : "NO LIMITS"}</span>
+            {isDaily && <Link href="/rules" className="underline underline-offset-4">Rules</Link>}
           </div>
         </div>
-      </div>
+      </GameWorld>
     );
   }
 
@@ -299,6 +348,7 @@ export function PlayClient({ mode }: { mode: Mode }) {
       <SummaryView
         summary={state.summary}
         mode={mode}
+        isGuest={isGuest}
         copied={copied}
         linkCopied={linkCopied}
         onCopy={copyShare}
@@ -314,98 +364,63 @@ export function PlayClient({ mode }: { mode: Mode }) {
   const urgent = remaining <= 5;
 
   return (
-    <div className="game-shell">
-      <div className="mb-4 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <span className="chip">{mode === "daily" ? `Daily #${state.diveNumber}` : "Unlimited"}</span>
-          <span className="mono text-xs text-muted">
-            {prompt.index + 1} / {prompt.total}
-          </span>
+    <GameWorld phase={reveal ? "reveal" : "playing"} depth={depth}>
+      <SoundButton enabled={audio.enabled} onToggle={audio.toggle} />
+      <header className="game-hud">
+        <div className="game-hud-stat">
+          <span>DEPTH</span>
+          <strong className="game-depth-readout">{Math.round(depth).toLocaleString("en-US")}m</strong>
         </div>
-        <div className="flex items-center gap-3">
-          <div className="hidden items-center gap-1 sm:flex">
-            {state.results.map((result) => (
-              <span
-                key={result.index}
-                title={tierInfo(result.tier).name}
-                className="h-2.5 w-2.5 rounded-sm"
-                style={{ backgroundColor: tierInfo(result.tier).color }}
-              />
-            ))}
-            {Array.from({ length: prompt.total - state.results.length }).map((_, i) => (
-              <span key={`empty-${i}`} className="h-2.5 w-2.5 rounded-sm bg-white/10" />
-            ))}
+        <div className="game-progress">
+          <div aria-hidden="true">
+            {Array.from({ length: prompt.total }, (_, index) => {
+              const result = state.results.find((item) => item.index === index);
+              return <span key={index} className={index === prompt.index ? "is-current" : ""} style={result ? { backgroundColor: tierInfo(result.tier).color } : undefined} />;
+            })}
           </div>
-          <span className="mono text-sm">
-            <span className="text-muted">Score </span>
-            <span className="text-mint">{score}</span>
-          </span>
+          <span>PROMPT {prompt.index + 1} OF {prompt.total}</span>
         </div>
-      </div>
-
-      <div className="ocean-card overflow-hidden">
-        <div className="h-1 w-full bg-white/5">
-          <div
-            className="h-full transition-[width] duration-200 ease-linear"
-            style={{
-              width: `${reveal ? 0 : pct}%`,
-              backgroundColor: urgent ? "#ff5d8f" : "#4de3ff",
-            }}
-          />
+        <div className="game-hud-stat game-hud-score">
+          <span>SCORE</span>
+          <strong>{descending && reveal ? score - reveal.points : score}</strong>
         </div>
-
-        <div className="p-7 sm:p-9">
-          <div className="flex items-center justify-between gap-3">
-            <span className="chip">{categoryLabel(prompt.category)}</span>
-            {reveal ? null : (
-              <span
-                className="mono text-3xl font-semibold tabular-nums"
-                style={{ color: urgent ? "#ff7a6b" : "#dcebe8" }}
-              >
-                {remaining}s
-              </span>
-            )}
-          </div>
-
-           <h1 className="pixel-title mono mt-6 text-balance text-2xl leading-snug sm:text-3xl">{prompt.text}</h1>
-
+      </header>
+      <div className="game-question-stage">
+        <section className="game-question-panel" aria-labelledby="game-prompt">
+          {!reveal ? <p className="game-prompt-label">{categoryLabel(prompt.category)}</p> : null}
+          <h1 id="game-prompt" className="mono">{prompt.text}</h1>
+          {!reveal ? <p className="game-prompt-hint">▼ rarer answers sink deeper ▼</p> : null}
+        </section>
           {reveal && tier ? (
-            <div key={reveal.index} className="rise mt-8 rounded-2xl border p-6" style={{ borderColor: `${tier.color}55`, backgroundColor: `${tier.color}0f` }}>
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <span className="text-3xl">{tier.square}</span>
-                  <div>
-                    <p className="text-lg font-semibold" style={{ color: tier.color }}>
-                      {tier.name}
-                    </p>
-                    <p className="text-xs text-muted">{reveal.timedOut ? "Timer expired — no points." : tier.blurb}</p>
+            <div key={reveal.index} className="game-reveal" data-descending={descending} style={{ "--reveal-color": tier.color } as CSSProperties}>
+              {descending ? <div className="game-descent-status" role="status">
+                <div className="game-answer-scale" aria-label="Answer rarity levels">
+                  <div className="game-answer-scale-track" style={{ transform: `translateY(${-Math.max(0, depth / METERS_PER_POINT - (score - reveal.points)) * 48}px)` }}>
+                    {TIERS.map((level) => <div key={level.id} className="game-answer-scale-level" style={{ top: level.points * 48, color: level.color }}>
+                      <TechIcon level={level.id} /><span>{level.name} <b>· {level.points}</b></span>
+                    </div>)}
                   </div>
                 </div>
-                <span className="mono text-2xl font-semibold" style={{ color: tier.color }}>
-                  +{reveal.points}
-                </span>
+                <div className="game-descending-answer"><TechIcon level={5} /><p>“{reveal.answer}”</p></div>
+                <span className="sr-only">Descending through {depthZone(depth).name}</span>
+              </div> : <div className="game-reveal-landing" role="status" aria-live="polite">
+                <div className="game-reveal-emblem"><TechIcon level={reveal.tier} /></div>
+                <h2>{reveal.timedOut ? "Nothing landed" : tier.name}</h2>
+                <p className="game-reveal-answer"><span className="sr-only">You said: </span>{reveal.answer ? `“${reveal.answer}”` : "—"}</p>
+                {reveal.points > 0 ? <p className="game-reveal-points">+{reveal.points} <span>PTS · sink {reveal.points * METERS_PER_POINT}m</span></p> : null}
+                <p className="game-reveal-blurb">
+                  {reveal.timedOut ? "The clock beat you to it."
+                     : !reveal.matched ? "No accepted answer this round."
+                    : tier.blurb}
+                </p>
+                {reveal.tier < 5 ? <details className="game-reveal-reference"><summary>Reveal a 25-point answer</summary><p>{reveal.reference}</p></details> : null}
+              </div>}
+              <div className="game-reveal-continue">
+                {error ? <p className="mb-3 text-coral" role="alert">{error}</p> : null}
+                <button type="button" className="btn btn-primary game-descent-button" disabled={busy || descending} onClick={() => void continueAfterReveal()}>
+                  {descending ? "Descending…" : busy ? "Loading…" : reveal.index + 1 >= prompt.total ? "See results" : "Next prompt"} <span aria-hidden="true">▼</span>
+                </button>
               </div>
-
-              <dl className="mt-5 grid gap-3 sm:grid-cols-2">
-                <div className="panel-flat px-4 py-3">
-                  <dt className="label !mb-1">You said</dt>
-                  <dd className="mono text-sm break-words text-ink">{reveal.answer || "—"}</dd>
-                </div>
-                <div className="panel-flat px-4 py-3">
-                  <dt className="label !mb-1">One-in-a-devillion answer</dt>
-                  <dd className="mono text-sm text-lilac">{reveal.reference}</dd>
-                </div>
-              </dl>
-
-              <p className="mt-4 text-xs text-muted">
-                {reveal.timedOut
-                  ? "The clock ran out."
-                  : !reveal.matched
-                    ? "Not in the accepted answer set — counts as Surface."
-                    : reveal.tier === 0
-                      ? "Recognized, but every diver knows this one. Surface scores zero."
-                      : "Locked in. Loading the next prompt…"}
-              </p>
             </div>
           ) : (
             <form
@@ -413,51 +428,60 @@ export function PlayClient({ mode }: { mode: Mode }) {
                 event.preventDefault();
                 void send(answer);
               }}
-              className="mt-8"
-            >
-              <label className="label" htmlFor="answer">
-                Your answer
-              </label>
-              <div className="flex flex-col gap-3 sm:flex-row">
-                <input
+               className={`game-answer-controls${urgent ? " is-urgent" : ""}${entering ? " is-entering" : ""}`}
+             >
+               <label htmlFor="answer" className="sr-only">Your answer</label>
+               {entering ? <p className="game-clock-entrance" role="status">Descending · the clock starts when you land</p> : null}
+               <div className="game-answer-row">
+                 <div className="game-sonar" role="timer" aria-label={entering ? "Round starting" : `${Math.ceil(remaining)} seconds remaining`}>
+                   <div className="game-sonar-sweep" aria-hidden="true" />
+                   <span>{entering ? "···" : Math.ceil(remaining)}</span>
+                 </div>
+                 <div className="game-input-column">
+                 <input
                   id="answer"
                   key={prompt.index}
-                  autoFocus
                   className="input !py-3.5 mono"
                   value={answer}
-                  onChange={(event) => setAnswer(event.target.value)}
-                  placeholder="Type the deepest answer you know…"
+                    onChange={(event) => { setAnswer(event.target.value); answerRef.current = event.target.value; setSuggestion(null); }}
+                   disabled={busy || entering || remaining <= 0}
+                   enterKeyHint="send"
+                   autoCapitalize="none"
+                  placeholder="Type your answer…"
                   autoComplete="off"
                   autoCorrect="off"
                   spellCheck={false}
                   maxLength={120}
-                />
-                <button type="submit" className="btn btn-primary !px-6 !py-3.5" disabled={busy}>
-                  {busy ? "Locking…" : "Lock in"}
+                 />
+                 <div className="game-timer-track" aria-hidden="true"><div style={{ transform: `scaleX(${pct / 100})` }} /></div>
+                 </div>
+                 <button type="submit" className="btn btn-primary !px-6 !py-3.5" disabled={busy || entering || (!answer.trim() && remaining > 0)}>
+                   {busy ? "…" : "Dive"}
                 </button>
-              </div>
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
-                <span>Enter to lock in. Spelling is forgiving; obscurity is not.</span>
-                {error ? <span className="text-coral">{error}</span> : null}
+               </div>
+               {suggestion && remaining > 0 ? <AnswerCorrection suggestion={suggestion} disabled={busy} onAccept={() => void send(suggestion)} onDismiss={() => { setSuggestion(null); document.getElementById("answer")?.focus(); }} /> : null}
+                <div className="game-answer-hint">
+                <span>ENTER TO LOCK IN</span>
+                 {error && !suggestion ? <span className="text-coral" role="alert">{error}</span> : null}
               </div>
             </form>
           )}
-        </div>
       </div>
-
-      <div className="mt-4 flex items-center justify-between gap-3 text-xs text-muted">
-        <span className="mono">{mode === "daily" ? "ONE DIVE PER DAY" : "NO LIMITS"}</span>
-        <Link href="/unlimited" className="hover:text-ink">
-          {mode === "daily" ? "Try unlimited →" : "Back to daily →"}
-        </Link>
-      </div>
-    </div>
+    </GameWorld>
   );
+}
+
+function SoundButton({ enabled, onToggle }: { enabled: boolean; onToggle: () => void }) {
+  return <button type="button" className="game-sound" aria-label={enabled ? "Mute sound effects" : "Enable sound effects"} aria-pressed={enabled} onClick={onToggle}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" />{enabled ? <path d="M16 8v8m4-11v14" /> : <path d="m16 9 6 6m0-6-6 6" />}</svg>
+    <span>{enabled ? "SFX ON" : "SFX OFF"}</span>
+  </button>;
 }
 
 function SummaryView({
   summary,
   mode,
+  isGuest,
   copied,
   linkCopied,
   onCopy,
@@ -466,6 +490,7 @@ function SummaryView({
 }: {
   summary: DiveSummary;
   mode: Mode;
+  isGuest: boolean;
   copied: boolean;
   linkCopied: boolean;
   onCopy: () => void;
@@ -551,6 +576,18 @@ function SummaryView({
               </Link>
             )}
           </div>
+
+          {mode === "daily" && isGuest ? (
+            <div className="mt-6 border border-mint/30 bg-mint/[0.06] p-4">
+              <p className="text-sm font-semibold text-mint">Keep this score</p>
+              <p className="mt-1 text-xs leading-relaxed text-muted">
+                Create a free account to save your run, keep your streak, and appear on the leaderboard.
+              </p>
+              <Link href="/signup" className="btn btn-primary mt-4">
+                Save my score
+              </Link>
+            </div>
+          ) : null}
 
           {mode === "daily" ? (
             <p className="mt-5 text-xs text-muted">A new set drops at midnight UTC. Your streak is safe until then.</p>

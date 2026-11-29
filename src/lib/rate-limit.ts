@@ -1,4 +1,5 @@
 import "server-only";
+import { isIP } from "node:net";
 
 /**
  * Small in-memory fixed-window rate limiter.
@@ -21,7 +22,7 @@ export function rateLimit(key: string, max: number, windowMs: number): RateLimit
   const now = Date.now();
 
   // Opportunistic cleanup so the map cannot grow without bound.
-  if (buckets.size > MAX_BUCKETS) {
+  if (buckets.size >= MAX_BUCKETS) {
     for (const [existingKey, bucket] of buckets) {
       if (bucket.resetAt <= now) buckets.delete(existingKey);
     }
@@ -29,6 +30,7 @@ export function rateLimit(key: string, max: number, windowMs: number): RateLimit
 
   const bucket = buckets.get(key);
   if (!bucket || bucket.resetAt <= now) {
+    if (!bucket && buckets.size >= MAX_BUCKETS) return { ok: false, retryAfterSeconds: 60 };
     buckets.set(key, { count: 1, resetAt: now + windowMs });
     return { ok: true, retryAfterSeconds: 0 };
   }
@@ -40,31 +42,20 @@ export function rateLimit(key: string, max: number, windowMs: number): RateLimit
   return { ok: true, retryAfterSeconds: 0 };
 }
 
-/** Best-effort client identity from proxy headers. */
-function requestIp(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-  const raw = forwarded || request.headers.get("x-real-ip")?.trim() || "";
-  // Node reports loopback as IPv4-mapped IPv6 (::ffff:127.0.0.1) and some
-  // proxies bracket IPv6 addresses — normalize both.
-  return raw.replace(/^::ffff:/, "").replace(/^\[(.+)\]$/, "$1");
-}
-
-const LOCAL_IPS = new Set(["127.0.0.1", "::1", "localhost", ""]);
-
 /**
- * IP-scoped limit for a request. Returns null (no limit) when the request is
- * loopback or unproxied: local dev, the test suite, and bare deployments
- * without a reverse proxy are not limited.
+ * The configured reverse proxy must overwrite X-Real-IP. Without one, use
+ * a bounded shared bucket instead of trusting caller-controlled headers.
  */
 export function limitRequest(
   request: Request,
   scope: string,
   max: number,
   windowMs: number,
-): RateLimitResult | null {
-  const ip = requestIp(request);
-  if (LOCAL_IPS.has(ip)) return null;
-  return rateLimit(`${scope}:${ip}`, max, windowMs);
+): RateLimitResult {
+  const ip = process.env.DEVILION_TRUST_PROXY === "1"
+    ? request.headers.get("x-real-ip")?.trim() ?? ""
+    : "";
+  return rateLimit(`${scope}:${isIP(ip) ? ip : "unproxied"}`, max, windowMs);
 }
 
 export function tooManyRequests(

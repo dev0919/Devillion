@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getCurrentUser } from "@/lib/auth";
-import { diveNumber, shiftDay, todayKey } from "@/lib/daily";
+import { diveNumber, isDayKey, shiftDay, todayKey } from "@/lib/daily";
 import { leaderboard } from "@/lib/social";
 import { MAX_SCORE, formatMs, tierInfo } from "@/lib/game-shared";
 
-export const metadata: Metadata = { title: "Leaderboard — Devillion" };
+export const metadata: Metadata = { alternates: { canonical: "/leaderboard" }, title: "Leaderboard — Devillion" };
 
 type Search = { scope?: string; day?: string };
 
@@ -13,7 +13,7 @@ export default async function LeaderboardPage({ searchParams }: { searchParams: 
   const params = await searchParams;
   const today = todayKey();
   const scope = params.scope === "friends" ? "friends" : "global";
-  const day = params.day && /^\d{4}-\d{2}-\d{2}$/.test(params.day) ? params.day : today;
+  const day = isDayKey(params.day) ? params.day : today;
 
   const user = await getCurrentUser();
   const signedIn = Boolean(user);

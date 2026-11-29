@@ -1,4 +1,4 @@
-import { createSession, createUser, findUserByName, validateCredentials } from "@/lib/auth";
+import { claimGuestRuns, createSession, createUser, findUserByName, getCurrentUser, validateCredentials } from "@/lib/auth";
 import { fail, json, readJson } from "@/lib/api";
 import { HOUR, limitRequest, tooManyRequests } from "@/lib/rate-limit";
 
@@ -17,6 +17,8 @@ export async function POST(request: Request) {
   }
 
   const user = createUser(parsed.username, parsed.password);
+  const previous = await getCurrentUser();
+  if (previous?.isGuest) claimGuestRuns(previous.id, user.id);
   await createSession(user.id);
   return json({ user: { id: user.id, username: user.username } }, 201);
 }

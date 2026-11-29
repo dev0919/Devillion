@@ -1,6 +1,6 @@
 # Devillion
 
-**One in a devillion.** A Krillion-style daily trivia game for tech: seven prompts a day,
+**One in a devillion.** A daily game about developer culture, AI, and tech history with seven prompts a day,
 twenty-five seconds each, and the obvious answer scores nothing.
 
 Built with Next.js 16 (App Router), React 19, Tailwind 4, and SQLite through Node's built-in
@@ -9,7 +9,7 @@ Built with Next.js 16 (App Router), React 19, Tailwind 4, and SQLite through Nod
 ## How it plays
 
 - Everyone gets the same seven prompts each day (UTC), drawn deterministically and persisted in
-  `daily_sets`.
+  `daily_sets`. The game prefers unused prompts, then the least recently played prompts.
 - Each prompt has 25 seconds, enforced by the server from the moment the prompt is served.
   There is a 2.5 second network grace window; empty or late answers score zero.
 - Answers are matched against a curated alias list per prompt and land on a tier:
@@ -24,7 +24,7 @@ Built with Next.js 16 (App Router), React 19, Tailwind 4, and SQLite through Nod
   | 5 | Devillion | 25 | 🟪 |
 
   Maximum daily score: **175**. Ties break on total answer time.
-- One daily run per user per day. **Unlimited** mode serves random sets with no leaderboard or
+- One daily run per user per day. Guests can start without an account and carry eligible runs into an account at signup. **Unlimited** mode serves random sets with no leaderboard or
   streak.
 - **Streaks** count consecutive finished daily dives, computed from run history.
 - **Friends** are one-way follows. The friends leaderboard includes you plus everyone you follow.
@@ -33,7 +33,7 @@ Built with Next.js 16 (App Router), React 19, Tailwind 4, and SQLite through Nod
 - **Public profiles** at `/users/<username>` show streak, best/average, and dive history, with a
   follow button for signed-in visitors.
 - **Share pages** at `/share/<runId>` turn a finished dive into a public result card with the
-  score grid, answer breakdown, and profile link.
+  score grid and profile link. Daily round details unlock at the next UTC reset.
 - **Archive recaps** at `/archive/<day>` reveal past prompts, rare references, most-matched answers,
   and the day's leaderboard; the current day stays sealed against spoilers.
 
@@ -67,6 +67,7 @@ the module behind its experimental flag history, so a current Node 24/26 release
 | --- | --- | --- |
 | `DEVILION_DATA_DIR` | `./data` | Directory for `devillion.db` (use a persistent volume in production) |
 | `DEVILION_SITE_URL` | `http://localhost:3000` | Canonical origin used for Open Graph/social metadata |
+| `DEVILION_TRUST_PROXY` | unset | Set to `1` when Next is private and the reverse proxy overwrites `X-Real-IP` with the verified client address |
 | `DEVILION_INSECURE_COOKIES` | unset | Set to `1` only for local HTTP smoke tests; never in production |
 
 ## Scripts
@@ -98,9 +99,7 @@ docker run -p 3000:3000 -v devillion-data:/data devillion
 ```
 
 The image runs the Next.js standalone server on port 3000 and keeps the SQLite database in the
-`/data` volume. Behind a reverse proxy, forward `X-Forwarded-For` so the built-in rate limiter
-(5 signups/hour/IP, 10 logins per 15 min/IP, 60 searches/min, 10 rooms/hour/user) sees real
-client IPs.
+`/data` volume. For a public deployment, keep Next reachable only from the HTTPS reverse proxy. Configure the proxy to overwrite `X-Real-IP` and set `DEVILION_TRUST_PROXY=1`. With proxy trust disabled, unauthenticated attempts share a fallback limit. Set `DEVILION_SITE_URL` to the production HTTPS origin for request-origin checks, metadata, robots, and the sitemap.
 
 ## Architecture
 
@@ -122,7 +121,7 @@ src/
     db.ts                    node:sqlite connection + schema/migrations
     auth.ts                  scrypt passwords, sessions, cookies
     game-shared.ts           shared types, tiers, timers, share text
-    prompts/                 73-prompt bank (6 category files) + lookup
+    prompts/                 active prompt rotation and preserved historical definitions
     scoring.ts               normalization and tier matching
     daily.ts                 daily sets, run lifecycle, timers, summaries, streaks
     social.ts                leaderboards, follows, search, profile stats
@@ -167,7 +166,21 @@ keeps all players on the same round.
 
 ## Content
 
-The prompt bank lives in `src/lib/prompts/*.ts`. Each prompt declares tiered answers and a rare
-`reference` shown after the round. Adding a prompt is a matter of appending an entry with a
-unique `id`, a category, and at least one tier-5 answer so a perfect dive remains possible. The
-smoke test's `RARE` map is a useful player's cheat sheet for verifying scoring changes.
+The active bank contains 49 prompts, enough for seven daily dives without repeating prompts on a
+fresh database. The 87 older definitions stay available to saved games. Refresh the weekly rotation
+from developer discussions, release notes, project documentation, and internet history. Keep a mix
+of evergreen questions and a few timely ones, and write the prompt in one short sentence.
+
+Each new question needs a stable versioned ID, a clear acceptance criterion, accepted answers with
+aliases, and a source for the tier-5 reference. Use discussion threads for ideas and project docs for
+eligibility. Editorial tiers estimate unaided recall. They should stay fixed for published prompt
+versions. Publish a new ID to update answers or tiers and retire the old ID from the active list while
+keeping its definition available for recaps.
+
+Run `python3 scripts/review-answers.py /path/to/devillion.db` to see answer shares for completed daily
+dives from signed-in players and the most frequent unrecognized guesses. When samples are small,
+keep editorial tiers and use the counts to plan further playtests. Review unrecognized guesses
+against the eligibility criteria before adding an alias or new answer.
+
+`scripts/validate-bank.py`, `scripts/test-autocorrect.mjs`, and the smoke answer key check published
+references and answer matching.

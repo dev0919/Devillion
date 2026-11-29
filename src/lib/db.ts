@@ -18,7 +18,8 @@ function createDb(): DatabaseSync {
       id TEXT PRIMARY KEY,
       username TEXT NOT NULL UNIQUE COLLATE NOCASE,
       password_hash TEXT NOT NULL,
-      created_at INTEGER NOT NULL
+      created_at INTEGER NOT NULL,
+      is_guest INTEGER NOT NULL DEFAULT 0
     );
 
     CREATE TABLE IF NOT EXISTS sessions (
@@ -74,6 +75,17 @@ function createDb(): DatabaseSync {
       PRIMARY KEY (run_id, idx)
     );
 
+    CREATE TABLE IF NOT EXISTS unknown_answers (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      prompt_id TEXT NOT NULL,
+      raw_answer TEXT NOT NULL,
+      normalized_answer TEXT NOT NULL,
+      first_seen_at INTEGER NOT NULL,
+      last_seen_at INTEGER NOT NULL,
+      count INTEGER NOT NULL DEFAULT 1,
+      UNIQUE(prompt_id, normalized_answer)
+    );
+
     CREATE TABLE IF NOT EXISTS rooms (
       code TEXT PRIMARY KEY,
       host_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -104,6 +116,14 @@ function createDb(): DatabaseSync {
       PRIMARY KEY (code, round, user_id)
     );
   `);
+  const userColumns = db.prepare("PRAGMA table_info(users)").all() as { name: string }[];
+  if (!userColumns.some((column) => column.name === "is_guest")) {
+    db.exec(`BEGIN IMMEDIATE;
+      ALTER TABLE users ADD COLUMN is_guest INTEGER NOT NULL DEFAULT 0;
+      UPDATE users SET is_guest = 1
+        WHERE username GLOB 'guest_*' AND length(id) = 32;
+      COMMIT;`);
+  }
   const roomColumns = db.prepare("PRAGMA table_info(rooms)").all() as { name: string }[];
   if (!roomColumns.some((column) => column.name === "advance_at")) {
     db.exec("ALTER TABLE rooms ADD COLUMN advance_at INTEGER");

@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Unlimited — Devillion" };
 
 export default async function UnlimitedPage() {
   const user = await getCurrentUser();
-  if (!user) redirect("/login");
+  if (!user || user.isGuest) redirect("/login");
 
   return <PlayClient mode="unlimited" />;
 }

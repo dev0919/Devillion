@@ -58,12 +58,15 @@ export type ScoreResult = {
 };
 
 export function scoreAnswer(prompt: Prompt, raw: string): ScoreResult {
-  const guesses = variants(raw);
+  const matchVariants = prompt.match === "command"
+    ? (value: string) => [value.trim().replace(/^:/, "")]
+    : variants;
+  const guesses = matchVariants(raw);
   let best: Prompt["answers"][number] | null = null;
 
   if (guesses.length > 0) {
     for (const spec of prompt.answers) {
-      const candidates = [spec.value, ...spec.aliases].flatMap(variants);
+      const candidates = [spec.value, ...spec.aliases].flatMap(matchVariants);
       if (candidates.some((c) => guesses.includes(c))) {
         if (!best || spec.tier > best.tier) best = spec;
       }
@@ -71,7 +74,7 @@ export function scoreAnswer(prompt: Prompt, raw: string): ScoreResult {
   }
 
   if (!best) {
-    return { tier: 0, points: 0, matched: false, canonical: prompt.reference };
+    return { tier: 0, points: 0, matched: false, canonical: raw.trim() };
   }
   const tier = Math.max(0, Math.min(TIERS.length - 1, Math.trunc(best.tier)));
   return {
@@ -80,4 +83,33 @@ export function scoreAnswer(prompt: Prompt, raw: string): ScoreResult {
     matched: true,
     canonical: best.value,
   };
+}
+
+/** Suggestions never score a guess: the player must submit the canonical answer. */
+export function suggestAnswer(prompt: Prompt, raw: string): string | null {
+  if (prompt.match === "command" || scoreAnswer(prompt, raw).matched) return null;
+  const guess = normalizeAnswer(raw).replace(/\s+/g, "");
+  // Short commands and punctuation-bearing language names are too ambiguous.
+  if (guess.length < 5 || guess.length > 120 || /[+#\d]/.test(guess)) return null;
+  const matches = new Set<string>();
+  for (const spec of prompt.answers) {
+    for (const name of [spec.value, ...spec.aliases]) {
+      const candidate = normalizeAnswer(name).replace(/\s+/g, "");
+      if (candidate.length < 5 || /[+#\d]/.test(candidate)) continue;
+      if (oneTypoApart(guess, candidate)) matches.add(spec.value);
+    }
+  }
+  return matches.size === 1 ? [...matches][0]! : null;
+}
+
+// One insertion, deletion, substitution, or adjacent transposition only.
+function oneTypoApart(a: string, b: string): boolean {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  while (i < Math.min(a.length, b.length) && a[i] === b[i]) i++;
+  if (a.length === b.length) {
+    return a.slice(i + 1) === b.slice(i + 1) ||
+      (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+  }
+  return a.length > b.length ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
 }

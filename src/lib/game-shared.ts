@@ -1,5 +1,6 @@
 export const ROUNDS_PER_DIVE = 7;
 export const ROUND_MS = 25_000;
+export const ROUND_ENTRANCE_MS = 1200;
 export const GRACE_MS = 2_500;
 export const MAX_SCORE = ROUNDS_PER_DIVE * 25;
 
@@ -17,43 +18,43 @@ export const CATEGORY_LABELS: Record<string, string> = {
 export const TIERS = [
   {
     id: 0,
-    name: "Surface",
+    name: "Ping",
     points: 0,
     color: "#6b8085",
     square: "⬜",
-    blurb: "Obvious. Barely counts.",
+    blurb: "A familiar answer. Still at the surface.",
   },
   {
     id: 1,
-    name: "Shallow",
+    name: "Script Kiddie",
     points: 1,
     color: "#55c8e8",
     square: "🟦",
-    blurb: "Common knowledge.",
+    blurb: "Your first line of code. Keep digging.",
   },
   {
     id: 2,
-    name: "Deep",
+    name: "Stack Trace",
     points: 3,
     color: "#5df2b3",
     square: "🟩",
-    blurb: "You know your stuff.",
+    blurb: "You know your way around the stack.",
   },
   {
     id: 3,
-    name: "Abyss",
+    name: "Root Access",
     points: 7,
     color: "#f5c451",
     square: "🟨",
-    blurb: "Certified nerd.",
+    blurb: "Privileges escalated. Nice pull.",
   },
   {
     id: 4,
-    name: "Hadal",
+    name: "Kernel Panic",
     points: 15,
     color: "#ff7a6b",
     square: "🟧",
-    blurb: "Down in the trenches.",
+    blurb: "Deep enough to break the machine.",
   },
   {
     id: 5,
@@ -77,6 +78,8 @@ export type PromptView = {
   category: string;
   text: string;
   secondsLeft: number;
+  remainingMs: number;
+  startsInMs: number;
 };
 
 export type RoundResult = {

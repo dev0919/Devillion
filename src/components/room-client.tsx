@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ROUND_MS, tierInfo, type RoomState } from "@/lib/game-shared";
+import { AnswerCorrection } from "@/components/answer-correction";
 
 export function RoomClient({ code }: { code: string }) {
   const router = useRouter();
@@ -11,6 +12,7 @@ export function RoomClient({ code }: { code: string }) {
   const [notFound, setNotFound] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [answer, setAnswer] = useState("");
+  const [suggestion, setSuggestion] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [copied, setCopied] = useState(false);
   const [remaining, setRemaining] = useState(0);
@@ -42,6 +44,7 @@ export function RoomClient({ code }: { code: string }) {
           deadlineRef.current = Date.now() + data.secondsLeft * 1000;
           setRemaining(data.secondsLeft);
           setAnswer("");
+          setSuggestion(null);
         }
       }
       if (data.status !== "playing") {
@@ -67,13 +70,21 @@ export function RoomClient({ code }: { code: string }) {
       if (!current || current.status !== "playing" || current.myAnswer || busyRef.current) return;
       busyRef.current = true;
       setBusy(true);
+      setError(null);
+      setSuggestion(null);
       try {
         const response = await fetch(`/api/rooms/${code}/answer`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ answer: raw }),
+          body: JSON.stringify({ answer: raw, round: current.round }),
         });
-        const data = (await response.json()) as RoomState & { error?: string };
+        const data = (await response.json()) as RoomState & { error?: string; rejected?: boolean; suggestion?: string };
+        if (roomRef.current?.round !== current.round) return;
+        if (data.rejected) {
+          setError(data.error ?? "Answer not recognized. Try another.");
+          if (data.round === current.round && Date.now() < deadlineRef.current) setSuggestion(data.suggestion ?? null);
+          return;
+        }
         if (!response.ok) {
           setError(data.error ?? "Could not lock in that answer.");
           return;
@@ -247,9 +258,9 @@ export function RoomClient({ code }: { code: string }) {
             ) : (
               <span className="mono chip breathe">Waiting for host…</span>
             )}
-            <Link href="/rooms" className="btn btn-ghost">
+            <button type="button" className="btn btn-ghost" disabled={busy} onClick={() => void action("leave")}>
               Leave
-            </Link>
+            </button>
           </div>
         </div>
       </div>
@@ -394,7 +405,7 @@ export function RoomClient({ code }: { code: string }) {
                   id="room-answer"
                   className="input mono !py-3.5"
                   value={answer}
-                  onChange={(event) => setAnswer(event.target.value)}
+                   onChange={(event) => { setAnswer(event.target.value); setSuggestion(null); }}
                   placeholder="Go deeper than everyone else…"
                   autoComplete="off"
                   autoCorrect="off"
@@ -405,8 +416,9 @@ export function RoomClient({ code }: { code: string }) {
                 <button type="submit" className="btn btn-primary !px-6 !py-3.5" disabled={busy}>
                   {busy ? "Locking…" : "Lock in"}
                 </button>
-              </div>
-            </form>
+               </div>
+               {suggestion && remaining > 0 ? <AnswerCorrection suggestion={suggestion} disabled={busy} onAccept={() => void submit(suggestion)} onDismiss={() => { setSuggestion(null); document.getElementById("room-answer")?.focus(); }} /> : null}
+             </form>
           )}
 
           <div className="mt-7 border-t border-line/70 pt-4">
@@ -428,7 +440,7 @@ export function RoomClient({ code }: { code: string }) {
         </div>
       </div>
 
-      {error ? <p className="mt-3 text-xs text-coral">{error}</p> : null}
+      {error && !suggestion ? <p className="mt-3 text-xs text-coral" role="alert">{error}</p> : null}
     </div>
   );
 }

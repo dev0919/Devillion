@@ -15,7 +15,7 @@ export async function GET(_request: Request, { params }: Ctx) {
 export async function POST(request: Request, { params }: Ctx) {
   const { code } = await params;
   const user = await getCurrentUser();
-  if (!user) return fail("Sign in first.", 401);
+  if (!user || user.isGuest) return fail("Sign in first.", 401);
 
   const body = await readJson<{ action?: string }>(request);
   try {

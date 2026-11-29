@@ -2,11 +2,10 @@ import "server-only";
 import { db } from "./db";
 import { getPrompt } from "./prompts";
 import { ROUNDS_PER_DIVE, TIERS, type Mode, type RoundResult } from "./game-shared";
-import { dailyPromptIds, diveNumber, todayKey } from "./daily";
+import { diveNumber, isDayKey, todayKey } from "./daily";
 import { leaderboard } from "./social";
 
 const MAX_SCORE = ROUNDS_PER_DIVE * TIERS[TIERS.length - 1]!.points;
-const DAY_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const EPOCH_DAY = "2026-01-01";
 
 type RunRow = {
@@ -40,6 +39,7 @@ export type PublicRun = {
   maxScore: number;
   grid: number[];
   rounds: RoundResult[];
+  reveal: boolean;
   rank: number | null;
   totalPlayers: number | null;
 };
@@ -50,15 +50,16 @@ export function publicRun(runId: string): PublicRun | null {
   if (!run || run.status !== "finished") return null;
 
   const user = db()
-    .prepare("SELECT username FROM users WHERE id = ?")
-    .get(run.user_id) as { username: string } | undefined;
+    .prepare("SELECT username, is_guest FROM users WHERE id = ?")
+    .get(run.user_id) as { username: string; is_guest: number } | undefined;
   if (!user) return null;
 
   const answers = db()
     .prepare("SELECT * FROM answers WHERE run_id = ? ORDER BY idx ASC")
     .all(runId) as AnswerRow[];
 
-  const rounds: RoundResult[] = answers.map((row) => {
+  const reveal = run.mode === "daily" && run.day !== null && run.day < todayKey();
+  const rounds: RoundResult[] = reveal ? answers.map((row) => {
     const prompt = getPrompt(row.prompt_id);
     return {
       index: row.idx,
@@ -71,20 +72,21 @@ export function publicRun(runId: string): PublicRun | null {
       timedOut: row.timed_out === 1,
       matched: row.matched === 1,
     };
-  });
+  }) : [];
 
   let rank: number | null = null;
   let totalPlayers: number | null = null;
-  if (run.mode === "daily" && run.day) {
+  if (run.mode === "daily" && run.day && user.is_guest === 0) {
     const ahead = db()
       .prepare(
         `SELECT COUNT(*) AS c FROM runs
          WHERE mode = 'daily' AND day = ? AND status = 'finished'
+           AND user_id IN (SELECT id FROM users WHERE is_guest = 0)
            AND (score > ? OR (score = ? AND total_ms < ?))`,
       )
       .get(run.day, run.score, run.score, run.total_ms) as { c: number };
     const total = db()
-      .prepare("SELECT COUNT(*) AS c FROM runs WHERE mode = 'daily' AND day = ? AND status = 'finished'")
+      .prepare("SELECT COUNT(*) AS c FROM runs WHERE mode = 'daily' AND day = ? AND status = 'finished' AND user_id IN (SELECT id FROM users WHERE is_guest = 0)")
       .get(run.day) as { c: number };
     rank = ahead.c + 1;
     totalPlayers = total.c;
@@ -100,6 +102,7 @@ export function publicRun(runId: string): PublicRun | null {
     maxScore: MAX_SCORE,
     grid: answers.map((a) => a.tier),
     rounds,
+    reveal,
     rank,
     totalPlayers,
   };
@@ -111,6 +114,7 @@ export type RecapPrompt = {
   text: string;
   category: string;
   reference: string;
+  source?: string;
   /** Most-matched canonical answer, only for finished days. */
   topAnswer: { value: string; tier: number; count: number } | null;
 };
@@ -127,7 +131,7 @@ export type DayRecap = {
 };
 
 export function dayRecap(day: string): DayRecap | null {
-  if (!DAY_PATTERN.test(day)) return null;
+  if (!isDayKey(day)) return null;
   const today = todayKey();
   // No recaps before the epoch or for the future.
   if (day < EPOCH_DAY || day > today) return null;
@@ -142,7 +146,10 @@ export function dayRecap(day: string): DayRecap | null {
 
   const prompts: RecapPrompt[] = [];
   if (!isToday) {
-    const ids = dailyPromptIds(day);
+    const saved = db().prepare("SELECT prompt_ids FROM daily_sets WHERE day = ?")
+      .get(day) as { prompt_ids: string } | undefined;
+    if (!saved) return null;
+    const ids = JSON.parse(saved.prompt_ids) as string[];
     ids.forEach((id, index) => {
       const prompt = getPrompt(id);
       const top = db()
@@ -160,6 +167,7 @@ export function dayRecap(day: string): DayRecap | null {
         text: prompt.text,
         category: prompt.category,
         reference: prompt.reference,
+        source: prompt.source,
         topAnswer: top ? { value: top.value, tier: top.tier, count: top.count } : null,
       });
     });

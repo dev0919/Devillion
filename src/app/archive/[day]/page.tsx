@@ -14,6 +14,7 @@ export async function generateMetadata({
   const recap = dayRecap(day);
   if (!recap) return { title: "Day not found — Devillion" };
   return {
+    alternates: { canonical: `/archive/${day}` },
     title: `Dive #${recap.number} (${day}) — Devillion`,
     description: recap.reveal
       ? `The seven prompts from Devillion dive #${recap.number}, the rare references, and how everyone answered.`
@@ -61,7 +62,9 @@ export default async function DayPage({ params }: { params: Promise<{ day: strin
                     <div className="min-w-0 flex-1">
                       <p className="text-sm font-medium">{prompt.text}</p>
                       <p className="mono mt-1 text-xs text-muted">
-                        reference: <span className="text-lilac">{prompt.reference}</span>
+                        reference: {prompt.source ? (
+                          <a className="text-lilac underline" href={prompt.source}>{prompt.reference}</a>
+                        ) : <span className="text-lilac">{prompt.reference}</span>}
                         {prompt.topAnswer ? (
                           <>
                             {" "}· most matched:{" "}

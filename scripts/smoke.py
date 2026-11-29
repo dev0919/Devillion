@@ -17,6 +17,20 @@ BASE = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:3210"
 STAMP = str(int(time.time()))[-6:]
 
 RARE = {
+    "You need to send a request to an API. Name a tool you could use.": "Hurl",
+    "You need to see what is inside a folder. Name a terminal command that lists files.": "eza",
+    "Your app needs to save data. Name a database it could use.": "DuckDB",
+    "Your website is ready to go live. Name a service that can host it.": "Neocities",
+    "Your team is remote. Name an app you could use for a video call.": "Jitsi Meet",
+    "A file is too big for email. Name a service you could use to share it.": "SwissTransfer",
+    "You are connecting a laptop to a monitor. Name a connector that can carry video.": "Mini DisplayPort",
+    "You want an offline backup of your files. Name a storage medium you could use.": "LTO tape",
+    "You want to turn a text description into an image. Name an AI tool or model that can do it.": "FLUX",
+    "You want to run an AI chat model on your own computer. Name a tool that can run it locally.": "Jan",
+    "You need a different password for every account. Name an app that can store them for you.": "KeePassXC",
+    "A website asks for a six-digit sign-in code. Name an authenticator app that generates one.": "Aegis Authenticator",
+    "Your team needs to track tasks and bugs. Name a tool you could use.": "Plane",
+    "You are selling something online. Name a service that can take payments for you.": "Paddle",
     "Name a programming language.": "Malbolge",
     "Name a sorting algorithm.": "Stooge sort",
     "Name a data structure.": "Van Emde Boas tree",
@@ -90,6 +104,55 @@ RARE = {
   "Name a company that famously pivoted.": "Fujifilm",
   "Name a password manager.": "Clipperz",
   "Name a pioneer of cryptography or computer security.": "James Ellis",
+    "Name a tool for testing APIs.": "Hurl",
+    "Name a command that lists files.": "eza",
+    "Name a database.": "DuckDB",
+    "Name a static-site hosting service.": "Neocities",
+    "Name a video calling app.": "Jitsi Meet",
+    "Name a large-file transfer service.": "SwissTransfer",
+    "Name a connector that carries video.": "Mini DisplayPort",
+    "Name an offline backup medium.": "LTO tape",
+    "Name an AI image generator.": "FLUX",
+    "Name a tool that runs LLMs locally.": "Jan",
+    "Name an app that stores passwords.": "KeePassXC",
+    "Name an app that generates TOTP codes.": "Aegis Authenticator",
+    "Name an issue tracker.": "Plane",
+    "Name an online payments provider.": "Paddle",
+    "Name a Vim quit command.": "cquit",
+    "Where can you host a Git repo?": "repo.or.cz",
+    "Name a terminal text editor.": "Kakoune",
+    "Name a code formatter.": "Fourmolu",
+    "Name a Git command used to undo changes.": "git apply -R",
+    "Name a terminal multiplexer.": "abduco",
+    "Name a Rust remake of a Unix command.": "sd",
+    "Name a service for hosting a personal blog.": "Write.as",
+    "Where can you read RSS feeds?": "Newsboat",
+    "Name a browser rendering engine.": "Servo",
+    "Name a decentralized social network or protocol.": "Scuttlebutt",
+    "Name a tool for sharing files on a local network.": "LANDrop",
+    "Name a web browser released before 2005.": "Konqueror",
+    "Name a handheld that plays PC games.": "OneXPlayer",
+    "Name a mechanical keyboard switch maker.": "Matias",
+    "Name a removable magnetic storage format.": "SuperDisk",
+    "Name a single-board computer.": "ODROID",
+    "Name a layout besides QWERTY.": "Workman",
+    "Name a processor instruction set.": "LoongArch",
+    "Name an open-weight LLM family.": "OLMo",
+    "Name an AI-first code editor.": "Void",
+    "Name a text-to-image diffusion model.": "Kandinsky 2.2",
+    "Name a speech-to-text model or toolkit.": "Kaldi",
+    "Name an LLM benchmark.": "DROP",
+    "Name a type of second factor.": "Smart card",
+    "Name a hardware security key.": "Token2 T2F2",
+    "Name an HTTP security response header.": "Cross-Origin-Opener-Policy",
+    "Name a chat app with end-to-end encryption.": "SimpleX Chat",
+    "Name a password hashing algorithm.": "Balloon hashing",
+    "Name a Heroku alternative.": "Disco",
+    "Name a product Google shut down.": "Google Code",
+    "Name a self-hosted Git forge.": "OneDev",
+    "Name a chat service you could use in 2005.": "QQ",
+    "Name a platform for running an online store.": "Saleor",
+    "Name a Google Analytics alternative.": "GoatCounter",
 }
 
 checks = 0
@@ -164,13 +227,21 @@ def play_run(client, mode, answers):
     check(status == 200 and state["status"] == "playing", f"{mode} start", f"status={status} body={state}")
     run_id = state["runId"]
     check("answers" not in json.dumps(state), "no answers leaked in play state")
+    check(state["prompt"]["remainingMs"] == 25000 and 0 <= state["prompt"]["startsInMs"] <= 1200, f"{mode} entrance preserves 25 seconds")
+    time.sleep(state["prompt"]["startsInMs"] / 1000 + 0.05)
+    status, rejected = client.req("POST", "/api/play/answer", {"runId": run_id, "answer": "zzqxnotananswer", "index": 0})
+    check(status == 200 and rejected.get("rejected") and "result" not in rejected and "reference" not in rejected, f"{mode} unknown answer rejected without revealing answers")
+    status, still_playing = client.req("GET", f"/api/play?mode={mode}")
+    check(still_playing["prompt"]["index"] == 0 and still_playing["score"] == 0 and not still_playing["results"], f"{mode} rejected answer leaves round open")
+    check(still_playing["prompt"]["startsInMs"] + still_playing["prompt"]["remainingMs"] <= state["prompt"]["startsInMs"] + state["prompt"]["remainingMs"], f"{mode} rejection does not extend deadline")
 
     total = 0
     tiers = []
     for index in range(7):
         prompt = state["prompt"]
+        time.sleep(prompt["startsInMs"] / 1000 + 0.05)
         guess = answers.get(prompt["text"], "zzzz")
-        status, result = client.req("POST", "/api/play/answer", {"runId": run_id, "answer": guess})
+        status, result = client.req("POST", "/api/play/answer", {"runId": run_id, "answer": guess, "index": index})
         check(status == 200, f"{mode} answer {index + 1}", f"status={status} body={result}")
         total += result["result"]["points"]
         tiers.append(result["result"]["tier"])
@@ -179,6 +250,11 @@ def play_run(client, mode, answers):
             break
         status, state = client.req("GET", f"/api/play?mode={mode}")
         check(status == 200 and state["status"] == "playing", f"{mode} next prompt {index + 2}")
+        if index == 0:
+            status, retried = client.req("POST", "/api/play/answer", {"runId": run_id, "answer": guess, "index": index})
+            check(status == 200 and retried["result"] == result["result"], f"{mode} retry returns saved answer")
+            status, unchanged = client.req("GET", f"/api/play?mode={mode}")
+            check(unchanged["prompt"]["index"] == 1 and unchanged["score"] == total, f"{mode} retry cannot answer next prompt")
 
     check(len(summary["rounds"]) == 7, f"{mode} summary has 7 rounds")
     check(summary["score"] == total, f"{mode} score matches round points", f"{summary['score']} vs {total}")
@@ -204,8 +280,14 @@ def main():
     status, data = alice.req("POST", "/api/auth/login", {"username": alice_name, "password": "wrongpass1"})
     check(status == 401, "wrong password rejected", f"status={status}")
 
-    status, data = Client().req("GET", "/api/play?mode=daily")
-    check(status == 401, "anonymous play rejected", f"status={status}")
+    guest = Client()
+    status, data = guest.req("GET", "/api/play?mode=daily")
+    check(status == 200 and data["status"] == "intro", "anonymous daily play starts as a guest", f"status={status}")
+    status, guest_run = guest.req("POST", "/api/play", {"mode": "daily"})
+    check(status == 200 and guest_run["status"] == "playing", "guest can start daily dive", f"status={status}")
+    guest_name = f"claimed_{STAMP}"
+    status, claimed = guest.req("POST", "/api/auth/signup", {"username": guest_name, "password": "devillion123"})
+    check(status == 201 and claimed["user"]["username"] == guest_name, "guest can claim a score with signup", f"status={status}")
 
     print("\n[daily]")
     daily, daily_tiers = play_run(alice, "daily", RARE)
@@ -224,7 +306,8 @@ def main():
         "share page renders result anonymously",
         str(response.status),
     )
-    check("reference:" in share_html, "share page reveals round answers")
+    check("Round details unlock" in share_html, "share page tells players when details unlock")
+    check("reference:" not in share_html, "share page hides current round answers")
     check("/play" in share_html, "share page links to today's dive")
     try:
         with urllib.request.urlopen(BASE + "/share/no_such_run_000") as response:
@@ -239,14 +322,7 @@ def main():
         today_html = response.read().decode(errors="replace")
     check(response.status == 200 and "Sealed" in today_html, "today's day page seals prompts", str(response.status))
     check("reference:" not in today_html, "today's day page hides answers")
-    with urllib.request.urlopen(BASE + f"/archive/{yesterday}") as response:
-        recap_html = response.read().decode(errors="replace")
-    check(
-        response.status == 200 and "reference:" in recap_html and "The seven prompts" in recap_html,
-        "past day page reveals prompts",
-        str(response.status),
-    )
-    for bad_day in ("2025-12-31", "2099-01-01", "not-a-day"):
+    for bad_day in (yesterday, "2025-12-31", "2099-01-01", "2026-02-30", "not-a-day"):
         try:
             with urllib.request.urlopen(BASE + f"/archive/{bad_day}") as response:
                 check(False, f"archive rejects {bad_day}", str(response.status))
@@ -319,10 +395,15 @@ def main():
         prompt = data["prompt"]
         guess = RARE.get(prompt["text"], "zzzz")
         # both answer the same thing; bob and alice should both score
-        status, data = alice.req("POST", f"/api/rooms/{code}/answer", {"answer": guess})
+        if round_index == 0:
+            status, rejected = alice.req("POST", f"/api/rooms/{code}/answer", {"answer": "zzqxnotananswer", "round": round_index + 1})
+            check(status == 409, "room rejects unknown guess")
+            status, unchanged = alice.req("GET", f"/api/rooms/{code}")
+            check(not unchanged["myAnswer"] and unchanged["answeredCount"] == 0, "room rejection does not lock player")
+        status, data = alice.req("POST", f"/api/rooms/{code}/answer", {"answer": guess, "round": round_index + 1})
         check(status == 200 and data["myAnswer"], f"alice locks round {round_index + 1}")
         expected_alice += data["myAnswer"]["points"]
-        status, data = bob.req("POST", f"/api/rooms/{code}/answer", {"answer": guess})
+        status, data = bob.req("POST", f"/api/rooms/{code}/answer", {"answer": guess, "round": round_index + 1})
         check(status == 200 and data["myAnswer"], f"bob locks round {round_index + 1}")
         expected_bob += data["myAnswer"]["points"]
 
@@ -344,6 +425,10 @@ def main():
     check(results.get(alice_name) == expected_alice, "alice room score matches", f"{results} vs {expected_alice}")
     check(results.get(bob_name) == expected_bob, "bob room score matches", f"{results} vs {expected_bob}")
     check(all(len(row["rounds"]) == 7 for row in data["results"]), "room results have 7 rounds each")
+    status, outside = Client().req("GET", f"/api/rooms/{code}")
+    check(status == 200 and not outside["isMember"] and outside["results"] is None, "room results stay private to members")
+    status, left = bob.req("POST", f"/api/rooms/{code}", {"action": "leave"})
+    check(status == 200 and not left["isMember"] and len(left["players"]) == 1, "leave removes the room member")
 
     print("\n[authenticated pages]")
     authed_paths = ["/play", "/unlimited", "/leaderboard", "/friends", "/rooms", "/me", "/archive"]
@@ -381,7 +466,7 @@ def main():
     print("\n[rate limiting]")
     # Use a fresh documentation IP per run so a long-lived dev server does
     # not retain the previous run's in-memory rate-limit bucket.
-    fake_ip_headers = {"X-Forwarded-For": f"203.0.113.{int(STAMP) % 250 + 1}"}
+    fake_ip_headers = {"X-Real-IP": f"203.0.113.{int(STAMP) % 250 + 1}"}
     limit_client = Client()
     codes = []
     for i in range(6):
@@ -407,7 +492,13 @@ def main():
         with urllib.request.urlopen(BASE + path) as response:
             check(response.status == 200, f"page {path} renders", str(response.status))
 
-    for path in ["/play", "/friends", "/rooms", "/me"]:
+    try:
+        with urllib.request.urlopen(BASE + "/play") as response:
+            check(response.status == 200, "page /play renders for guests", str(response.status))
+    except urllib.error.HTTPError as error:
+        check(False, "page /play renders for guests", str(error.code))
+
+    for path in ["/friends", "/rooms", "/me"]:
         try:
             with NO_REDIRECT.open(BASE + path) as response:
                 check(False, f"page {path} redirects anonymously", f"status={response.status}")

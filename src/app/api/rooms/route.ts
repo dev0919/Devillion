@@ -6,7 +6,7 @@ import { HOUR, rateLimit, tooManyRequests } from "@/lib/rate-limit";
 
 export async function GET() {
   const user = await getCurrentUser();
-  if (!user) return fail("Sign in first.", 401);
+  if (!user || user.isGuest) return fail("Sign in first.", 401);
 
   const rows = db()
     .prepare(
@@ -31,7 +31,7 @@ export async function GET() {
 
 export async function POST() {
   const user = await getCurrentUser();
-  if (!user) return fail("Sign in to host a room.", 401);
+  if (!user || user.isGuest) return fail("Sign in to host a room.", 401);
 
   const limit = rateLimit(`room:${user.id}`, 10, HOUR);
   if (!limit.ok) return tooManyRequests(limit.retryAfterSeconds, "Too many rooms created. Try again later.");

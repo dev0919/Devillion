@@ -9,6 +9,10 @@ export function fail(message: string, status = 400): Response {
 }
 
 export async function readJson<T>(request: Request): Promise<T | null> {
+  const contentType = request.headers.get("content-type")?.split(";")[0]?.trim();
+  if (contentType !== "application/json") return null;
+  const origin = request.headers.get("origin");
+  if (origin && origin !== new URL(process.env.DEVILION_SITE_URL ?? request.url).origin) return null;
   try {
     return (await request.json()) as T;
   } catch {

@@ -4,7 +4,7 @@ import { archiveDays } from "@/lib/social";
 import { todayKey } from "@/lib/daily";
 import { MAX_SCORE } from "@/lib/game-shared";
 
-export const metadata: Metadata = { title: "Archive — Devillion" };
+export const metadata: Metadata = { alternates: { canonical: "/archive" }, title: "Archive — Devillion" };
 
 export default async function ArchivePage() {
   const days = archiveDays(30);

@@ -1,6 +1,6 @@
-import { createSession, findUserByName, verifyPassword } from "@/lib/auth";
+import { claimGuestRuns, createSession, findUserByName, getCurrentUser, verifyPassword } from "@/lib/auth";
 import { fail, json, readJson } from "@/lib/api";
-import { MINUTE, limitRequest, tooManyRequests } from "@/lib/rate-limit";
+import { MINUTE, limitRequest, rateLimit, tooManyRequests } from "@/lib/rate-limit";
 
 export async function POST(request: Request) {
   const limit = limitRequest(request, "login", 10, 15 * MINUTE);
@@ -13,11 +13,16 @@ export async function POST(request: Request) {
     return fail("Username and password are required.");
   }
 
+  if (body.username.length > 20 || body.password.length > 200) return fail("Wrong username or password.", 401);
+  const accountLimit = rateLimit(`login-account:${body.username.trim().toLowerCase()}`, 12, 15 * MINUTE);
+  if (!accountLimit.ok) return tooManyRequests(accountLimit.retryAfterSeconds);
   const row = findUserByName(body.username.trim());
   if (!row || !verifyPassword(body.password, row.password_hash)) {
     return fail("Wrong username or password.", 401);
   }
 
+  const previous = await getCurrentUser();
+  if (previous?.isGuest) claimGuestRuns(previous.id, row.id);
   await createSession(row.id);
   return json({ user: { id: row.id, username: row.username } });
 }

@@ -12,6 +12,8 @@ export type Prompt = {
   text: string;
   /** The rare exemplar shown after the round. */
   reference: string;
+  source?: string;
+  match?: "command";
   answers: AnswerSpec[];
 };
 

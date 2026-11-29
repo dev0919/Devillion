@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getCurrentUser } from "@/lib/auth";
 import { LogoutButton } from "./logout-button";
+import { SiteNavVisibility } from "./site-nav-visibility";
 
 const links = [
   { href: "/play", label: "Daily" },
@@ -14,6 +15,7 @@ export async function SiteNav() {
   const user = await getCurrentUser();
 
   return (
+    <SiteNavVisibility>
     <header className="sticky top-0 z-40 border-b border-line/80 bg-abyss/95">
       <div className="mx-auto flex w-full max-w-6xl items-center gap-4 px-5 py-3 sm:px-8">
         <Link href="/" className="mono flex shrink-0 items-center gap-2 text-sm font-bold tracking-[0.2em] text-ink">
@@ -34,7 +36,7 @@ export async function SiteNav() {
         </nav>
 
         <div className="order-2 ml-auto flex shrink-0 items-center gap-2 sm:order-3">
-          {user ? (
+          {user && !user.isGuest ? (
             <>
               <Link
                 href="/me"
@@ -57,5 +59,6 @@ export async function SiteNav() {
         </div>
       </div>
     </header>
+    </SiteNavVisibility>
   );
 }

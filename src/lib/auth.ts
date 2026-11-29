@@ -10,12 +10,14 @@ export type User = {
   id: string;
   username: string;
   createdAt: number;
+  isGuest: boolean;
 };
 
 type UserRow = {
   id: string;
   username: string;
   password_hash: string;
+  is_guest: number;
   created_at: number;
 };
 
@@ -45,6 +47,9 @@ export function validateCredentials(
   if (!/^[a-zA-Z0-9_]{3,20}$/.test(name)) {
     return { ok: false, error: "Username must be 3-20 characters: letters, numbers, underscore." };
   }
+  if (name.toLowerCase().startsWith("guest_")) {
+    return { ok: false, error: "That username prefix is reserved." };
+  }
   if (password.length < 8 || password.length > 200) {
     return { ok: false, error: "Password must be at least 8 characters." };
   }
@@ -68,6 +73,21 @@ export async function createSession(userId: string): Promise<string> {
   return token;
 }
 
+/** Start a temporary identity so the daily dive can be played without signup. */
+export async function createGuestSession(): Promise<User> {
+  const user = {
+    id: newId(16),
+    username: `guest_${newId(5)}`,
+    createdAt: Date.now(),
+    isGuest: true,
+  } satisfies User;
+  db()
+    .prepare("INSERT INTO users (id, username, password_hash, created_at, is_guest) VALUES (?, ?, '', ?, 1)")
+    .run(user.id, user.username, user.createdAt);
+  await createSession(user.id);
+  return user;
+}
+
 export async function destroySession(): Promise<void> {
   const store = await cookies();
   const token = store.get(SESSION_COOKIE)?.value;
@@ -82,7 +102,7 @@ export async function getCurrentUser(): Promise<User | null> {
 
   const row = db()
     .prepare(
-      `SELECT u.id, u.username, u.created_at, s.expires_at
+      `SELECT u.id, u.username, u.created_at, u.is_guest, s.expires_at
        FROM sessions s JOIN users u ON u.id = s.user_id
        WHERE s.token = ?`,
     )
@@ -93,7 +113,12 @@ export async function getCurrentUser(): Promise<User | null> {
     db().prepare("DELETE FROM sessions WHERE token = ?").run(token);
     return null;
   }
-  return { id: row.id, username: row.username, createdAt: row.created_at };
+  return {
+    id: row.id,
+    username: row.username,
+    createdAt: row.created_at,
+    isGuest: row.is_guest === 1,
+  };
 }
 
 export function findUserByName(username: string): UserRow | undefined {
@@ -108,12 +133,35 @@ export function createUser(username: string, password: string): User {
   db()
     .prepare("INSERT INTO users (id, username, password_hash, created_at) VALUES (?, ?, ?, ?)")
     .run(id, username, hashPassword(password), now);
-  return { id, username, createdAt: now };
+  return { id, username, createdAt: now, isGuest: false };
+}
+
+/** Move a guest's completed and in-progress runs onto a newly created account. */
+export function claimGuestRuns(guestId: string, userId: string): void {
+  if (guestId === userId) return;
+  const connection = db();
+  connection.exec("BEGIN IMMEDIATE");
+  try {
+    const guest = connection.prepare("SELECT is_guest FROM users WHERE id = ?").get(guestId);
+    if (guest?.is_guest === 1) {
+      // Keep the account's existing daily run on conflicts. Preserve the guest
+      // record and its share links if it still owns another run.
+      connection.prepare("UPDATE OR IGNORE runs SET user_id = ? WHERE user_id = ?").run(userId, guestId);
+      connection.prepare("DELETE FROM sessions WHERE user_id = ?").run(guestId);
+      connection.prepare("DELETE FROM users WHERE id = ? AND NOT EXISTS (SELECT 1 FROM runs WHERE user_id = ?)").run(guestId, guestId);
+    }
+    connection.exec("COMMIT");
+  } catch (error) {
+    connection.exec("ROLLBACK");
+    throw error;
+  }
 }
 
 export function userById(id: string): User | null {
-  const row = db().prepare("SELECT id, username, created_at FROM users WHERE id = ?").get(id) as
-    | { id: string; username: string; created_at: number }
+  const row = db().prepare("SELECT id, username, created_at, is_guest FROM users WHERE id = ?").get(id) as
+    | { id: string; username: string; created_at: number; is_guest: number }
     | undefined;
-  return row ? { id: row.id, username: row.username, createdAt: row.created_at } : null;
+  return row
+    ? { id: row.id, username: row.username, createdAt: row.created_at, isGuest: row.is_guest === 1 }
+    : null;
 }

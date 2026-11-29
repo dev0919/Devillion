@@ -137,7 +137,7 @@ async function main() {
   };
 
   const text = async (expression) => {
-    const result = await page.send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true });
+    const result = await page.send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true, userGesture: true });
     if (result.exceptionDetails) throw new Error(result.exceptionDetails.text);
     return result.result.value;
   };
@@ -187,7 +187,154 @@ async function main() {
     return body;
   };
 
-  // Anonymous auth screens first, before the session cookie is installed.
+  // Verify the actual guest entry and first round at both viewport sizes.
+  const desktop = { width: 1440, height: 1000, deviceScaleFactor: 2, mobile: false };
+  const mobile = { width: 390, height: 844, deviceScaleFactor: 3, mobile: true };
+  const checkGameViewport = async (label) => {
+    const fits = await text(`(() => {
+      const stage = document.querySelector('.game-stage')?.getBoundingClientRect();
+      const action = document.querySelector('#answer') ?? document.querySelector('.game-descent-button');
+      const bounds = action?.getBoundingClientRect();
+      return stage && bounds && stage.x === 0 && stage.y === 0 &&
+        Math.abs(stage.width - innerWidth) <= 1 && stage.height >= innerHeight &&
+        document.documentElement.scrollWidth <= innerWidth && bounds.bottom <= innerHeight &&
+        !document.querySelector('nav') && !document.querySelector('footer');
+    })()`);
+    if (!fits) problems.push(`${label}: game does not fit the viewport`);
+  };
+  await page.send('Page.addScriptToEvaluateOnNewDocument', { source: `
+    window.__audioProbe = { contexts: [], starts: 0 };
+    const NativeAudioContext = window.AudioContext;
+    window.AudioContext = class extends NativeAudioContext {
+      constructor(...args) { super(...args); window.__audioProbe.contexts.push(this); }
+      createOscillator() {
+        const oscillator = super.createOscillator();
+        const start = oscillator.start.bind(oscillator);
+        oscillator.start = (...args) => { window.__audioProbe.starts++; return start(...args); };
+        return oscillator;
+      }
+    };
+  ` });
+  await navigate(BASE + '/');
+  if (!await waitFor("!!document.querySelector('.game-descent-button')")) throw new Error('guest intro missing');
+  await text('document.fonts.ready.then(() => true)');
+  await checkGameViewport('guest desktop intro');
+  await shot('guest-desktop-intro');
+  await setViewport(mobile);
+  await checkGameViewport('guest mobile intro');
+  await shot('guest-mobile-intro');
+  await click('.game-descent-button');
+  if (!await waitFor("!!document.querySelector('#answer') && !document.querySelector('#answer').disabled")) throw new Error('guest round missing');
+  if (!await text("!!document.querySelector('.game-sonar [aria-hidden]') && !!document.querySelector('.game-input-column .game-timer-track')")) problems.push('timer: sonar or input fuse missing');
+  if (!await text("window.__audioProbe.contexts.length === 1 && window.__audioProbe.contexts[0].state === 'running' && window.__audioProbe.starts >= 4")) {
+    problems.push('audio: descent did not start on one running context');
+  }
+  await checkGameViewport('guest mobile round');
+  await shot('guest-mobile-round');
+  await setViewport(desktop);
+  await checkGameViewport('guest desktop round');
+  await shot('guest-desktop-round');
+  const guestPrompt = await text("document.querySelector('#game-prompt')?.textContent");
+  await type('#answer', rare[guestPrompt] ?? 'Malbolge');
+  await click('form button[type="submit"]');
+  await waitFor("!!document.querySelector('.game-reveal')");
+  const firstPrompt = await text("document.querySelector('#game-prompt')?.textContent");
+  const cameraBefore = await text("document.querySelector('.game-depth-world').getBoundingClientRect().top");
+  if (!await text("document.querySelectorAll('.game-answer-scale-level').length === 6 && !!document.querySelector('.game-descending-answer')")) problems.push('descent: per-answer tier scale or travelling answer missing');
+  const scaleBefore = await text("document.querySelector('.game-answer-scale-track').getBoundingClientRect().top");
+  if (!await text("document.querySelector('.game-reveal').dataset.descending === 'true' && document.querySelector('.game-reveal button').disabled")) problems.push('descent: no visible journey before landing');
+  await shot('guest-desktop-descending');
+  await sleep(650);
+  const cameraAfter = await text("document.querySelector('.game-depth-world').getBoundingClientRect().top");
+  const scaleAfter = await text("document.querySelector('.game-answer-scale-track').getBoundingClientRect().top");
+  if (scaleAfter >= scaleBefore - 20) problems.push('descent: answer rarity scale did not scroll');
+  if (cameraAfter >= cameraBefore - 20) problems.push('descent: world did not move upward as depth increased');
+  await setViewport(mobile);
+  await shot('guest-mobile-descending');
+  await waitFor("document.querySelector('.game-reveal')?.dataset.descending === 'false'");
+  await sleep(500);
+  if (!await text("document.querySelector('.game-depth-readout').textContent === '1,000m' && document.querySelectorAll('.game-depth-zone').length === 6")) problems.push('descent: incorrect depth or missing tech zones');
+  await setViewport(desktop);
+  if (!await text("window.__audioProbe.contexts.length === 1 && window.__audioProbe.starts >= 10")) problems.push('audio: submit/reveal did not reuse unlocked context');
+  await click('.game-sound');
+  const mutedNotes = await text('window.__audioProbe.starts');
+  if (!await text("localStorage.getItem('devillion-sound') === 'off' && document.querySelector('.game-sound').getAttribute('aria-pressed') === 'false'")) problems.push('audio: mute preference not saved');
+  if (!await text(`document.querySelector('#game-prompt')?.textContent === ${JSON.stringify(firstPrompt)} && !!document.querySelector('.game-reveal') && !document.querySelector('#answer')`)) {
+    problems.push('guest reveal: prompt disappeared or advanced automatically');
+  }
+  await shot('guest-desktop-reveal');
+  await setViewport(mobile);
+  const revealFits = await text(`(() => {
+    const prompt = document.querySelector('#game-prompt')?.getBoundingClientRect();
+    const next = document.querySelector('.game-reveal button')?.getBoundingClientRect();
+    const landing = document.querySelector('.game-reveal-landing');
+    return prompt && next && landing && prompt.top >= 0 && next.bottom <= innerHeight &&
+      document.documentElement.scrollWidth <= innerWidth && getComputedStyle(landing).opacity === '1';
+  })()`);
+  if (!revealFits) problems.push('guest mobile reveal: prompt, result or continue control clipped');
+  await shot('guest-mobile-reveal');
+  await page.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+  if (!await text("getComputedStyle(document.querySelector('.game-reveal-landing')).opacity === '1' && document.querySelectorAll('.game-depth-zone').length === 6")) {
+    problems.push('reduced motion: reveal is not immediately readable');
+  }
+  await page.send('Emulation.setEmulatedMedia', { features: [] });
+  await setViewport(desktop);
+  await click('.game-reveal button');
+  if (!await waitFor("!!document.querySelector('#answer') && !document.querySelector('#answer').disabled && document.body.innerText.includes('PROMPT 2 OF 7')")) {
+    problems.push('guest reveal: explicit next prompt did not advance');
+  }
+  if (await text('window.__audioProbe.starts') !== mutedNotes) problems.push('audio: notes scheduled while muted');
+  if (!await text("document.querySelector('.game-depth-readout').textContent === '1,000m'")) problems.push('descent: next prompt reset the camera');
+  // Rejected guesses keep the same prompt and deadline until time runs out.
+  const rejectedPrompt = await text("document.querySelector('#game-prompt').textContent");
+  await type('#answer', 'not-an-accepted-answer-xyz');
+  await click('form button[type="submit"]');
+  await waitFor("!!document.querySelector('.game-answer-controls [role=alert]')");
+  if (!await text(`!document.querySelector('.game-reveal') && document.querySelector('#game-prompt').textContent === ${JSON.stringify(rejectedPrompt)} && !document.querySelector('#answer').disabled`)) problems.push('rejection: invalid guess consumed the round');
+  await shot('guest-rejected-answer');
+  await setViewport(mobile);
+  await checkGameViewport('mobile rejected answer');
+  await shot('guest-mobile-rejected-answer');
+  await setViewport(desktop);
+  if (!await waitFor("!!document.querySelector('.game-reveal-landing')", 30000)) problems.push('rejection: invalid answer at expiry did not end round');
+  if (!await text("document.querySelector('.game-reveal h2')?.textContent === 'Nothing landed' && !document.querySelector('.game-reveal-points') && document.querySelector('.game-reveal-answer')?.textContent.includes('not-an-accepted-answer-xyz')")) problems.push('rejection: expiry showed fake reward or substituted a reference answer');
+  if (!await text("document.querySelector('.game-depth-readout').textContent === '1,000m' && document.querySelector('.game-reveal').dataset.descending === 'false'")) problems.push('descent: zero-point answer moved the camera');
+  await click('.game-reveal button');
+  await waitFor("!!document.querySelector('#answer') && !document.querySelector('#answer').disabled");
+  await page.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+  const reducedPrompt = await text("document.querySelector('#game-prompt').textContent");
+  await type('#answer', rare[reducedPrompt]);
+  await click('form button[type="submit"]');
+  if (!await text("document.querySelector('.game-reveal')?.dataset.descending === 'false' && document.querySelector('.game-depth-readout').textContent === '2,000m'")) problems.push('reduced motion: descent did not skip to destination');
+  await page.send('Emulation.setEmulatedMedia', { features: [] });
+  await page.send('Page.reload');
+  await waitFor("!!document.querySelector('.game-sound')");
+  if (!await text("document.querySelector('.game-sound').getAttribute('aria-pressed') === 'false'")) problems.push('audio: mute did not survive reload');
+  await click('.game-sound');
+  if (!await text("window.__audioProbe.contexts[0]?.state === 'running' && window.__audioProbe.starts > 0")) problems.push('audio: unmute did not restore sound');
+
+  await waitFor("!!document.querySelector('#answer') && !document.querySelector('#answer').disabled");
+  const expiryPrompt = await text("document.querySelector('#game-prompt').textContent");
+  await type('#answer', rare[expiryPrompt]);
+  // Real elapsed time: a network failure must not restart the round clock.
+  await text(`(() => {
+    const original = window.fetch;
+    window.fetch = (...args) => {
+      if (args[0] === '/api/play/answer') { window.fetch = original; return Promise.reject(new Error('Simulated offline')); }
+      return original(...args);
+    };
+  })()`);
+  const timeBeforeFailure = await text("Number(document.querySelector('.game-sonar span').textContent)");
+  await click('form button[type=submit]');
+  const timeAfterFailure = await text("Number(document.querySelector('.game-sonar span').textContent)");
+  if (timeAfterFailure > timeBeforeFailure || timeAfterFailure < timeBeforeFailure - 3) problems.push('timer: failed request reset the clock');
+  if (!await waitFor("document.querySelector('.game-answer-controls')?.classList.contains('is-urgent')", 30000)) problems.push('timer: last-five-second warning missing');
+  await shot('guest-timer-urgent');
+  if (!await waitFor("!!document.querySelector('.game-reveal')", 10000)) problems.push('timer: expiry did not submit');
+  await waitFor("!!document.querySelector('.game-reveal-landing')");
+  if (!await text(`document.querySelector('.game-reveal-answer')?.textContent.includes(${JSON.stringify(rare[expiryPrompt])}) && document.querySelector('.game-reveal-points')?.textContent.includes('+25')`)) problems.push('timer: typed answer lost at expiry');
+
+  // Anonymous auth screens first, before the account session is installed.
   await step("00-login", "/login", false);
   await step("00-signup", "/signup", false);
 
@@ -205,10 +352,9 @@ async function main() {
   await step("01-landing", "/");
   await step("02-play-intro", "/play");
   await click('button.btn-primary');
-  await sleep(900);
+  await waitFor("!!document.querySelector('#answer') && !document.querySelector('#answer').disabled");
   await shot("03-play-round");
-  const round = await text("document.body.innerText");
-  if (!/\d+s/.test(round)) problems.push("play: countdown not visible");
+  if (!await text("!!document.querySelector('.game-sonar[role=timer]')")) problems.push("play: countdown not visible");
 
   let shotIndex = 0;
   for (let index = 0; index < 7; index += 1) {
@@ -217,20 +363,21 @@ async function main() {
     await type("#answer", guess);
     await click('form button[type="submit"]');
     const revealed = await waitFor(
-      "/you said|timer expired|not in the accepted/i.test(document.body.innerText)",
+      "document.querySelector('.game-reveal')?.dataset.descending === 'false'",
       6000,
     );
-    if (index === 0) await shot("04-play-reveal");
+    if (index === 0) { await sleep(500); await shot("04-play-reveal"); }
     if (!revealed) problems.push(`play: reveal did not render on round ${index + 1}`);
+    await click('button.btn-primary');
     const advancedExpression = index === 6
       ? "[...document.querySelectorAll('button')].some((button) => /copy result|share link/i.test(button.textContent ?? ''))"
-      : "!!document.querySelector('#answer')";
+      : "!!document.querySelector('#answer') && !document.querySelector('#answer').disabled";
     const advanced = await waitFor(advancedExpression, 15000);
     if (!advanced) problems.push(`play: round ${index + 1} did not advance`);
     shotIndex = index;
   }
   if (shotIndex !== 6) problems.push("play: did not reach seven rounds");
-  await sleep(2400);
+  await sleep(400);
   await waitFor("[...document.querySelectorAll('button')].some((button) => /share link/i.test(button.textContent ?? ''))", 15000);
   const settledSummary = await text("document.body.innerText");
   const hasShareButton = await text("[...document.querySelectorAll('button')].some((button) => /share link/i.test(button.textContent ?? ''))");
@@ -243,6 +390,24 @@ async function main() {
   await step("09-me", "/me");
   await step("10-archive", "/archive");
   await step("11-unlimited", "/unlimited");
+  await page.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
+  await waitFor("!!document.querySelector('.game-descent-button')");
+  await click(".game-descent-button");
+  for (let index = 0; index < 7; index += 1) {
+    if (!await waitFor("!!document.querySelector('#answer') && !document.querySelector('#answer').disabled")) {
+      throw new Error(`unlimited: round ${index + 1} did not open`);
+    }
+    const prompt = await text("document.querySelector('#game-prompt').textContent");
+    await type("#answer", rare[prompt]);
+    await click('form button[type="submit"]');
+    if (!await waitFor("document.querySelector('.game-reveal')?.dataset.descending === 'false'")) {
+      throw new Error(`unlimited: round ${index + 1} did not reveal`);
+    }
+    await click(".game-reveal .game-descent-button");
+  }
+  const unlimitedFinished = await waitFor("document.body.innerText.includes('/ 175')");
+  if (!unlimitedFinished) problems.push("unlimited: finished dive did not display a summary");
+  await shot("11-unlimited-summary");
   await step("14-profile", `/users/${username}`);
 
   // Share page for the finished daily run.
@@ -250,16 +415,14 @@ async function main() {
     await fetch(`${BASE}/api/play?mode=daily`, { headers: { cookie: `dv_session=${token}` } })
   ).json();
   const shareBody = await step("15-share", `/share/${playState.summary.runId}`);
-  if (!shareBody.includes(username) || !shareBody.includes("reference:")) {
-    problems.push("share: result or references missing");
+  if (!shareBody.includes(username) || !shareBody.includes("Round details unlock") || shareBody.includes("reference:")) {
+    problems.push("share: result missing or current-day answers exposed");
   }
 
-  // Archive day pages: today is sealed, yesterday is revealed.
+  // A clean database exposes today's sealed recap without inventing old dives.
   const dayKey = (offset) => new Date(Date.now() + offset * 86_400_000).toISOString().slice(0, 10);
   const sealedBody = await step("16-archive-today", `/archive/${dayKey(0)}`);
   if (!sealedBody.includes("Sealed")) problems.push("archive today: sealed notice missing");
-  const recapBody = await step("17-archive-recap", `/archive/${dayKey(-1)}`);
-  if (!recapBody.includes("reference:")) problems.push("archive recap: references missing");
 
   // mobile pass
   await setViewport({ width: 390, height: 844, deviceScaleFactor: 3, mobile: true });

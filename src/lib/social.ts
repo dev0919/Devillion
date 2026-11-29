@@ -42,7 +42,7 @@ export function leaderboard(
     .prepare(
       `SELECT r.id AS run_id, r.user_id, u.username, r.score, r.total_ms
        FROM runs r JOIN users u ON u.id = r.user_id
-       WHERE r.mode = 'daily' AND r.day = ? AND r.status = 'finished' ${friendsClause}
+       WHERE r.mode = 'daily' AND r.day = ? AND r.status = 'finished' AND u.is_guest = 0 ${friendsClause}
        ORDER BY r.score DESC, r.total_ms ASC, u.username ASC
        LIMIT 100`,
     )
@@ -83,10 +83,16 @@ export function isFollowing(followerId: string | null, followeeId: string): bool
 export function friendRows(viewerId: string): FriendRow[] {
   const users = db()
     .prepare(
-      `SELECT u.id, u.username,
+       `SELECT u.id, u.username, u.created_at,
         EXISTS(SELECT 1 FROM follows f WHERE f.follower_id = ? AND f.followee_id = u.id) AS following,
         EXISTS(SELECT 1 FROM follows f WHERE f.follower_id = u.id AND f.followee_id = ?) AS follows_me
-       FROM users u WHERE u.id != ? ORDER BY u.username ASC LIMIT 200`,
+       FROM users u
+       WHERE u.id != ? AND u.is_guest = 0 AND (
+         following = 1 OR follows_me = 1 OR u.id IN (
+           SELECT id FROM users WHERE is_guest = 0 ORDER BY username ASC LIMIT 200
+         )
+       )
+       ORDER BY u.username ASC`,
     )
     .all(viewerId, viewerId, viewerId) as {
     id: string;
@@ -120,16 +126,17 @@ export function searchUsers(query: string, viewerId: string, limit = 10): Friend
   const q = `%${escaped}%`;
   const users = db()
     .prepare(
-      `SELECT u.id, u.username,
+       `SELECT u.id, u.username, u.created_at,
         EXISTS(SELECT 1 FROM follows f WHERE f.follower_id = ? AND f.followee_id = u.id) AS following,
         EXISTS(SELECT 1 FROM follows f WHERE f.follower_id = u.id AND f.followee_id = ?) AS follows_me
        FROM users u
-       WHERE u.id != ? AND u.username LIKE ? ESCAPE '\\'
-       ORDER BY u.username ASC LIMIT ?`,
+       WHERE u.id != ? AND u.is_guest = 0 AND u.username LIKE ? ESCAPE '\\'
+        ORDER BY (u.username = ?) DESC, (u.username LIKE ? || '%') DESC, u.created_at DESC, u.username ASC LIMIT ?`,
     )
-    .all(viewerId, viewerId, viewerId, q, limit) as {
+    .all(viewerId, viewerId, viewerId, q, query.trim(), query.trim(), limit) as {
     id: string;
     username: string;
+    created_at: number;
     following: number;
     follows_me: number;
   }[];
