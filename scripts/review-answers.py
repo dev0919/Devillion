@@ -43,4 +43,17 @@ with sqlite3.connect(f"{args.database.resolve().as_uri()}?mode=ro", uri=True) as
         ORDER BY count DESC, prompt_id, normalized_answer
         LIMIT 200
     """)
-    print(json.dumps({"known": known, "unrecognized": [dict(row) for row in unknown]}, indent=2))
+    reports = connection.execute("""
+        SELECT prompt_id, normalized_answer, MIN(raw_answer) AS example,
+               COUNT(*) AS reports, MIN(created_at) AS first_reported_at,
+               MAX(created_at) AS last_reported_at
+        FROM answer_reports
+        GROUP BY prompt_id, normalized_answer
+        ORDER BY reports DESC, last_reported_at DESC
+        LIMIT 200
+    """)
+    print(json.dumps({
+        "known": known,
+        "unrecognized": [dict(row) for row in unknown],
+        "reported_valid_answers": [dict(row) for row in reports],
+    }, indent=2))

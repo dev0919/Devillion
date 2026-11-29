@@ -1,0 +1,223 @@
+# Independent player guesses. Rows contain a prompt ID, accepted guesses, and rejected guesses.
+# Separate guesses with semicolons; write guess=expected canonical when the exact mapping matters.
+# Under a category heading, slugs use that category's authored-bank IDs.
+practical-api-client-v2|postman;Insomnia;Thunder Client;curl;Powershell Invoke-RestMethod|PostgreSQL
+practical-terminal-v2|ls;dir;find .;ls -ltr;Get-ChildItem -Force|pwd
+practical-database-v2|Postgres;Microsoft Access;IBM Db2;D1;H2;RocksDB|Excel
+practical-deploy-v2|GitHub Pages;Vercel;Netlify;Amazon S3;GitLab Pages;Azure Static Web Apps;Cloudflare Pages|Git
+practical-video-call-v2|Zoom;Google Meet;Teams;Skype;Viber;LINE;Instagram|Google Sheets
+practical-large-file-v2|WeTransfer;Google Drive;OneDrive;Dropbox;Send Anywhere;Filemail;Wormhole|Google Docs
+practical-monitor-v2|HDMI;USB-C;DisplayPort;VGA;RCA;SCART;S-Video|USB Type-A
+practical-backup-v2|External hard drive;USB stick;HDD;SD card;Blu-ray;LTO tape;CD-R|Google Drive
+practical-ai-image-v2|Midjourney;DALL-E;ChatGPT;Gemini;Adobe Firefly;Ideogram;Canva Magic Media|Photoshop without AI
+practical-local-ai-v2|Ollama;LM Studio;llama.cpp;GPT4All;llamafile;MLX LM;KoboldCpp;text-generation-webui|ChatGPT web
+practical-passwords-v2|1Password;Bitwarden;Chrome Password Manager;Apple Passwords;Microsoft Edge;RoboForm;KeePassDX|Notes
+practical-authenticator-v2|Google Authenticator;Microsoft Authenticator;Authy;Aegis;Ente Auth;1Password;2FAS|SMS
+practical-project-tracker-v2|Jira;Linear;GitHub Issues;Trello;Azure Boards;YouTrack;MantisBT|Git
+practical-payments-v2|Stripe;PayPal;Razorpay;Cashfree;PhonePe Payment Gateway;Adyen;Square|Shopify themes
+quit-vim-v1|:q;:q!;:wq;:qa!;:wq!;:qall!;ZZ;ZQ|Ctrl-Z;:w
+git-forges-v2|GitHub;GitLab;Bitbucket;Azure Repos;AWS CodeCommit;GitHub Enterprise Server|Git
+terminal-editors-v2|Vim;vi;nano;Emacs;Helix;ed;ne|Microsoft Word
+format-code-v2|Prettier;VS Code;clang-format;rustfmt;Black;PHP CS Fixer;Ruff;Dart format|Git
+git-undo-v2|git revert;git reset --hard;git restore;git merge --abort;git rebase --abort|git status
+term-multiplexer-v2|tmux;screen;Zellij;Byobu;WezTerm|GNOME Terminal
+utils-rust-v2|ripgrep;bat;fd;eza;uutils;dust|GNU grep
+personal-sites-v2|WordPress;Blogger;GitHub Pages;Medium;Tumblr;Neocities;Squarespace|Google Search
+rss-readers-v2|Feedly;NewsBlur;Inoreader;Reeder;FreshRSS;Thunderbird;Feeder|Google Reader
+browser-engines-v2|Blink;WebKit;Gecko;KHTML;EdgeHTML;Trident;AppleWebKit|Chrome
+enshittification-v2|Mastodon;ActivityPub;Bluesky;ATProto;Nostr;Lemmy;Matrix|Facebook
+file-drop-v2|AirDrop;Nearby Share;Quick Share;SMB;LocalSend;PairDrop;Syncthing|WeTransfer
+old-web-v2|Internet Explorer;IE;Safari;Firefox;Opera;Netscape;Mosaic;Dillo|Chrome;Facebook
+handheld-games-v2|Steam Deck;ROG Ally;Legion Go;GPD Win;AYANEO;ONEXPLAYER|Game Boy
+mechanical-keys-v2|Cherry MX;Gateron;Kailh;Outemu;TTC;Akko;Razer;Logitech|Keychron keycaps
+retro-storage-v2|Floppy;Zip;Jaz;DAT;LTO;QIC tape;SuperDisk|CD-R
+tiny-computers-v2|Raspberry Pi;BeagleBone Black;Orange Pi;Jetson Nano;RockPro64;LattePanda|Intel Core i7
+cpu-architectures-v2|x86;ARM;AMD64;MIPS;RISC-V;PowerPC;Z80;6502|Intel
+model-weights-v2|Llama 3;Qwen 2.5;Gemma;DeepSeek R1;GPT-OSS;Mixtral;Phi-3;Mistral;Kimi K2|GPT-4o
+coding-editors-v2|Kiro IDE=Kiro;Cursor;VS Code;Windsurf;Replit;Xcode;Zed;Antigravity;Visual Studio;Xcode 26|Grok;Prettier
+diffusion-models-v2|Stable Diffusion;SDXL;DALL-E 2;Imagen;FLUX;Kandinsky;Pony Diffusion|Whisper
+speech-to-text-v2|Whisper;Vosk;DeepSpeech;wav2vec;Google Speech-to-Text;Azure Speech;Amazon Transcribe;WhisperX|Suno
+ai-benchmarks-v2|MMLU;HumanEval;GSM8K;SWE-bench;MMLU-Pro;GPQA Diamond;BIG-bench Hard|PyTorch
+web-security-headers-v2|CSP;HSTS;X-Frame-Options;Permissions-Policy;COOP;X-XSS-Protection|Cookie
+private-messaging-v2|Signal;WhatsApp;iMessage;Telegram Secret Chats;Messenger;Google Messages;Briar|Slack
+hashing-v2|bcrypt;Argon2id;PBKDF2;scrypt;yescrypt;SHA-crypt|AES
+heroku-alts-v2|Railway;Render;Fly;DigitalOcean;Vercel;Netlify;Elastic Beanstalk;Platform.sh|Git
+dead-google-v2|Google+;Google Reader;Stadia;Hangouts;Google Podcasts;Google Cloud Print;Google Jamboard|Google Maps
+github-alternatives-v2|GitLab;Gitea;Forgejo;OneDev;GitBucket;Bitbucket Server|GitHub.com
+old-messengers-v2|AIM;Skype;MSN;Yahoo Messenger;ICQ;Google Talk;QQ;Gadu-Gadu|Slack;Discord
+shop-platforms-v2|snapdeal=Snapdeal;Flipkart Seller=Flipkart;Meesho;Etsy;Amazon Seller Central;eBay Stores=eBay;TikTok Shop;Myntra;JioMart;Wix|Stripe payments API
+web-analytics-v2|Plausible;Matomo;Fathom;Umami;PostHog;Mixpanel;Microsoft Clarity;Statcounter;Piwik PRO|Google Tag Manager
+@programming
+pre-git|SVN;CVS;Perforce;RCS;SCCS;PVCS;MKS Source Integrity|GitHub
+shell|bash;sh;zsh;cmd.exe;fish;pwsh;tcsh;ash|Windows Terminal
+terminal-emulator|Windows Terminal;iTerm;Terminal;PuTTY;xterm;Konsole;Kitty;Ghostty|Bash
+file-search|find;fd;locate;Get-ChildItem;where;Everything;Spotlight mdfind|pwd
+inspect-process|Task Manager;Activity Monitor;top;ps;htop;tasklist;Get-Process|pwd
+text-search|grep;rg;findstr;awk;ag;PowerShell Select-String;sift|ping
+json-tools|jq;yq;PowerShell;JMESPath CLI;JSONata CLI;fx;Miller|curl
+package-js|npm;yarn;pnpm;bun;Deno;Bower;cnpm;Yarn Berry|pip
+package-linux|apt-get;dnf;pacman;apk;Nix;Snap;Flatpak;dpkg;RPM|npm
+static-generator|Hugo;Jekyll;Gatsby;Astro;Next.js;11ty;Docusaurus;VitePress;Hexo;Nuxt|Express
+css-framework|Bootstrap;Tailwind;Bulma;Foundation;UnoCSS;Tachyons;W3.CSS;Semantic UI|React
+desktop-framework|Electron;Qt;GTK;Tauri;Flutter;WinUI;WPF;.NET MAUI;Swing|Express
+git-gui|Sourcetree;GitHub Desktop;GitKraken;VS Code;Git GUI;Gitg;TortoiseGit|GitHub Actions
+repl|Python;Node.js;Ruby;R;Julia;Clojure;PowerShell;Groovy;Swift|HTML
+compiled|C++;C#;Rust;Go;Swift;Fortran;Kotlin;Java;Objective-C;Assembly|CSS
+jvm|Kotlin;Scala;Groovy;Clojure;JRuby;Jython;BeanShell;GraalJS|Ruby MRI
+functional|Haskell;Elm;Elixir;Clojure;F#;OCaml;SML;PureScript;Agda;Idris|CSS
+query-language|SQL;GraphQL;SPARQL;Cypher;Datalog;MQL;JPQL;LINQ;Lucene Query Syntax|HTML
+sort|quick sort;merge sort;selection sort;heap sort;topological sort;bucket sort;introsort;bogosort|binary search
+graph|BFS;DFS;Dijkstra;A*;Bellman-Ford;Uniform-cost search;Greedy best-first search;Topological traversal|bubble sort
+data-structures|array;list;linked list;stack;queue;ordered map;B+ tree;red-black tree;binary search tree|plain hash set
+serialization|JSON;XML;YAML;protobuf;MessagePack;Parquet;Pickle;Thrift;Ion;ORC|HTTPS
+tests|Selenium;Playwright;Puppeteer;Cypress;WebDriver;Nightwatch;Capybara;Robot Framework|Jest
+ci|GitHub Actions;Jenkins;GitLab CI/CD;CircleCI;Travis;Azure DevOps;Bamboo;GitHub Workflows;AppVeyor|Git
+container-runtime|Docker;Podman;runc;containerd;LXC;CRI-O;Apptainer;Singularity;systemd-nspawn;Bubblewrap|Kubernetes
+pre-web-language|C;COBOL;FORTRAN;BASIC;Pascal;Smalltalk;C++;Logo;Modula-2;Scheme;ABAP|Python
+experimental-language|Brainfuck;Malbolge;Befunge;LOLCODE;Whitespace;Ook;Shakespeare;Rockstar;Velato;Unlambda|JavaScript
+bus-messaging|Kafka;RabbitMQ;NATS;SQS;Pulsar;IBM MQ;Azure Service Bus;Apache RocketMQ;Mosquitto;EMQX|SQLite
+@internet
+pre-slack|Skype;AIM;Yahoo Messenger;ICQ;Google Talk;HipChat;IRC;WhatsApp;Telegram;WeChat;BBM;Viber;Kik|Discord
+pre-google|AltaVista;Lycos;Yahoo;Ask Jeeves;Excite;WebCrawler;Netscape Search;W3Catalog|Bing
+personal-web-90s|GeoCities;Angelfire;Tripod;Xoom;FortuneCity;TheGlobe.com;AOL Hometown;Homestead|GitHub Pages
+web-before-2000|HTML;CSS;HTTP;JavaScript;XML;SSL;TLS;JPEG;GIF;VRML|WebAssembly
+web-server|Apache;Nginx;Caddy;Lighttpd;Tomcat;BusyBox httpd;Apache Traffic Server;Cherokee;H2O|Microsoft IIS
+dns-records|AAAA;CNAME;MX;TXT;SRV;CAA;HTTPS;SPF;DNSKEY;DS;SVCB;RRSIG;NAPTR|A;HTTP
+http-4xx|404;403;401;429;422;418;402;406;407;411;412;413;414;415;416;417;421;423;424;425;428;431|500
+http-methods|POST;PUT;DELETE;PATCH;HEAD;OPTIONS;CONNECT;TRACE;PROPFIND;PROPPATCH;COPY;MOVE;UNLOCK;PURGE|GET
+browser-cache|images;css;javascript;fonts;web pages;favicon;PDFs;icons;API responses|physical files
+cdn|Cloudflare;Akamai;CloudFront;Fastly;Azure CDN;Bunny;StackPath;CDNetworks;Alibaba Cloud CDN;Tencent Cloud CDN|Git
+git-pages-host|Vercel;Netlify;GitHub Pages;Cloudflare Pages;Render;Firebase Hosting;Heroku;Amplify;Azure Static Web Apps;GitLab Pages|Git
+domain-tld|.uk;.in;.us;.de;.fr;.co;.me;.eu;.ly;.to|.com
+domain-registrar|GoDaddy;Namecheap;Porkbun;Cloudflare;IONOS;Hostinger;Dynadot;AWS Route 53;OVHcloud|WHOIS
+network-protocol|FTP;SFTP;SCP;HTTP;SMB;BitTorrent;NFS;WebDAV;rsync;AS2;HTTPS|DNS
+rss-publish|WordPress;Substack;Medium;Ghost;YouTube;Tumblr;Jekyll;Hugo;RSSHub;GitHub;Vimeo|JPEG
+download-tools|curl;wget;aria2c;yt-dlp;youtube-dl;Invoke-WebRequest;httpie;Fetch;BSD fetch;curlie|ping
+maps|Google Maps;Apple Maps;OSM;Bing Maps;Waze;HERE Maps;OpenRailwayMap;Mapy.cz;TomTom Maps;Sygic Maps|Google Translate
+discontinued-social|Orkut;Vine;Google Plus;Friendster;Path;Ello;Google Buzz;Yahoo 360;Google Wave|Instagram
+video-platform|YouTube;Vimeo;Dailymotion;TikTok;Twitch;Facebook;Instagram;Snapchat;Rumble;Bilibili;niconico;LinkedIn|Spotify music
+email-provider|Gmail;Outlook;Hotmail;Yahoo;ProtonMail;Fastmail;Zoho;AOL Mail;Yandex Mail;QQ Mail;Hey;Migadu|Mailchimp
+wiki-software|MediaWiki;Confluence;DokuWiki;Wiki.js;TiddlyWiki;XWiki;BookStack;Outline;Notion;GitLab Wiki|WordPad
+forum-software|Discourse;phpBB;vBulletin;XenForo;Flarum;NodeBB;bbPress;Drupal forum;FluxBB|Google Docs
+old-web-portals|Yahoo;AOL;MSN;Excite;Lycos;Prodigy;WebCrawler;CompuServe;AltaVista;HotBot|Facebook
+color-formats|HEX;RGB;RGBA;HSL;HSLA;OKLCH;HWB;OKLab;currentColor;color-mix();transparent|CMYK
+archive-web|Wayback Machine;archive.is;Perma.cc;Arquivo.pt;archivebox;WebCite;UK Web Archive;NLA Web Archive;Ghostarchive|Google Drive
+non-english-wiki|Spanish;German;Japanese;Hindi;Bengali;Tamil;Telugu;Marathi;Kannada;Urdu;Malayalam;Gujarati;Punjabi;Persian;Korean;Vietnamese;Turkish;Indonesian;Portuguese;Russian|Klingon
+redirection|HTTP 301;302 redirect;meta refresh;location.href;form submit;anchor link;service worker redirect;location.replace;React Router|CSS background
+web-streaming|HLS;DASH;WebRTC;RTMP;RTSP;MSE;HTTP progressive download;WebTransport;MPEG-TS|CSS
+@ai
+chat|ChatGPT;Claude;Gemini;Bing Chat;Microsoft Copilot;Grok;DeepSeek;Kimi;Qwen Chat;Character.AI;YouChat;Pi|llama.cpp
+audiomodel|Suno;Udio;ElevenLabs;MusicGen;Stable Audio;Bark;Riffusion;Mubert;AIVA;ACE-Step|Whisper
+video|Sora;Veo;Runway;Kling;Pika;Hailuo;Wan 2.1;Luma;Dream Machine;Adobe Firefly Video;HunyuanVideo|Ollama
+embeddings|BGE;E5;SBERT;Nomic Embed;OpenAI text-embedding-3-small;Cohere Embed;Voyage AI Embeddings;GTE|ResNet classifier
+vector-database|Pinecone;pgvector;Qdrant;Weaviate;Milvus;OpenSearch;Azure AI Search;BigQuery;LanceDB|Postman
+papers-pre-transformer|AlexNet;ResNet;GAN paper;Word2Vec;LSTM paper;Adam;ImageNet Large Scale Visual Recognition Challenge;A Neural Probabilistic Language Model|BERT paper
+training-optimizers|SGD;Adam;AdamW;RMSProp;Adagrad;Adadelta;NAdam;L-BFGS;Rprop;AdaBelief|ReLU
+weights-smaller|quantization;pruning;distillation;sparsity;low-rank factorization;weight sharing;weight clustering;Huffman coding;FP16 conversion|adding layers
+attention-variants|self attention;cross attention;GQA;MQA;sparse attention;local attention;causal attention;sliding window attention;scaled dot product attention|ReLU
+vision|ResNet;VGG;AlexNet;ViT;MobileNet;Inception v3;ShuffleNet;LeNet;Xception;EfficientNet|Whisper
+object-detection|YOLO;Faster RCNN;SSD;DETR;Mask R-CNN;R-CNN;Fast R-CNN;Viola Jones;YOLOX|Word2Vec
+image-datasets|ImageNet;MNIST;COCO;CIFAR-10;CIFAR-100;Fashion MNIST;CUB-200;FER2013;SVHN;ADE20K|GSM8K
+llm-company|OpenAI;Anthropic;Google DeepMind;Meta;DeepSeek;Mistral;Alibaba;Nvidia;Amazon;IBM;Naver|Photoshop
+open-audio|Piper;Bark;Coqui;XTTS;Kokoro;VITS;F5 TTS;Chatterbox;Fish Speech;OpenVoice|Whisper
+gpu-cloud|AWS;GCP;Azure;CoreWeave;Runpod;Lambda Labs;Paperspace;Vast AI;Oracle Cloud;OVHcloud;Scaleway;Nebius;Fluidstack|Ollama
+ml-framework|PyTorch;TensorFlow;Keras;JAX;Caffe;Theano;Flax;PyTorch Lightning;fastai;tinygrad;Burn;DL4J|Excel
+rl|Q learning;DQN;PPO;SARSA;A2C;SAC;Monte Carlo control;Expected SARSA;Double DQN;Rainbow|SGD
+tokenization|BPE;WordPiece;SentencePiece;Tiktoken;Unigram;character tokenization;byte-level BPE;whitespace tokenizer;Morfessor|Adam
+accelerators|TPU;H100;A100;MI300;Gaudi;Trainium;Inferentia;Nvidia B200;Nvidia H200;Google TPU v5e;Apple Neural Engine|HDMI
+benchmark-code|HumanEval;SWE-bench;MBPP;BigCodeBench;LiveCodeBench;SWE-bench Verified;HumanEval+;CodeXGLUE;Terminal-Bench|ImageNet
+agent-framework|LangChain;LangGraph;CrewAI;AutoGen;OpenAI Agents SDK;Google Agent Development Kit;Agno;LlamaIndex;Microsoft Agent Framework;Vercel AI SDK|Excel
+ai-agents-cli|Claude Code;Codex;Gemini CLI;Aider;OpenCode;Kiro CLI;Amazon Q CLI;Copilot CLI;Amp;Qwen Code;Continue CLI;Goose|Cursor browser
+ai-dev-eval|Promptfoo;LangSmith;Ragas;DeepEval;MLflow;OpenAI Evals;Inspect AI;LM Evaluation Harness;Braintrust;Langfuse|Git
+annotating|Label Studio;CVAT;Roboflow;Labelbox;Scale AI;LabelMe;doccano;LabelImg;Makesense.ai;Prodigy|Vim
+compute-formats|Safetensors;ONNX;GGUF;PyTorch checkpoint;HDF5;SavedModel;TFLite;GGML;Pickle;NPZ;TensorFlow checkpoint|PNG
+serve-ai|Ollama;vLLM;llama-server;TGI;SGLang;Triton;TensorFlow Serving;Ray Serve;FastAPI;KServe;MLX LM Server;LM Studio|Microsoft Word
+ai-search|Perplexity;ChatGPT Search;Google AI Mode;Copilot;Gemini;Grok;Brave Search;You.com;Kagi;DuckDuckGo Search Assist;Felo|Ollama
+array-libraries|NumPy;PyTorch;TensorFlow;JAX;CuPy;Dask Array;Eigen;xtensor;Matlab;NumSharp;TensorFlow.js;Arraymancer|React
+@hardware
+before-smartphones|pager;Walkman;iPod;Game Boy;Palm Pilot;PDA;calculator;digital camera;discman;MiniDisc player;portable radio|Apple Watch
+portable-console|Game Boy;GBA;Game Gear;PSP;Nintendo DS;Atari Lynx;WonderSwan;Neo Geo Pocket Color;N-Gage;Game.com;PocketStation|Nintendo Switch
+pre-playstation|NES;SNES;Genesis;Atari 2600;Sega Saturn;PC Engine;Atari Jaguar;3DO;Philips CD-i;Sega CD;Atari 5200|Xbox
+home-80s|Commodore 64;ZX Spectrum;Amiga 1000;Atari ST;BBC Micro;Acorn Electron;Commodore VIC-20;Commodore 128;Apple IIe;IBM PCjr;ZX81|iMac
+storage-before-usb|Floppy disk;CD-R;Zip disk;DVD-R;Compact Flash;MO disc;SmartMedia;SyQuest;MiniDisc Data|Google Drive
+pc-connector|USB;HDMI;DisplayPort;Ethernet;VGA;DVI;PS2;Thunderbolt;3.5mm audio jack;eSATA;USB-C;Optical audio|Bluetooth
+memory|DRAM;SRAM;SDRAM;DDR5;DDR4;GDDR6;LPDDR5;HBM;MRAM;ECC RAM;nonvolatile RAM;SGRAM|SSD
+computer-mouse|Trackball;touchpad;stylus;Touchscreen;TrackPoint;light pen;Wacom tablet;touch mouse;head tracking mouse|Keyboard
+music-player|iPod;Zune;Sony Walkman;Sandisk Sansa;Creative Zen;Cowon;Rio;iriver;Fiio;Diamond Rio;Microsoft Zune HD|CD burner
+phone-os|Android;iOS;Symbian;Windows Phone;BlackBerry OS;Palm OS;Windows Mobile;Tizen;Bada;Firefox OS;Series 40;Nokia Asha|Windows 11 desktop
+net-types|wifi;Bluetooth;NFC;Zigbee;Z-Wave;Infrared;UWB;Thread;Wi-Fi Direct;Wireless HDMI|Ethernet cable
+raspberry-competitors|Raspberry Pi;Arduino;ESP32;Jetson Nano;Orange Pi;BeagleBone;Arduino Nano;ESP8266;Seeed XIAO;ESP32-S3;M5Stack|Intel Core i9
+gpus|Nvidia;ATI;S3;3dfx;Intel;Apple;Qualcomm;Arm;VideoLogic;Rendition;Cirrus Logic;Tseng Labs|Seagate
+cpu|RISC-V;PowerPC;MIPS;SPARC;m68k;DEC Alpha;IA-64;6502;Z80;AVR;SuperH|AMD64
+storage-connectors|SATA;IDE;NVMe;USB;SCSI;SAS;PCIe;M.2;U.2;CompactFlash;ATA;MFM|serial monitor
+semiconductor|TSMC;Samsung;Intel;GlobalFoundries;Micron;SMIC;Renesas;NXP;STMicroelectronics;Infineon;Onsemi;Rohm|Nvidia
+display-tech|LCD;OLED;CRT;E Ink;Plasma;MicroLED;DLP;IPS;VA;TN;AMOLED;P-OLED|HDMI
+laptop-input|camera;microphone;GPS;accelerometer;gyroscope;proximity sensor;fingerprint sensor;magnetometer;temperature sensor;depth sensor;ambient light|HDMI
+early-ibm-compatible|Compaq;Dell;Tandy;Zenith Data Systems;Epson;Leading Edge;Olivetti;Gateway 2000;Amstrad;Hyundai;Packard Bell|Apple Macintosh
+controllers|keyboard;mouse;arcade stick;dance pad;light gun;steering wheel;touchscreen;voice control;eye tracking;VR motion controller|graphics card
+printed-output|laser;inkjet;thermal;dot matrix;dye sublimation;thermal transfer;daisy wheel;line matrix;LED printing;xerography|3D extrusion
+robot-computers|ABB;Fanuc;KUKA;Yaskawa;Kawasaki;Epson;Universal Robots;Omron;Staubli;Doosan Robotics;Techman Robot;Adept|iRobot Roomba
+server-rack|server;switch;router;UPS;patch panel;PDU;firewall;NAS;KVM;Rack shelf;Blanking panel;Cable manager;Fiber patch panel|laptop charger
+chip-families|AVR;PIC;ESP32;STM32;8051;MSP430;Cortex M;RP2040;RP2350;AVR32;Renesas RA;NXP Kinetis|Intel Core i7
+video-media|VHS;DVD;Blu-ray;LaserDisc;Betamax;VCD;HD DVD;D-VHS;UMD;Super Video CD;4K UHD Blu-ray|MP3
+game-media|CD-ROM;DVD-ROM;cartridge;floppy disk;cassette tape;UMD;GD-ROM;HuCard;3DS game card;GameCube disc;Famicom Disk Card|Steam download
+connector-ports|HDMI;USB;DisplayPort;Bluetooth;Toslink;SPDIF;AES EBU;Thunderbolt;ADAT;MADI;AirPlay;Ravenna;AVB|VGA
+primary-batteries|lithium ion;lead acid;alkaline;NiMH;NiCd;LFP;zinc air;silver oxide;lithium polymer;nmc;zinc chloride;nickel zinc|AA size
+@startups
+founder-90s|Jeff Bezos;Larry Page;Sergey Brin;Pierre Omidyar;Jensen Huang;Jerry Yang;David Filo;Reed Hastings;Jack Ma;Pony Ma|Steve Jobs
+founder-two|Steve Jobs;Jack Dorsey;Evan Williams;Reid Hoffman;Peter Thiel;Max Levchin;Marc Andreessen;Patrick Collison;Caterina Fake|Tim Cook
+women-founders|Melanie Perkins;Whitney Wolfe;Anne Wojcicki;Caterina Fake;Julia Hartz;Leah Busque;Ankiti Bose;Falguni Nayar;Ruchi Sanghvi;Katrina Lake|Sheryl Sandberg
+tech-billionaires-2025|Musk;Bezos;Gates;Zuck;Larry Ellison;Jensen;Pony Ma;Shiv Nadar;Peter Thiel;Jan Koum;Collison;Sergey Brin|Tim Cook
+pre-2000-companies|Google;Amazon;Yahoo;Netscape;eBay;PayPal;Alibaba;Tencent;Ask Jeeves;AltaVista;Match.com;Excite;Hotmail|Facebook
+paypal-alumni|SpaceX;LinkedIn;YouTube;Yelp;Palantir;Affirm;Yammer;Slide|Stripe
+fairchild|Intel;AMD;National Semiconductor;Signetics;Intersil;Amelco;LSI Logic;Micrel;Monolithic Memories|Nvidia
+yc|Airbnb;Stripe;Dropbox;Reddit;DoorDash;Coinbase;Instacart;Twitch;Replit;Deel;Brex;Gusto;GitLab;Supabase;PostHog;Rippling|Uber
+api-products|Stripe;Twilio;OpenAI;SendGrid;Plaid;Algolia;Mapbox;Deepgram;Clearbit;Mailgun;Cloudinary;Foursquare;Sentry|Tesla
+digital-downloads|Gumroad;Etsy;Shopify;Payhip;Ko-fi;Sellfy;Lemon Squeezy;itch.io;Bandcamp;Patreon;Udemy;Creative Market;Fourthwall|Stripe Terminal
+merchant|Paddle;Lemon Squeezy;FastSpring;Gumroad;Xsolla;Polar;Dodo Payments;PayPro Global;Digital River;Stripe Managed Payments|PayPal payment button
+payments-acq|PayPal;Venmo;Braintree;Afterpay;Zettle;Lemon Squeezy;Hyperwallet;WePay;Worldpay|Visa
+maker-saas|Wix;Squarespace;Webflow;Framer;WordPress;Carrd;Google Sites;Shopify;Canva Websites;Notion Sites;Jimdo;Odoo Website|vim
+email-newsletters|Substack;Mailchimp;Beehiiv;ConvertKit;Ghost;Brevo;Buttondown;MailerLite;Klaviyo;Mailjet;Constant Contact;Campaign Monitor|Slack Connect
+crm|Salesforce;HubSpot;Zoho CRM;Dynamics 365;Pipedrive;Freshsales;Close;Attio;Monday CRM;Streak;Nimble;Less Annoying CRM|Photoshop
+customer-support|Zendesk;Intercom;Freshdesk;Help Scout;Zoho Desk;Gorgias;Front;Jira Service Management;Kustomer;Salesforce Service Cloud;Re:amaze;Gladly|Google Maps
+team-design|Figma;Sketch;Adobe XD;Canva;Penpot;Balsamiq;Axure;Framer;Adobe Illustrator;ProtoPie;Figma Make;InVision|Excel
+video-meets-business|Zoom;Teams;Google Meet;Webex;GoToWebinar;Livestorm;Demio;BigMarker;Crowdcast;ON24;Airmeet;WebinarJam|GitHub Issues
+business-intelligence|PowerBI;Tableau;Looker;Looker Studio;Qlik;Metabase;Superset;Grafana;Redash;Sigma;Amazon QuickSight;Mode Analytics|Microsoft Paint
+open-source-venture|Red Hat;Canonical;Automattic;GitLab;MongoDB;Docker;Elastic;HashiCorp;Supabase;Appwrite;Mattermost;Redis;Couchbase|Apple
+startup-pivots|Slack;YouTube;Instagram;Twitter;Shopify;Twitch;Flickr;Discord;Pinterest;Groupon;PayPal;Segment;Nintendo|Coca-Cola
+fundraising-terms|valuation;equity stake;board seats;liquidation preference;option pool;anti dilution;pro rata;vesting;investor information rights;conversion terms;check size;pre-money valuation|product color
+company-marketplace|eBay;Facebook Marketplace;Craigslist;Vinted;Depop;OLX;Carousell;Wallapop;Quikr;Gumtree;Kleinanzeigen;Shpock;Reverb|Stripe
+ride-apps|Uber;Lyft;Ola;Bolt;Grab;DiDi;Gojek;inDrive;Cabify;Careem;Rapido;Namma Yatri;Yango;Via;Gett|Zomato
+cloud-logs|CloudWatch;Datadog;Splunk;ELK;Grafana Loki;Sentry;New Relic;Papertrail;Sumo Logic;Datadog Logs;Logz.io;Honeycomb|Git commit log
+early-ai-company|DeepMind;OpenAI;Google Brain;IBM Research;Microsoft Research;Facebook AI Research;Allen Institute for AI;MILA;MIT CSAIL;Baidu Research|Anthropic
+open-data|NASA;World Bank;NOAA;Census Bureau;Data.gov;Eurostat;USGS;Wikimedia;Hugging Face;Kaggle;OECD;UN Data;WHO;FiveThirtyEight|Netflix private viewing records
+startup-home|Amazon;Google Nest;Apple;Philips Hue;Samsung;Ring;TP-Link;Aqara;Eufy;Ecobee;IKEA;Wyze;Sonos;Lutron;Belkin Wemo|OpenAI
+@security
+lock-screen|password;PIN;fingerprint;Face ID;pattern;smart card;Apple Watch unlock;Windows Hello;iris scan|email address
+mfa-protocol|SMS;OTP;authenticator;security key;push notification;email code;phone call;hardware token;backup code|username
+passkey-managers|iCloud Keychain;Apple Passwords;Google Password Manager;1Password;Bitwarden;Dashlane;Keeper;Proton Pass;Samsung Pass;Windows Hello;NordPass|Google Authenticator
+enterprise-id|Entra;Azure Active Directory;Okta;Google Workspace;OneLogin;PingFederate;Auth0;Keycloak;Duo;AD FS;WorkOS;JumpCloud|Gmail labels
+identity-protocols|SAML;SAML2;OIDC;Kerberos;CAS;WS-Fed;OpenID 2;SPNEGO|SMTP
+privacy-browsers|Firefox;Safari;Brave;Tor Browser;Edge;Opera;LibreWolf;Mullvad;DuckDuckGo;Vivaldi;Firefox Focus;Orion|Notepad
+block-tracker|uBlock Origin;Adblock Plus;AdGuard;Privacy Badger;Ghostery;Pi-hole;NextDNS;AdAway;Blokada;uBlock Origin Lite;Firefox Enhanced Tracking Protection;1Blocker|curl
+encryption-apps|BitLocker;FileVault;VeraCrypt;7-Zip;GPG;age;LUKS;Cryptomator;OpenSSL;AxCrypt;TrueCrypt;EFS;WinRAR|WinZip without password
+hash-functions|SHA256;SHA1;MD5;SHA3;SHA512;BLAKE2;BLAKE3;RIPEMD-160;SHA224;SHA384;BLAKE2b;SHAKE128;Skein;Keccak|AES
+symmetric-cipher|AES;DES;3DES;ChaCha20;Blowfish;Twofish;RC4;Salsa20;Camellia;Serpent;IDEA;SM4;XTEA;RC5|RSA
+key-exchange|DH;ECDH;X25519;X448;MQV;J-PAKE;SPAKE2;OPAQUE;CPace;FFDHE;X25519MLKEM768|SHA-256
+signature|RSA;ECDSA;DSA;Ed25519;Ed448;RSA-PSS;ML-DSA;SLH-DSA;Falcon;EdDSA;LMS;HSS|AES
+vpn-tech|WireGuard;OpenVPN;IPSec;IKEv2;L2TP;PPTP;SSTP;SoftEther;Lightway;NordLynx;AnyConnect;Tinc|DNS
+tls-clients|Chrome;Firefox;Safari;OpenSSL;curl;SSL Labs;Wireshark;keytool;cfssl;openssl s_client;sslyze|Microsoft Word
+cert-authority|LetsEncrypt;DigiCert;Sectigo;GlobalSign;GoDaddy;Entrust;GTS;SSL.com;Amazon Trust Services;ZeroSSL;ISRG;TrustAsia;Actalis|Cloudflare Origin CA
+account-options|change password;reset password;sign out other devices;enable MFA;contact support;revoke tokens;check recovery email;review account activity;rotate passwords;change recovery questions;enable passkeys;check forwarding rules|post your password
+password-less|Passkey;magic link;biometrics;security key;smart card;OTP;SAML SSO;Windows Hello;fingerprint;Face ID;QR code sign in|password
+encrypted-transit|HTTPS;TLS;SSH;SFTP;SCP;WireGuard;IPsec;QUIC;OpenVPN;DTLS;DoH;DoT;WPA3;SMB encryption;FTPS|unencrypted FTP
+email-auth|SPF;DKIM;DMARC;ARC;MTA STS;DANE;TLS RPT;BIMI;DNSSEC;SMTP AUTH|POP3
+app-secrets|Vault;AWS Secrets Manager;Azure Key Vault;Google Secret Manager;Doppler;Kubernetes Secrets;Bitwarden Secrets Manager;SOPS;OpenBao;Infisical;AWS Parameter Store;GitHub Actions secrets;Docker Secrets|public gist
+license-open|MIT;Apache 2.0;GPL;BSD;MPL;LGPL;AGPL;ISC;EPL;Zlib;Unlicense;CC0;EUPL;WTFPL;Python Software Foundation License|SSPL
+browser-flags|Secure;HttpOnly;SameSite;Domain;Path;Expires;MaxAge;Partitioned;Priority;SameParty|Authorization
+android-perms|Location;Camera;Microphone;Contacts;Notifications;Photos;Calendar;Bluetooth;Nearby Devices;Files and Media;Phone;SMS;Call logs;Accessibility;Motion|root by default
+usb-protection|full disk encryption;screen lock;strong password;remote wipe;firmware password;TPM;Secure Boot;BitLocker;FileVault;LUKS;device encryption;disk password|delete browser history
+security-standards|ISO 27001;NIST CSF;SOC2;PCI DSS;CIS Controls;ISO27002;NIST 800-53;COBIT;HITRUST;FedRAMP;Cyber Essentials;NIST 800-171|HTML
+private-dns|Google DNS;Cloudflare;Quad9;OpenDNS;AdGuard DNS;NextDNS;CleanBrowsing;Control D;Mullvad DNS;DNS0.eu;Yandex DNS;OpenNIC;Alternate DNS|DHCP
+secure-backup|Time Machine;Restic;Borg;Duplicati;Duplicacy;Kopia;Arq;Backblaze;UrBackup;Veeam;Proxmox Backup Server;rclone crypt;Amanda;Déjà Dup|git public repo
+authenticator-spec|JWT;X.509;SAML assertion;Kerberos ticket;TOTP code;SSH public key;WebAuthn;PASETO;Macaroon;personal access token;access token;OAuth bearer token;refresh token;client certificate|email address

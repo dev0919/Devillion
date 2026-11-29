@@ -10,9 +10,13 @@ export type Prompt = {
   id: string;
   category: CategoryId;
   text: string;
+  difficulty?: "hard";
   /** The rare exemplar shown after the round. */
   reference: string;
   source?: string;
+  researchSources?: readonly string[];
+  /** Related names that require confirmation before scoring. */
+  corrections?: Readonly<Record<string, string>>;
   match?: "command";
   answers: AnswerSpec[];
 };

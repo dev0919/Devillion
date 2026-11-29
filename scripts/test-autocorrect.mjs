@@ -30,9 +30,66 @@ function load(file) {
   return loaded.exports;
 }
 const { scoreAnswer, suggestAnswer } = load(path.resolve("src/lib/scoring.ts"));
-const { PROMPTS } = load(path.resolve("src/lib/prompts/index.ts"));
-assert.equal(PROMPTS.length >= 49, true, "at least seven days of active prompts");
+const { PROMPTS, DAILY_PROMPTS, getPrompt } = load(path.resolve("src/lib/prompts/index.ts"));
+assert.equal(PROMPTS.length >= 210 && PROMPTS.length <= 300, true, "30 days of active prompts");
+assert.equal(new Set(PROMPTS.map((prompt) => prompt.text)).size, PROMPTS.length, "active prompts have distinct wording");
+const reporting = process.argv.includes("--coverage-report");
+const byFamily = new Map(PROMPTS.map((prompt) => [prompt.id.replace(/-v\d+$/, ""), prompt]));
+const audited = new Set();
+const failures = [];
+let category = "";
+let acceptedProbes = 0;
+let rejectedProbes = 0;
+for (const line of fs.readFileSync(new URL("answer-probes.txt", import.meta.url), "utf8").split(/\r?\n/)) {
+  if (!line || line.startsWith("#")) continue;
+  if (line.startsWith("@")) {
+    category = line.slice(1);
+    continue;
+  }
+  const [id, accepts, rejects] = line.split("|");
+  const family = category ? `${category}-${id}-2026` : id.replace(/-v\d+$/, "");
+  const prompt = byFamily.get(family);
+  assert.ok(prompt, `Audit row does not resolve to an active prompt: ${family}`);
+  assert.ok(!audited.has(family), `Duplicate audit row: ${family}`);
+  audited.add(family);
+  const guesses = (field) => field.split(";").map((guess) => guess.trim()).filter(Boolean);
+  const positive = guesses(accepts);
+  const negative = guesses(rejects);
+  assert.ok(positive.length >= 3 && negative.length >= 1, `Incomplete audit row: ${family}`);
+  for (const guess of positive) {
+    const [raw, canonical] = guess.split("=");
+    const result = scoreAnswer(prompt, raw);
+    acceptedProbes++;
+    if (!result.matched || (canonical && result.canonical !== canonical)) {
+      failures.push({ id: prompt.id, type: "accept", raw, canonical, actual: result.matched ? result.canonical : null });
+    }
+  }
+  for (const raw of negative) {
+    const result = scoreAnswer(prompt, raw);
+    rejectedProbes++;
+    if (result.matched) failures.push({ id: prompt.id, type: "reject", raw, actual: result.canonical });
+  }
+}
+assert.equal(audited.size, PROMPTS.length, "every active prompt has independently authored acceptance and rejection probes");
+if (reporting) {
+  console.log(JSON.stringify({ prompts: audited.size, acceptedProbes, rejectedProbes, failures }));
+  process.exit(0);
+}
+assert.equal(failures.length, 0, JSON.stringify(failures, null, 2));
+console.log(`Coverage audit passed: ${acceptedProbes} valid guesses and ${rejectedProbes} boundary cases across ${audited.size} prompts.`);
 const api = PROMPTS.find((p) => p.id === "practical-api-client-v2");
+assert.equal(scoreAnswer(getPrompt("coding-editors-v2"), "Kiro IDE").canonical, "Kiro");
+assert.equal(scoreAnswer(getPrompt("coding-editors-v1"), "Kiro").matched, false);
+assert.equal(scoreAnswer(getPrompt("shop-platforms-v2"), "ebay stores").canonical, "eBay");
+for (const answer of ["Snapdeal", "Flipkart", "Meesho"]) {
+  assert.equal(scoreAnswer(getPrompt("shop-platforms-v2"), answer).canonical, answer);
+  assert.ok(scoreAnswer(getPrompt("shop-platforms-v2"), answer).points > 0);
+}
+assert.equal(suggestAnswer(getPrompt("format-code-v2"), "pretty"), "Prettier");
+assert.equal(suggestAnswer(getPrompt("security-keys-v1"), "yuobi"), "YubiKey");
+assert.equal(suggestAnswer(getPrompt("security-keys-v1"), "yubico"), "YubiKey");
+assert.equal(suggestAnswer(getPrompt("security-keys-v1"), "yubikey"), null);
+assert.equal(suggestAnswer(getPrompt("shop-platforms-v2"), "WooComercee"), "WooCommerce");
 const vim = PROMPTS.find((p) => p.id === "quit-vim-v1");
 assert.equal(scoreAnswer(vim, ":quit").canonical, "q");
 assert.equal(scoreAnswer(vim, ":q!").canonical, "q!");
@@ -52,7 +109,8 @@ assert.equal(suggestAnswer(fixture([["Postman"], ["Postmen"]]), "Postmon"), null
 assert.equal(suggestAnswer(fixture([["Product", "Longalias"]]), "Longalais"), "Product", "aliases are correction candidates");
 assert.equal(suggestAnswer(fixture([["Postman", "Postmen"]]), "Postmon"), "Postman", "aliases of one entity are not ambiguity");
 for (const prompt of PROMPTS) {
-  assert.ok(prompt.source, `${prompt.id}: missing reference source`);
+  assert.ok(prompt.source || prompt.researchSources?.length, `${prompt.id}: missing reference source`);
+  assert.equal(new Set(prompt.answers.map((answer) => answer.value)).size, prompt.answers.length, `${prompt.id}: duplicate answers`);
   assert.equal(scoreAnswer(prompt, prompt.reference).tier, 5, `${prompt.id}: reference tier`);
   for (const spec of prompt.answers) {
     for (const value of [spec.value, ...spec.aliases]) {
@@ -80,19 +138,27 @@ try {
   assert.deepEqual(migrated.map((row) => row.is_guest), [0, 1]);
   const { dailyPromptIds } = load(path.resolve("src/lib/daily.ts"));
   const { dayRecap } = load(path.resolve("src/lib/share.ts"));
-  const firstWeek = new Set();
-  for (let date = 1; date <= 7; date += 1) {
-    const day = `2026-01-0${date}`;
+  const firstMonth = new Set();
+  for (let date = 1; date <= 30; date += 1) {
+    const day = `2026-01-${String(date).padStart(2, "0")}`;
     const ids = dailyPromptIds(day);
     assert.equal(ids.length, 7);
     assert.equal(new Set(ids).size, 7);
-    assert.equal(ids.some((id) => firstWeek.has(id)), false, day);
-    ids.forEach((id) => firstWeek.add(id));
+    const hardCount = ids.filter((id) => getPrompt(id).difficulty === "hard").length;
+    assert.ok(hardCount >= 1 && hardCount <= 2, `${day}: expected one or two hard questions, got ${hardCount}`);
+    assert.equal(ids.some((id) => firstMonth.has(id)), false, day);
+    ids.forEach((id) => firstMonth.add(id));
     assert.equal(dayRecap(day).prompts.length, 7, day);
   }
-  assert.equal(firstWeek.size, 49);
-  assert.deepEqual(Array.from(dailyPromptIds("2026-01-08")).sort(), Array.from(dailyPromptIds("2026-01-01")).sort());
-  console.log("Daily rotation and guest migration passed: 49 distinct prompts, stable recaps, and legacy accounts preserved.");
+  assert.equal(firstMonth.size, 210);
+  const firstDay = dailyPromptIds("2026-01-01");
+  const day31 = dailyPromptIds("2026-01-31");
+    assert.equal(DAILY_PROMPTS.length, 210);
+    assert.equal(day31.filter((id) => !firstMonth.has(id)).length, 0);
+    assert.equal(day31.length, 7);
+  const totalAnswers = PROMPTS.reduce((count, prompt) => count + prompt.answers.length, 0);
+  console.log(`${PROMPTS.length} active prompts and ${totalAnswers} canonical answers.`);
+  console.log("Daily rotation and guest migration passed: 210 distinct prompts, stable recaps, and legacy accounts preserved.");
   db().close();
 } finally {
   fs.rmSync(temporaryDatabase, { recursive: true, force: true });

@@ -1,7 +1,7 @@
 // Visual + console verification for Devillion using headless Chrome over CDP.
 // Usage: node scripts/visual.mjs [baseUrl]
-import { spawn } from "node:child_process";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { execFileSync, spawn } from "node:child_process";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import path from "node:path";
 
@@ -161,9 +161,7 @@ async function main() {
   };
 
   // Reuse the cheat sheet from the API smoke test so we can reach a perfect summary.
-  const rare = Object.fromEntries(
-    [...readFileSync("scripts/smoke.py", "utf8").matchAll(/"([^"]+)": "([^"]+)",/g)].map((match) => [match[1], match[2]]),
-  );
+  const rare = JSON.parse(execFileSync("python3", ["scripts/smoke.py", "--answer-key"], { encoding: "utf8" }));
 
   const waitFor = async (expression, timeout = 8000) => {
     const start = Date.now();
@@ -384,6 +382,15 @@ async function main() {
   await shot("05-play-summary");
   if (!settledSummary.includes("/ 175")) problems.push("play: summary max score missing");
   if (!hasShareButton) problems.push("play: share link button missing");
+  if (!settledSummary.includes("Dive complete") && !settledSummary.includes("DIVE COMPLETE")) problems.push("play: finish heading missing");
+  if (!await text("document.querySelectorAll('.dive-finish-stop').length === 7 && !!document.querySelector('.dive-finish-next time') && document.querySelector('.dive-finish-metrics').textContent.includes('7,000m')")) {
+    problems.push("play: finish is missing the depth trail, final depth, or countdown");
+  }
+  await click(".dive-finish-trail li:nth-child(2) button");
+  if (!await text("document.querySelector('.dive-finish-trail li:nth-child(2) button').getAttribute('aria-pressed') === 'true' && document.querySelector('#dive-round-1').dataset.selected === 'true' && document.querySelectorAll('.dive-finish-round').length === 7")) {
+    problems.push("play: selecting a trail stop did not update round details");
+  }
+  if (!await text("!document.querySelector('.dive-finish-rounds details')")) problems.push("play: finish should show only the selected round outcome");
   await step("06-leaderboard", "/leaderboard");
   await step("07-friends", "/friends");
   await step("08-rooms", "/rooms");
@@ -428,6 +435,10 @@ async function main() {
   await setViewport({ width: 390, height: 844, deviceScaleFactor: 3, mobile: true });
   await step("12-mobile-landing", "/");
   await step("13-mobile-play", "/play");
+  if (!await waitFor("!!document.querySelector('.dive-finish-log')")) problems.push("mobile: finish screen missing");
+  if (!await text("document.documentElement.scrollWidth <= innerWidth && document.querySelector('.dive-finish-trail').getBoundingClientRect().right <= innerWidth")) {
+    problems.push("mobile: finish layout overflows");
+  }
 
   console.log("pages captured:\n  " + shots.join("\n  "));
   const unique = [...new Set(problems)];

@@ -11,9 +11,9 @@ export const culture: Prompt[] = [
     answers: [
       a(0, "q", ":quit", "quit"),
       a(1, "q!", "quit!", "ZQ"),
-      a(2, "wq", "xit", "x", "exit", "ZZ"),
-      a(3, "qa", "qall"),
-      a(4, "wqa", "wqall", "xa", "xall"),
+      a(2, "wq", "xit", "x", "exit", "ZZ", "wq!"),
+      a(3, "qa", "qall", "qa!", "qall!"),
+      a(4, "wqa", "wqall", "xa", "xall", "wqa!", "wqall!"),
       a(5, "cquit", "cq", "cq!", "cquit!"),
     ],
   },

@@ -160,27 +160,39 @@ keeps all players on the same round.
   single Node process (fine for a small game, not for horizontally scaled replicas).
 - Back up `devillion.db` (and its `-wal`/`-shm` files) with the SQLite backup API or by stopping
   the process.
+- `scripts/backup-db.sh` creates a consistent online backup in `DEVILION_BACKUP_DIR` (default
+  `backups`) and removes backups older than 14 days. Run it from a scheduled job and copy the
+  resulting files to storage on a separate host or provider. Restore by stopping the app, replacing
+  the database file, and starting the app again; test a restore before relying on it.
 - There is no email verification, password reset, or moderation yet; add these before opening a
   public instance to abuse. Basic rate limiting is built in (signups, logins, search, room
   creation) but an abusive client with many IPs would still get through.
 
 ## Content
 
-The active bank contains 49 prompts, enough for seven daily dives without repeating prompts on a
-fresh database. The 87 older definitions stay available to saved games. Refresh the weekly rotation
-from developer discussions, release notes, project documentation, and internet history. Keep a mix
-of evergreen questions and a few timely ones, and write the prompt in one short sentence.
+The active bank contains 214 prompts. A fresh rotation can run for 30 days without repetition,
+with four additional prompts. The selector mixes categories and includes harder rounds from a
+separate editorial difficulty tag. Older question definitions stay available to saved games.
 
-Each new question needs a stable versioned ID, a clear acceptance criterion, accepted answers with
-aliases, and a source for the tier-5 reference. Use discussion threads for ideas and project docs for
-eligibility. Editorial tiers estimate unaided recall. They should stay fixed for published prompt
-versions. Publish a new ID to update answers or tiers and retire the old ID from the active list while
-keeping its definition available for recaps.
+Refresh the rotation from developer discussions, release notes, project documentation, and internet
+history. The entries in `src/lib/prompts/sets/` group short questions by category and list research
+sources for each group. When a prompt needs a specific historical cutoff, product boundary, or
+wealth snapshot, verify candidate answers against the relevant primary records.
+
+Each question has a stable versioned ID and a list of accepted entities and alternate names. The
+expanded lists are ordered by estimated familiarity. Editorial tiers stay fixed for published
+prompt versions. Publish a new ID to update an accepted-answer list or its tiers, and keep old
+definitions available for recaps. Spelling corrections require confirmation and use the existing
+round clock.
 
 Run `python3 scripts/review-answers.py /path/to/devillion.db` to see answer shares for completed daily
 dives from signed-in players and the most frequent unrecognized guesses. When samples are small,
 keep editorial tiers and use the counts to plan further playtests. Review unrecognized guesses
 against the eligibility criteria before adding an alias or new answer.
+Run `python3 scripts/calibrate-rarity.py /path/to/devillion.db --min-sample 20` to flag surprising
+beta frequency patterns. It never changes published tiers automatically; each accepted change must
+be reviewed and published as a new versioned prompt. The review output includes player-submitted
+missing-answer reports.
 
 `scripts/validate-bank.py`, `scripts/test-autocorrect.mjs`, and the smoke answer key check published
 references and answer matching.

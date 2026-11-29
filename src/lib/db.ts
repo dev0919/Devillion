@@ -86,6 +86,20 @@ function createDb(): DatabaseSync {
       UNIQUE(prompt_id, normalized_answer)
     );
 
+    CREATE TABLE IF NOT EXISTS answer_reports (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      run_id TEXT NOT NULL REFERENCES runs(id) ON DELETE CASCADE,
+      round_index INTEGER NOT NULL,
+      prompt_id TEXT NOT NULL,
+      raw_answer TEXT NOT NULL,
+      normalized_answer TEXT NOT NULL,
+      created_at INTEGER NOT NULL,
+      UNIQUE(user_id, run_id, round_index, normalized_answer)
+    );
+    CREATE INDEX IF NOT EXISTS idx_answer_reports_review
+      ON answer_reports(prompt_id, normalized_answer, created_at);
+
     CREATE TABLE IF NOT EXISTS rooms (
       code TEXT PRIMARY KEY,
       host_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,

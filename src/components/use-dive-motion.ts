@@ -12,7 +12,10 @@ export function useDiveMotion(target: number, animate: boolean) {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
     const from = current.current;
-    const duration = Math.min(4200, 1800 + (target - from) * 1.8);
+    // Keep the reveal snappy like Krillion: the answer should land as a
+    // satisfying beat, not hold the player for several seconds. The previous
+    // calculation used metres directly and made a 25-point answer take 3.6s.
+    const duration = Math.min(1250, 500 + (target - from) * 0.75);
     const start = performance.now();
     const finish = () => {
       cancelAnimationFrame(frame);

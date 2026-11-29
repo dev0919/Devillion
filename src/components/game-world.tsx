@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { TechIcon } from "@/components/tech-icon";
 import { DEPTH_ZONES } from "@/lib/depth-zones";
 
-export function GameWorld({ phase, depth = 0, children }: { phase: "intro" | "playing" | "reveal"; depth?: number; children: ReactNode }) {
+export function GameWorld({ phase, depth = 0, children }: { phase: "intro" | "playing" | "reveal" | "finished"; depth?: number; children: ReactNode }) {
   return (
     <div className={`game-stage game-stage--${phase}${depth > 0 ? " game-stage--submerged" : ""}`} style={{ "--dive-depth": Math.min(1, depth / 7000), "--camera-y": `${-depth * 0.9}px` } as CSSProperties}>
       <div className="game-environment" aria-hidden="true">

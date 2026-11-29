@@ -12,7 +12,7 @@ import {
   type PromptView,
   type RoundResult,
 } from "./game-shared";
-import { getPrompt, PROMPTS } from "./prompts";
+import { DAILY_PROMPTS, getPrompt, PROMPTS } from "./prompts";
 import { normalizeAnswer, scoreAnswer, suggestAnswer } from "./scoring";
 
 type RunRow = {
@@ -102,18 +102,23 @@ export function dailyPromptIds(day: string): string[] {
       for (const id of JSON.parse(row.prompt_ids) as string[]) recentIds.add(id);
     }
   }
-  const fresh = PROMPTS.filter((prompt) => !recentIds.has(prompt.id));
+  const fresh = DAILY_PROMPTS.filter((prompt) => !recentIds.has(prompt.id));
   const shuffled = seededShuffle(fresh, rand);
 
   const picked: string[] = [];
   const seenCategories = new Set<string>();
-  for (const prompt of shuffled) {
+  const hard = shuffled.filter((prompt) => prompt.difficulty === "hard");
+  const regular = shuffled.filter((prompt) => prompt.difficulty !== "hard");
+  const hardSlots = Math.min(2, Math.ceil(hard.length / Math.max(1, fresh.length / ROUNDS_PER_DIVE)));
+  const reserved = hard.slice(0, hardSlots);
+  const preferred = [...reserved, ...regular];
+  for (const prompt of preferred) {
     if (picked.length === 6) break;
-    if (seenCategories.has(prompt.category)) continue;
+    if (seenCategories.has(prompt.category) && !reserved.includes(prompt)) continue;
     seenCategories.add(prompt.category);
     picked.push(prompt.id);
   }
-  for (const prompt of shuffled) {
+  for (const prompt of [...preferred, ...shuffled]) {
     if (picked.length === ROUNDS_PER_DIVE) break;
     if (!picked.includes(prompt.id)) picked.push(prompt.id);
   }
@@ -128,15 +133,16 @@ export function dailyPromptIds(day: string): string[] {
         if (!lastUsed.has(id)) lastUsed.set(id, index);
       }
     });
-    const older = seededShuffle(PROMPTS.filter((prompt) => recentIds.has(prompt.id)), rand)
+    const older = seededShuffle(DAILY_PROMPTS.filter((prompt) => recentIds.has(prompt.id)), rand)
       .sort((a, b) => (lastUsed.get(b.id) ?? 60) - (lastUsed.get(a.id) ?? 60));
     picked.push(...older.slice(0, ROUNDS_PER_DIVE - picked.length).map((prompt) => prompt.id));
   }
 
+  const order = seededShuffle(picked, rand);
   const inserted = db()
     .prepare("INSERT OR IGNORE INTO daily_sets (day, prompt_ids, created_at) VALUES (?, ?, ?)")
-    .run(day, JSON.stringify(picked), Date.now());
-  return inserted.changes > 0 ? picked : dailyPromptIds(day);
+    .run(day, JSON.stringify(order), Date.now());
+  return inserted.changes > 0 ? order : dailyPromptIds(day);
 }
 
 export function practicePromptIds(): string[] {
@@ -309,6 +315,10 @@ export function buildSummary(userId: string, run: RunRow): DiveSummary {
     totalPlayers = total.c;
   }
 
+  const comparison = run.mode === "daily" && run.day && run.status === "finished"
+    ? compareDailyScore(run.day, run.id, run.score)
+    : undefined;
+
   const stats = db()
     .prepare(
       `SELECT MAX(score) AS best, AVG(score) AS avg FROM runs
@@ -325,10 +335,30 @@ export function buildSummary(userId: string, run: RunRow): DiveSummary {
     rounds,
     rank,
     totalPlayers,
+    comparison,
     streak: computeStreak(userId),
     bestScore: stats.best,
     avgScore: stats.avg === null ? null : Math.round(stats.avg * 10) / 10,
   };
+}
+
+function compareDailyScore(day: string, runId: string, ownScore: number) {
+  const scores = db().prepare(
+    `SELECT score, COUNT(*) AS count FROM runs
+     WHERE mode = 'daily' AND day = ? AND status = 'finished' AND id != ?
+     GROUP BY score`,
+  ).all(day, runId) as { score: number; count: number }[];
+  const scoreBands = Array<number>(ROUNDS_PER_DIVE).fill(0);
+  let otherDives = 0;
+  let lowerScores = 0;
+
+  for (const { score, count } of scores) {
+    const band = Math.min(scoreBands.length - 1, Math.max(0, Math.floor(score / TIERS.at(-1)!.points)));
+    scoreBands[band]! += count;
+    otherDives += count;
+    if (score < ownScore) lowerScores += count;
+  }
+  return { lowerScores, otherDives, scoreBands };
 }
 
 export type SubmitOutcome = {
@@ -337,6 +367,38 @@ export type SubmitOutcome = {
   finished: boolean;
   summary?: DiveSummary;
 };
+
+export type AnswerReportOutcome = { created: boolean };
+
+export function reportMissingAnswer(
+  userId: string,
+  runId: string,
+  index: number,
+  rawAnswer: string,
+): AnswerReportOutcome {
+  const run = runById(runId);
+  if (!run || run.user_id !== userId) throw new Error("That dive was not found.");
+  const answer = rawAnswer.trim().slice(0, 200);
+  if (!answer) throw new Error("Enter the answer you want reviewed.");
+  if (!Number.isInteger(index) || index < 0 || index >= ROUNDS_PER_DIVE) {
+    throw new Error("Invalid round.");
+  }
+  const ids = JSON.parse(run.prompt_ids) as string[];
+  const promptId = ids[index];
+  if (!promptId) throw new Error("That round was not found.");
+  const prompt = getPrompt(promptId);
+  if (scoreAnswer(prompt, answer).matched) {
+    throw new Error("That answer is already accepted.");
+  }
+  const normalized = normalizeAnswer(answer);
+  if (!normalized) throw new Error("Enter a readable answer.");
+  const result = db().prepare(
+    `INSERT OR IGNORE INTO answer_reports
+      (user_id, run_id, round_index, prompt_id, raw_answer, normalized_answer, created_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?)`,
+  ).run(userId, runId, index, promptId, answer, normalized, Date.now());
+  return { created: result.changes > 0 };
+}
 
 export function submitAnswer(userId: string, runId: string, raw: string, index?: number): SubmitOutcome | { rejected: true; error: string; suggestion?: string } {
   const run = runById(runId);

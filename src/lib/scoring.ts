@@ -89,17 +89,54 @@ export function scoreAnswer(prompt: Prompt, raw: string): ScoreResult {
 export function suggestAnswer(prompt: Prompt, raw: string): string | null {
   if (prompt.match === "command" || scoreAnswer(prompt, raw).matched) return null;
   const guess = normalizeAnswer(raw).replace(/\s+/g, "");
-  // Short commands and punctuation-bearing language names are too ambiguous.
-  if (guess.length < 5 || guess.length > 120 || /[+#\d]/.test(guess)) return null;
-  const matches = new Set<string>();
+  const curated = prompt.corrections && Object.hasOwn(prompt.corrections, guess)
+    ? prompt.corrections[guess]
+    : undefined;
+  if (curated) return curated;
+
+  // Numeric and punctuation-sensitive names still require an exact answer or alias.
+  if (guess.length < 5 || guess.length > 100 || /[+#\d]/.test(guess)) return null;
+  const closeMatches = new Set<string>();
+  const longerMatches = new Set<string>();
   for (const spec of prompt.answers) {
     for (const name of [spec.value, ...spec.aliases]) {
       const candidate = normalizeAnswer(name).replace(/\s+/g, "");
-      if (candidate.length < 5 || /[+#\d]/.test(candidate)) continue;
-      if (oneTypoApart(guess, candidate)) matches.add(spec.value);
+      if (candidate.length < 4 || /[+#\d]/.test(candidate)) continue;
+      if (oneTypoApart(guess, candidate)) {
+        closeMatches.add(spec.value);
+      } else if (guess.length >= 8 && candidate.length >= 8 &&
+        guess[0] === candidate[0] && twoEditsApart(guess, candidate)) {
+        longerMatches.add(spec.value);
+      }
     }
   }
+  const matches = closeMatches.size ? closeMatches : longerMatches;
   return matches.size === 1 ? [...matches][0]! : null;
+}
+
+function twoEditsApart(guess: string, candidate: string): boolean {
+  if (Math.abs(guess.length - candidate.length) > 2) return false;
+  let beforePrevious: number[] = [];
+  let previous = Array.from({ length: candidate.length + 1 }, (_, index) => index);
+  for (let row = 1; row <= guess.length; row++) {
+    const current = [row];
+    for (let column = 1; column <= candidate.length; column++) {
+      const same = guess[row - 1] === candidate[column - 1];
+      let distance = Math.min(
+        previous[column]! + 1,
+        current[column - 1]! + 1,
+        previous[column - 1]! + Number(!same),
+      );
+      if (row > 1 && column > 1 &&
+        guess[row - 1] === candidate[column - 2] && guess[row - 2] === candidate[column - 1]) {
+        distance = Math.min(distance, beforePrevious[column - 2]! + 1);
+      }
+      current.push(distance);
+    }
+    beforePrevious = previous;
+    previous = current;
+  }
+  return previous[candidate.length]! <= 2;
 }
 
 // One insertion, deletion, substitution, or adjacent transposition only.

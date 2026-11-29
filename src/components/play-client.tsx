@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { DiveFinish } from "@/components/dive-finish";
 import { GameWorld } from "@/components/game-world";
 import { AnswerCorrection } from "@/components/answer-correction";
 import { TechIcon } from "@/components/tech-icon";
@@ -101,10 +102,9 @@ export function PlayClient({ mode, isGuest: initialGuest = false }: { mode: Mode
       answerRef.current = "";
       if (data.status === "playing") {
         setScore(data.score);
-        setSummary(null);
         syncClock(data.prompt, requestedAt);
       }
-      if (data.status === "finished") setSummary(data.summary);
+      setSummary(data.status === "finished" ? data.summary : null);
     } catch {
       setError("Could not reach the server.");
     } finally {
@@ -267,7 +267,7 @@ export function PlayClient({ mode, isGuest: initialGuest = false }: { mode: Mode
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
-      setError("Clipboard unavailable. Select the grid and copy it manually.");
+      setError("Could not copy the score grid.");
     }
   }
 
@@ -278,7 +278,25 @@ export function PlayClient({ mode, isGuest: initialGuest = false }: { mode: Mode
       setLinkCopied(true);
       window.setTimeout(() => setLinkCopied(false), 1800);
     } catch {
-      setError("Clipboard unavailable. Copy the link from the address bar instead.");
+      setError("Could not copy the share link.");
+    }
+  }
+
+  async function reportAnswer(round: RoundResult) {
+    if (!summary || !round.answer || round.answer === "No answer") return;
+    const confirmed = window.confirm("Report this answer for review? It will be checked against the question.");
+    if (!confirmed) return;
+    try {
+      const response = await fetch("/api/play/report", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ runId: summary.runId, index: round.index, answer: round.answer }),
+      });
+      const data = (await response.json()) as { error?: string; created?: boolean };
+      if (!response.ok) throw new Error(data.error ?? "Could not report that answer.");
+      setError(data.created ? "Thanks — we’ll review that answer." : "That answer is already in the review queue.");
+    } catch (reportError) {
+      setError(reportError instanceof Error ? reportError.message : "Could not report that answer.");
     }
   }
 
@@ -290,18 +308,23 @@ export function PlayClient({ mode, isGuest: initialGuest = false }: { mode: Mode
     );
   }
 
-  if (summary) {
+  const finished = summary ?? (state?.status === "finished" ? state.summary : null);
+  if (finished) {
     return (
-         <SummaryView
-           summary={summary}
-           mode={mode}
-           isGuest={isGuest}
+      <DiveFinish
+        key={finished.runId}
+        summary={finished}
+        diveNumber={diveNo(finished.day)}
+        isGuest={isGuest}
         copied={copied}
         linkCopied={linkCopied}
+        error={error}
         onCopy={copyShare}
         onCopyLink={copyLink}
-        onNewDive={() => void start()}
-      />
+         onNewDive={() => void start()}
+         onNextDaily={() => void refresh()}
+         onReportAnswer={reportAnswer}
+       />
     );
   }
 
@@ -343,20 +366,7 @@ export function PlayClient({ mode, isGuest: initialGuest = false }: { mode: Mode
     );
   }
 
-  if (state.status === "finished") {
-    return (
-      <SummaryView
-        summary={state.summary}
-        mode={mode}
-        isGuest={isGuest}
-        copied={copied}
-        linkCopied={linkCopied}
-        onCopy={copyShare}
-        onCopyLink={copyLink}
-        onNewDive={() => void start()}
-      />
-    );
-  }
+  if (state.status === "finished") return null;
 
   const prompt = state.prompt;
   const tier = reveal ? tierInfo(reveal.tier) : null;
@@ -476,126 +486,6 @@ function SoundButton({ enabled, onToggle }: { enabled: boolean; onToggle: () => 
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" />{enabled ? <path d="M16 8v8m4-11v14" /> : <path d="m16 9 6 6m0-6-6 6" />}</svg>
     <span>{enabled ? "SFX ON" : "SFX OFF"}</span>
   </button>;
-}
-
-function SummaryView({
-  summary,
-  mode,
-  isGuest,
-  copied,
-  linkCopied,
-  onCopy,
-  onCopyLink,
-  onNewDive,
-}: {
-  summary: DiveSummary;
-  mode: Mode;
-  isGuest: boolean;
-  copied: boolean;
-  linkCopied: boolean;
-  onCopy: () => void;
-  onCopyLink: () => void;
-  onNewDive: () => void;
-}) {
-  const grid = summary.rounds.map((round) => tierInfo(round.tier).square).join("");
-
-  return (
-    <div className="mx-auto max-w-3xl">
-      <div className="panel overflow-hidden">
-        <div className="border-b border-line/70 bg-gradient-to-br from-mint/[0.08] via-transparent to-transparent p-8 text-center sm:p-10">
-          <span className="chip">{mode === "daily" ? `Daily dive #${diveNo(summary.day) ?? "—"}` : "Unlimited dive"}</span>
-          <div className="mt-5 flex items-end justify-center gap-2">
-            <span className="text-6xl font-semibold tracking-tight text-mint">{summary.score}</span>
-            <span className="mono pb-2 text-sm text-muted">/ {summary.maxScore}</span>
-          </div>
-          <p className="mono mt-3 text-lg tracking-[0.18em]">{grid}</p>
-          <p className="mt-4 text-sm text-muted">
-            {summary.rank && summary.totalPlayers
-              ? `Rank #${summary.rank} of ${summary.totalPlayers} today`
-              : "Seven prompts. One more devillion."}
-          </p>
-
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-6 text-center">
-            {[
-              ["Streak", summary.streak === null ? "—" : `${summary.streak}d`],
-              ["Best", summary.bestScore === null ? "—" : String(summary.bestScore)],
-              ["Average", summary.avgScore === null ? "—" : String(summary.avgScore)],
-            ].map(([label, value]) => (
-              <div key={label}>
-                <p className="mono text-[10px] tracking-[0.16em] text-muted uppercase">{label}</p>
-                <p className="mt-1 text-lg font-semibold">{value}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="p-6 sm:p-8">
-          <ol className="space-y-2">
-            {summary.rounds.map((round) => {
-              const tier = tierInfo(round.tier);
-              return (
-                <li key={round.index} className="rounded-xl border border-line/70 bg-white/[0.02] px-4 py-3">
-                  <div className="flex items-start gap-3">
-                    <span className="text-lg leading-none">{tier.square}</span>
-                    <div className="min-w-0 flex-1">
-                      <p className="text-sm font-medium">{round.prompt}</p>
-                      <p className="mono mt-1 text-xs text-muted">
-                        you: <span className="text-ink">{round.answer || "—"}</span> · reference:{" "}
-                        <span className="text-lilac">{round.reference}</span>
-                      </p>
-                    </div>
-                    <span className="mono shrink-0 text-sm" style={{ color: tier.color }}>
-                      +{round.points}
-                    </span>
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
-
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <button type="button" onClick={onCopy} className="btn btn-primary">
-              {copied ? "Copied!" : "Copy result"}
-            </button>
-            <button type="button" onClick={onCopyLink} className="btn btn-ghost">
-              {linkCopied ? "Link copied!" : "Share link"}
-            </button>
-            <Link href="/leaderboard" className="btn btn-ghost">
-              Leaderboard
-            </Link>
-            <Link href="/friends" className="btn btn-ghost">
-              Friends
-            </Link>
-            {mode === "unlimited" ? (
-              <button type="button" onClick={onNewDive} className="btn btn-ghost">
-                New dive
-              </button>
-            ) : (
-              <Link href="/unlimited" className="btn btn-ghost">
-                Dive unlimited
-              </Link>
-            )}
-          </div>
-
-          {mode === "daily" && isGuest ? (
-            <div className="mt-6 border border-mint/30 bg-mint/[0.06] p-4">
-              <p className="text-sm font-semibold text-mint">Keep this score</p>
-              <p className="mt-1 text-xs leading-relaxed text-muted">
-                Create a free account to save your run, keep your streak, and appear on the leaderboard.
-              </p>
-              <Link href="/signup" className="btn btn-primary mt-4">
-                Save my score
-              </Link>
-            </div>
-          ) : null}
-
-          {mode === "daily" ? (
-            <p className="mt-5 text-xs text-muted">A new set drops at midnight UTC. Your streak is safe until then.</p>
-          ) : null}
-        </div>
-      </div>
-    </div>
-  );
 }
 
 function diveNo(day: string | null): number | null {

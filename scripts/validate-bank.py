@@ -10,6 +10,7 @@ text to a tier-5 answer of that prompt.
 
 Usage: python3 scripts/validate-bank.py
 """
+import json
 import re
 import sys
 from pathlib import Path
@@ -47,6 +48,24 @@ def parse_prompts():
                     "id": mid.group(1),
                     "text": mtext.group(1),
                     "reference": mref.group(1),
+                    "answers": answers,
+                }
+            )
+    for file in sorted((PROMPTS / "sets").glob("*.ts")):
+        source = file.read_text()
+        category = re.search(r'authoredBank\("([^"]+)"', source).group(1)
+        for line in source.splitlines():
+            if not line.startswith('  ["'):
+                continue
+            slug, text, answer_list, *_ = json.loads(line.strip().removesuffix(","))
+            values = [entry.split("=") for entry in answer_list.split(";")]
+            answers = [(index * 5 // (len(values) - 1), names) for index, names in enumerate(values)]
+            prompts.append(
+                {
+                    "file": f"sets/{file.name}",
+                    "id": f"{category}-{slug}-2026-v1",
+                    "text": text,
+                    "reference": values[-1][0],
                     "answers": answers,
                 }
             )

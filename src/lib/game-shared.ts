@@ -106,6 +106,11 @@ export type DiveSummary = {
   streak: number | null;
   bestScore: number | null;
   avgScore: number | null;
+  comparison?: {
+    lowerScores: number;
+    otherDives: number;
+    scoreBands: number[];
+  };
 };
 
 export type PlayState =
