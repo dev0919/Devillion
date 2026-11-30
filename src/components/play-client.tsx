@@ -345,7 +345,7 @@ export function PlayClient({ mode, isGuest: initialGuest = false }: { mode: Mode
       <GameWorld phase="intro">
         <SoundButton enabled={audio.enabled} onToggle={audio.toggle} />
         <header className="game-intro-title">
-          <h1>DEVILLION</h1>
+          <h1>TECHILLION</h1>
           <p className="game-subtitle">{isDaily ? "THE DAILY TECH DIVE" : "THE UNLIMITED DIVE"}</p>
           <p className="game-instructions">7 prompts · 25 seconds each<br className="sm:hidden" /> · rarer answers sink deeper</p>
         </header>

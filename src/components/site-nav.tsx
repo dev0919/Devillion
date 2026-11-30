@@ -20,7 +20,7 @@ export async function SiteNav() {
       <div className="mx-auto flex w-full max-w-6xl items-center gap-4 px-5 py-3 sm:px-8">
         <Link href="/" className="mono flex shrink-0 items-center gap-2 text-sm font-bold tracking-[0.2em] text-ink">
           <span className="inline-block h-2 w-2 bg-mint" />
-          DEVILLION
+          TECHILLION
         </Link>
 
         <nav className="order-3 -mx-1 flex w-full min-w-0 items-center gap-1 overflow-x-auto text-[11px] sm:order-2 sm:mx-0 sm:w-auto sm:flex-1 sm:text-xs">
