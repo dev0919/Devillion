@@ -210,6 +210,14 @@ class Client:
                 parsed = {"raw": raw.decode(errors="replace")}
             return error.code, parsed
 
+    def page(self, path):
+        request = urllib.request.Request(BASE + path, method="GET")
+        try:
+            with self.opener.open(request, timeout=20) as response:
+                return response.status, response.geturl(), response.read().decode(errors="replace")
+        except urllib.error.HTTPError as error:
+            return error.code, error.geturl(), error.read().decode(errors="replace")
+
 
 def wait_for_server():
     for _ in range(60):
@@ -377,11 +385,9 @@ def main():
 
     bob.req("POST", "/api/friends", {"userId": alice_id})
 
-    print("\n[unlimited]")
-    unlimited, _ = play_run(alice, "unlimited", RARE)
-    check(unlimited["rank"] is None, "unlimited has no rank")
-    status, again = alice.req("POST", "/api/play", {"mode": "unlimited"})
-    check(status == 200 and again["status"] == "playing" and again["runId"] != unlimited["runId"], "new unlimited run starts")
+    print("\n[daily-only mode]")
+    status, _ = alice.req("GET", "/api/play?mode=unlimited")
+    check(status == 400, "unlimited mode is not exposed")
 
     print("\n[rooms]")
     status, data = alice.req("POST", "/api/rooms")
@@ -442,7 +448,7 @@ def main():
     check(status == 200 and not left["isMember"] and len(left["players"]) == 1, "leave removes the room member")
 
     print("\n[authenticated pages]")
-    authed_paths = ["/play", "/unlimited", "/leaderboard", "/friends", "/rooms", "/me", "/archive"]
+    authed_paths = ["/play", "/leaderboard", "/friends", "/rooms", "/me", "/archive"]
     authed_html = {}
     for path in authed_paths:
         with alice.opener.open(BASE + path) as response:
@@ -452,6 +458,8 @@ def main():
         check("Application error" not in html and "Internal Server Error" not in html, f"authed page {path} has no error", path)
     check(alice_name in authed_html["/me"], "profile page shows username")
     check(alice_name in authed_html["/leaderboard"], "leaderboard page shows username")
+    status, location, _ = alice.page("/unlimited")
+    check(status == 200 and location.endswith("/play"), "legacy unlimited path redirects", location)
     with alice.opener.open(BASE + f"/rooms/{code}") as response:
         room_html = response.read().decode(errors="replace")
     check(

@@ -396,7 +396,6 @@ async function main() {
   await step("08-rooms", "/rooms");
   await step("09-me", "/me");
   await step("10-archive", "/archive");
-  await step("11-unlimited", "/unlimited");
   await page.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
   await waitFor("!!document.querySelector('.game-descent-button')");
   await click(".game-descent-button");

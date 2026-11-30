@@ -33,6 +33,6 @@ export function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : "Something went wrong.";
 }
 
-export function modeFrom(value: string | null): "daily" | "unlimited" | null {
-  return value === "daily" || value === "unlimited" ? value : null;
+export function modeFrom(value: string | null): "daily" | null {
+  return value === "daily" ? value : null;
 }

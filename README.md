@@ -24,7 +24,7 @@ Built with Next.js 16 (App Router), React 19, Tailwind 4, and SQLite through Nod
   | 5 | Techillion | 25 | 🟪 |
 
   Maximum daily score: **175**. Ties break on total answer time.
-- One daily run per user per day. Guests can start without an account and carry eligible runs into an account at signup. **Unlimited** mode serves random sets with no leaderboard or
+- One daily run per user per day. Guests can start without an account and carry eligible runs into an account at signup.
   streak.
 - **Streaks** count consecutive finished daily dives, computed from run history.
 - **Friends** are one-way follows. The friends leaderboard includes you plus everyone you follow.
@@ -40,7 +40,7 @@ Built with Next.js 16 (App Router), React 19, Tailwind 4, and SQLite through Nod
 ## Features
 
 - Username/password accounts with scrypt hashing, DB-backed sessions, and httpOnly cookies
-- Daily dive, unlimited mode, server-enforced timers, answer reveals with references
+- Daily dive, server-enforced timers, answer reveals with references
 - Global and friends leaderboards with per-round depth grids
 - Streaks, best/average scores, diving history, share pages, and daily archive recaps
 - Follow/unfollow with user search
@@ -107,7 +107,7 @@ The image runs the Next.js standalone server on port 3000 and keeps the SQLite d
 src/
   app/
     page.tsx                 landing page + today's top five
-    play/ unlimited/         daily and unlimited game clients
+  play/                    daily game client
     leaderboard/             global/friends boards, day navigation
     friends/                 follow management + search
     rooms/ rooms/[code]/     live room lobby, play, results

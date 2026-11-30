@@ -85,9 +85,6 @@ export default async function MePage() {
                 <Link href="/leaderboard" className="btn btn-ghost !py-2 text-xs">
                   See today&apos;s board
                 </Link>
-                <Link href="/unlimited" className="btn btn-ghost !py-2 text-xs">
-                  Unlimited
-                </Link>
               </div>
             </div>
           )}

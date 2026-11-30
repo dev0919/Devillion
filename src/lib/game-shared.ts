@@ -4,7 +4,7 @@ export const ROUND_ENTRANCE_MS = 1200;
 export const GRACE_MS = 2_500;
 export const MAX_SCORE = ROUNDS_PER_DIVE * 25;
 
-export type Mode = "daily" | "unlimited";
+export type Mode = "daily";
 
 export const CATEGORY_LABELS: Record<string, string> = {
   programming: "Programming",
@@ -215,7 +215,7 @@ export function shareText(summary: DiveSummary, diveNumber: number | null): stri
   const label =
     summary.mode === "daily" && diveNumber
       ? `Techillion #${diveNumber}`
-      : "Techillion — Unlimited";
+      : "Techillion — Daily";
   const rank =
     summary.rank && summary.totalPlayers
       ? ` · #${summary.rank} of ${summary.totalPlayers}`

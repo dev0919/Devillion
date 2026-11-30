@@ -12,7 +12,7 @@ export async function generateMetadata({
   const { runId } = await params;
   const run = publicRun(runId);
   if (!run) return { title: "Dive not found — Techillion" };
-  const label = run.mode === "daily" && run.diveNumber ? `Daily dive #${run.diveNumber}` : "Unlimited dive";
+  const label = run.diveNumber ? `Daily dive #${run.diveNumber}` : "Daily dive";
   return {
     robots: { index: false, follow: true },
     title: `@${run.username} scored ${run.score} — Techillion`,
@@ -27,7 +27,7 @@ export default async function SharePage({ params }: { params: Promise<{ runId: s
 
   const grid = run.grid.map((tier) => tierInfo(tier).square).join("");
   const label =
-    run.mode === "daily" && run.diveNumber ? `Daily dive #${run.diveNumber}` : "Unlimited dive";
+    run.diveNumber ? `Daily dive #${run.diveNumber}` : "Daily dive";
 
   return (
     <div className="mx-auto max-w-3xl">

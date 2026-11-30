@@ -49,7 +49,7 @@ export function DiveFinish({
     <GameWorld phase="finished" depth={depth}>
       <section className="dive-finish" aria-labelledby="finish-title" style={{ "--finish-accent": zone.color } as CSSProperties}>
         <header className="dive-finish-header">
-          <p className="dive-finish-label">{daily && diveNumber !== null ? `Daily dive #${diveNumber}` : "Unlimited dive"}</p>
+          <p className="dive-finish-label">Daily dive{diveNumber !== null ? ` #${diveNumber}` : ""}</p>
           <h1 id="finish-title">Dive complete</h1>
           <dl className="dive-finish-metrics">
             <div><dt>Score</dt><dd>{summary.score} <small>/ {summary.maxScore}</small></dd></div>
@@ -68,9 +68,7 @@ export function DiveFinish({
           <button type="button" className="btn btn-ghost" onClick={onCopy}>{copied ? "Copied!" : "Copy score grid"}</button>
           {daily ? (
             <Link href={isGuest ? "/signup" : "/leaderboard"} className="btn btn-ghost">{isGuest ? "Save my score" : "Leaderboard"}</Link>
-          ) : (
-            <button type="button" className="btn btn-ghost" onClick={onNewDive}>New dive</button>
-          )}
+          ) : null}
         </div>
         {error && <p className="dive-finish-error" role="alert">{error} <Link href={`/share/${summary.runId}`}>Open share page</Link></p>}
 
@@ -143,7 +141,6 @@ export function DiveFinish({
         {daily && summary.day && <NextDaily day={summary.day} onReady={onNextDaily} />}
         {daily && !isGuest && (
           <div className="dive-finish-secondary">
-            <Link href="/unlimited">Dive unlimited</Link>
             <Link href="/friends">Friends</Link>
           </div>
         )}
