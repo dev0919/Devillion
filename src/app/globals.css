@@ -181,7 +181,7 @@ a {
 }
 
 @font-face {
-  font-family: "Devillion Pixel";
+  font-family: "Techillion Pixel";
   src: url("/fonts/vt323.ttf") format("truetype");
   font-style: normal;
   font-weight: 400;
@@ -203,7 +203,7 @@ main:has(> .game-stage) {
   display: flex;
   flex-direction: column;
   background: #061324;
-  font-family: "Devillion Pixel", monospace;
+  font-family: "Techillion Pixel", monospace;
   font-size: 20px;
   --waterline: 59svh;
 }

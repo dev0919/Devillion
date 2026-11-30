@@ -1,4 +1,4 @@
-// Visual + console verification for Devillion using headless Chrome over CDP.
+// Visual + console verification for Techillion using headless Chrome over CDP.
 // Usage: node scripts/visual.mjs [baseUrl]
 import { execFileSync, spawn } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -7,7 +7,7 @@ import path from "node:path";
 
 const BASE = process.argv[2] ?? "http://127.0.0.1:3210";
 // Keep screenshots out of the project: Turbopack scans it and chokes on Chrome's sockets.
-const OUT = process.env.DEVILION_ARTIFACTS ?? path.join(tmpdir(), "devillion-artifacts");
+const OUT = process.env.DEVILION_ARTIFACTS ?? path.join(tmpdir(), "techillion-artifacts");
 mkdirSync(OUT, { recursive: true });
 
 const CHROME =
@@ -256,7 +256,7 @@ async function main() {
   if (!await text("window.__audioProbe.contexts.length === 1 && window.__audioProbe.starts >= 10")) problems.push('audio: submit/reveal did not reuse unlocked context');
   await click('.game-sound');
   const mutedNotes = await text('window.__audioProbe.starts');
-  if (!await text("localStorage.getItem('devillion-sound') === 'off' && document.querySelector('.game-sound').getAttribute('aria-pressed') === 'false'")) problems.push('audio: mute preference not saved');
+  if (!await text("localStorage.getItem('techillion-sound') === 'off' && document.querySelector('.game-sound').getAttribute('aria-pressed') === 'false'")) problems.push('audio: mute preference not saved');
   if (!await text(`document.querySelector('#game-prompt')?.textContent === ${JSON.stringify(firstPrompt)} && !!document.querySelector('.game-reveal') && !document.querySelector('#answer')`)) {
     problems.push('guest reveal: prompt disappeared or advanced automatically');
   }
@@ -340,7 +340,7 @@ async function main() {
   const signup = await fetch(`${BASE}/api/auth/signup`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ username, password: "devillion123" }),
+    body: JSON.stringify({ username, password: "techillion123" }),
   });
   if (!signup.ok) throw new Error(`signup failed: ${signup.status} ${await signup.text()}`);
   const cookie = signup.headers.getSetCookie().find((value) => value.startsWith("dv_session="));

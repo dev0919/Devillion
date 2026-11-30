@@ -96,7 +96,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
       </button>
 
       <p className="mt-5 text-center text-xs text-muted">
-        {isSignup ? "Already have an account?" : "New to Devillion?"}{" "}
+        {isSignup ? "Already have an account?" : "New to Techillion?"}{" "}
         <Link href={isSignup ? "/login" : "/signup"} className="text-mint hover:underline">
           {isSignup ? "Log in" : "Create one"}
         </Link>

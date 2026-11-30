@@ -11,11 +11,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { runId } = await params;
   const run = publicRun(runId);
-  if (!run) return { title: "Dive not found — Devillion" };
+  if (!run) return { title: "Dive not found — Techillion" };
   const label = run.mode === "daily" && run.diveNumber ? `Daily dive #${run.diveNumber}` : "Unlimited dive";
   return {
     robots: { index: false, follow: true },
-    title: `@${run.username} scored ${run.score} — Devillion`,
+    title: `@${run.username} scored ${run.score} — Techillion`,
     description: `${label}: ${run.score}/${run.maxScore} across seven tech prompts. Can you go deeper?`,
   };
 }
@@ -82,7 +82,7 @@ export default async function SharePage({ params }: { params: Promise<{ runId: s
           ) : null}
 
           <p className="mt-6 text-center text-xs text-muted">
-            The obvious answer scores nothing. The rare one is one in a devillion.
+            The obvious answer scores nothing. The rare one is one in a techillion.
           </p>
         </div>
       </div>

@@ -155,7 +155,7 @@ const allPrompts: Prompt[] = [
 const byId = new Map(allPrompts.map((p) => [p.id, p]));
 
 if (byId.size !== allPrompts.length) {
-  throw new Error("Duplicate prompt id in the Devillion prompt bank");
+  throw new Error("Duplicate prompt id in the Techillion prompt bank");
 }
 
 export function getPrompt(id: string): Prompt {

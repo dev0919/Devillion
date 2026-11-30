@@ -5,21 +5,21 @@ import { SiteNav } from "@/components/site-nav";
 import { GameFooterVisibility } from "@/components/game-footer-visibility";
 
 const description =
-  "Seven tech questions a day. Twenty-five seconds each. The obvious answer scores nothing. Find the one-in-a-devillion answer.";
+  "Seven tech questions a day. Twenty-five seconds each. The obvious answer scores nothing. Find the one-in-a-techillion answer.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.DEVILION_SITE_URL ?? "http://localhost:3000"),
-  title: "Devillion — one in a devillion",
+  title: "Techillion — one in a techillion",
   description,
   openGraph: {
-    title: "Devillion — one in a devillion",
+    title: "Techillion — one in a techillion",
     description,
-    siteName: "Devillion",
+    siteName: "Techillion",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Devillion — one in a devillion",
+    title: "Techillion — one in a techillion",
     description,
   },
 };
@@ -33,7 +33,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <GameFooterVisibility>
           <footer className="border-t border-line/70">
             <div className="mx-auto flex w-full max-w-5xl flex-col gap-2 px-5 py-8 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
-              <span className="mono tracking-[0.18em] uppercase">Devillion · one in a devillion</span>
+              <span className="mono tracking-[0.18em] uppercase">Techillion · one in a techillion</span>
               <Link href="/rules" className="hover:text-ink">How to play</Link>
             </div>
           </footer>

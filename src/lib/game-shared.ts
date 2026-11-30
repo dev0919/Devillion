@@ -58,11 +58,11 @@ export const TIERS = [
   },
   {
     id: 5,
-    name: "Devillion",
+    name: "Techillion",
     points: 25,
     color: "#c49bff",
     square: "🟪",
-    blurb: "One in a devillion.",
+    blurb: "One in a techillion.",
   },
 ] as const;
 
@@ -214,11 +214,11 @@ export function shareText(summary: DiveSummary, diveNumber: number | null): stri
   const grid = summary.rounds.map((r) => tierInfo(r.tier).square).join("");
   const label =
     summary.mode === "daily" && diveNumber
-      ? `Devillion #${diveNumber}`
-      : "Devillion — Unlimited";
+      ? `Techillion #${diveNumber}`
+      : "Techillion — Unlimited";
   const rank =
     summary.rank && summary.totalPlayers
       ? ` · #${summary.rank} of ${summary.totalPlayers}`
       : "";
-  return `${label} — ${summary.score}/${summary.maxScore}${rank}\n${grid}\nOne in a devillion.`;
+  return `${label} — ${summary.score}/${summary.maxScore}${rank}\n${grid}\nOne in a techillion.`;
 }

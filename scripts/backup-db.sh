@@ -14,7 +14,7 @@ fi
 # SQLite's VACUUM INTO operation produces a consistent copy while the app is
 # running. The sqlite3 CLI is intentionally not required by the app image, so
 # use the Node runtime already installed.
-node --input-type=module - "$DATA_DIR/devillion.db" "$BACKUP_DIR/devillion-$STAMP.db" <<'NODE'
+node --input-type=module - "$DATA_DIR/devillion.db" "$BACKUP_DIR/techillion-$STAMP.db" <<'NODE'
 import { DatabaseSync } from "node:sqlite";
 import fs from "node:fs";
 const [sourcePath, targetPath] = process.argv.slice(2);
@@ -26,4 +26,4 @@ if (!fs.existsSync(targetPath)) throw new Error(`Backup was not created: ${targe
 console.log(targetPath);
 NODE
 
-find "$BACKUP_DIR" -type f -name 'devillion-*.db' -mtime +14 -delete
+find "$BACKUP_DIR" -type f -name 'techillion-*.db' -mtime +14 -delete

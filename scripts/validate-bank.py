@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the Devillion prompt bank.
+"""Validate the Techillion prompt bank.
 
 Checks that every prompt:
   - has a unique id and text,

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""End-to-end smoke test for the Devillion API.
+"""End-to-end smoke test for the Techillion API.
 
 Usage: python3 scripts/smoke.py [base_url]
 Assumes a server is running (dev or production).
@@ -223,7 +223,7 @@ def wait_for_server():
     raise SystemExit("server did not come up")
 
 
-def signup(username, password="devillion123"):
+def signup(username, password="techillion123"):
     client = Client()
     status, data = client.req("POST", "/api/auth/signup", {"username": username, "password": password})
     check(status == 201, f"signup {username}", f"status={status} body={data}")
@@ -285,7 +285,7 @@ def main():
     status, data = alice.req("GET", "/api/auth/me")
     check(status == 200 and data["user"]["username"] == alice_name, "session cookie works")
 
-    status, data = alice.req("POST", "/api/auth/signup", {"username": alice_name, "password": "devillion123"})
+    status, data = alice.req("POST", "/api/auth/signup", {"username": alice_name, "password": "techillion123"})
     check(status == 409, "duplicate username rejected", f"status={status}")
 
     status, data = alice.req("POST", "/api/auth/login", {"username": alice_name, "password": "wrongpass1"})
@@ -297,7 +297,7 @@ def main():
     status, guest_run = guest.req("POST", "/api/play", {"mode": "daily"})
     check(status == 200 and guest_run["status"] == "playing", "guest can start daily dive", f"status={status}")
     guest_name = f"claimed_{STAMP}"
-    status, claimed = guest.req("POST", "/api/auth/signup", {"username": guest_name, "password": "devillion123"})
+    status, claimed = guest.req("POST", "/api/auth/signup", {"username": guest_name, "password": "techillion123"})
     check(status == 201 and claimed["user"]["username"] == guest_name, "guest can claim a score with signup", f"status={status}")
 
     print("\n[daily]")
@@ -483,7 +483,7 @@ def main():
     for i in range(6):
         request = urllib.request.Request(
             BASE + "/api/auth/signup",
-            data=json.dumps({"username": f"ratelimit_{STAMP}_{i}", "password": "devillion123"}).encode(),
+            data=json.dumps({"username": f"ratelimit_{STAMP}_{i}", "password": "techillion123"}).encode(),
             headers={"Content-Type": "application/json", **fake_ip_headers},
             method="POST",
         )

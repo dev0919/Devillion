@@ -3,8 +3,8 @@ import Link from "next/link";
 import { TIERS } from "@/lib/game-shared";
 
 export const metadata: Metadata = {
-  title: "How to play and score · Devillion",
-  description: "Learn the rules and scoring for Devillion, a seven-question daily tech trivia game.",
+  title: "How to play and score · Techillion",
+  description: "Learn the rules and scoring for Techillion, a seven-question daily tech trivia game.",
   alternates: { canonical: "/rules" },
 };
 
@@ -12,7 +12,7 @@ export default function RulesPage() {
   return (
     <article className="mx-auto max-w-2xl space-y-6 py-8">
       <header>
-        <h1 className="text-3xl font-bold text-ink">How to play Devillion</h1>
+        <h1 className="text-3xl font-bold text-ink">How to play Techillion</h1>
         <p className="mt-3 text-muted">Seven questions about developer culture, AI, and tech history. Think of an unusual answer that fits before the 25 seconds run out.</p>
       </header>
       <section className="space-y-3">

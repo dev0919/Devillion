@@ -12,13 +12,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { day } = await params;
   const recap = dayRecap(day);
-  if (!recap) return { title: "Day not found — Devillion" };
+  if (!recap) return { title: "Day not found — Techillion" };
   return {
     alternates: { canonical: `/archive/${day}` },
-    title: `Dive #${recap.number} (${day}) — Devillion`,
+    title: `Dive #${recap.number} (${day}) — Techillion`,
     description: recap.reveal
-      ? `The seven prompts from Devillion dive #${recap.number}, the rare references, and how everyone answered.`
-      : `The board for today's Devillion dive #${recap.number}. Prompts stay sealed until the day ends.`,
+      ? `The seven prompts from Techillion dive #${recap.number}, the rare references, and how everyone answered.`
+      : `The board for today's Techillion dive #${recap.number}. Prompts stay sealed until the day ends.`,
   };
 }
 

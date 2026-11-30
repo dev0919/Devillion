@@ -122,7 +122,7 @@ for (const prompt of PROMPTS) {
 console.log("Autocorrect checks passed: edit types, alias matching, ambiguity, short/numeric inputs, and every active canonical/alias exact match.");
 
 
-const temporaryDatabase = fs.mkdtempSync(path.join(os.tmpdir(), "devillion-bank-"));
+const temporaryDatabase = fs.mkdtempSync(path.join(os.tmpdir(), "techillion-bank-"));
 process.env.DEVILION_DATA_DIR = temporaryDatabase;
 try {
   const legacy = new DatabaseSync(path.join(temporaryDatabase, "devillion.db"));

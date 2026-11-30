@@ -1,7 +1,7 @@
 export type AnswerSpec = {
   /** Canonical spelling shown in reveals. */
   value: string;
-  /** 0 = Surface (obvious), 5 = Devillion (one in a devillion). */
+  /** 0 = Surface (obvious), 5 = Techillion (one in a techillion). */
   tier: number;
   aliases: string[];
 };

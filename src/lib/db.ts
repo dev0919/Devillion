@@ -4,6 +4,8 @@ import fs from "node:fs";
 import path from "node:path";
 
 const DATA_DIR = process.env.DEVILION_DATA_DIR ?? path.join(process.cwd(), "data");
+// Keep the filename stable so a brand rename never strands an existing
+// deployment's accounts, scores, rooms, or daily sets.
 const DB_PATH = path.join(DATA_DIR, "devillion.db");
 
 type GlobalWithDb = typeof globalThis & { __devillionDb?: DatabaseSync };

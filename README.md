@@ -1,6 +1,6 @@
-# Devillion
+# Techillion
 
-**One in a devillion.** A daily game about developer culture, AI, and tech history with seven prompts a day,
+**One in a techillion.** A daily game about developer culture, AI, and tech history with seven prompts a day,
 twenty-five seconds each, and the obvious answer scores nothing.
 
 Built with Next.js 16 (App Router), React 19, Tailwind 4, and SQLite through Node's built-in
@@ -21,7 +21,7 @@ Built with Next.js 16 (App Router), React 19, Tailwind 4, and SQLite through Nod
   | 2 | Deep | 3 | 🟩 |
   | 3 | Abyss | 7 | 🟨 |
   | 4 | Hadal | 15 | 🟧 |
-  | 5 | Devillion | 25 | 🟪 |
+  | 5 | Techillion | 25 | 🟪 |
 
   Maximum daily score: **175**. Ties break on total answer time.
 - One daily run per user per day. Guests can start without an account and carry eligible runs into an account at signup. **Unlimited** mode serves random sets with no leaderboard or
@@ -56,7 +56,7 @@ npm run dev
 ```
 
 Open <http://localhost:3000>. The SQLite database is created automatically at
-`data/devillion.db` (gitignored). Sign up, then play today's dive.
+`data/devillion.db` (gitignored; the filename is retained for upgrade compatibility). Sign up, then play today's dive.
 
 Requirements: a Node version with `node:sqlite` support (tested on Node 26.11.1; Node 22.5+ has
 the module behind its experimental flag history, so a current Node 24/26 release is recommended).
@@ -65,7 +65,7 @@ the module behind its experimental flag history, so a current Node 24/26 release
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `DEVILION_DATA_DIR` | `./data` | Directory for `devillion.db` (use a persistent volume in production) |
+| `DEVILION_DATA_DIR` | `./data` | Directory for the SQLite database (use a persistent volume in production) |
 | `DEVILION_SITE_URL` | `http://localhost:3000` | Canonical origin used for Open Graph/social metadata |
 | `DEVILION_TRUST_PROXY` | unset | Set to `1` when Next is private and the reverse proxy overwrites `X-Real-IP` with the verified client address |
 | `DEVILION_INSECURE_COOKIES` | unset | Set to `1` only for local HTTP smoke tests; never in production |
@@ -94,8 +94,8 @@ python3 scripts/smoke.py http://127.0.0.1:3000
 ### Docker
 
 ```bash
-docker build -t devillion .
-docker run -p 3000:3000 -v devillion-data:/data devillion
+docker build -t techillion .
+docker run -p 3000:3000 -v techillion-data:/data techillion
 ```
 
 The image runs the Next.js standalone server on port 3000 and keeps the SQLite database in the

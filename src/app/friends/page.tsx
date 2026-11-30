@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
 import { FriendsClient } from "@/components/friends-client";
 
-export const metadata: Metadata = { title: "Friends — Devillion" };
+export const metadata: Metadata = { title: "Friends — Techillion" };
 
 export default async function FriendsPage() {
   const user = await getCurrentUser();

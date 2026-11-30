@@ -1,4 +1,4 @@
-# Devillion question audit
+# Techillion question audit
 
 Updated 2026-11-30. This is an editorial map of the current 214-prompt bank,
 not a claim that every prompt is ready for the daily rotation.
@@ -21,7 +21,7 @@ question text in server-rendered HTML, so this comparison uses the published
 format and curation rules rather than pretending to have a complete Krillion
 prompt dump.
 
-## Current Devillion buckets
+## Current Techillion buckets
 
 | Bucket | Prompts | Share | Role | Editorial read |
 | --- | ---: | ---: | --- | --- |
@@ -41,7 +41,7 @@ editorial ranking and a satisfying deep answer.
 
 ## Prompt-shape comparison
 
-| Krillion-like shape | Devillion example | Decision |
+| Krillion-like shape | Techillion example | Decision |
 | --- | --- | --- |
 | Everyday premise with a long answer tail | “Name a chat app people used before Slack launched.” | Keep and expand. This invites memory, history, and culture. |
 | Practical situation | “Name a tool for testing APIs.” | Keep, but add a short scenario where the wording needs one. |
@@ -111,7 +111,7 @@ knowing the YubiKey product category.
   tokenizer prompts, and any founder/wealth prompt whose date snapshot is not
   shown to players.
 
-This gives Devillion a useful relationship to Krillion without copying its
-surface: Krillion proves the broad-category/large-answer-set loop; Devillion
+This gives Techillion a useful relationship to Krillion without copying its
+surface: Krillion proves the broad-category/large-answer-set loop; Techillion
 can own the tech narrative by making each prompt explain a tool, moment, joke,
 or shift in technology.

@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
 import { RoomsClient } from "@/components/rooms-client";
 
-export const metadata: Metadata = { title: "Live rooms — Devillion" };
+export const metadata: Metadata = { title: "Live rooms — Techillion" };
 
 export default async function RoomsPage() {
   const user = await getCurrentUser();

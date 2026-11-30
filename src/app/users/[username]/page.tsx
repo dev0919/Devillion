@@ -14,8 +14,8 @@ export async function generateMetadata({
   const { username } = await params;
   const handle = decodeURIComponent(username);
   return {
-    title: `@${handle} — Devillion`,
-    description: `Devillion profile for @${handle}: streak, best score, and dive history.`,
+    title: `@${handle} — Techillion`,
+    description: `Techillion profile for @${handle}: streak, best score, and dive history.`,
   };
 }
 

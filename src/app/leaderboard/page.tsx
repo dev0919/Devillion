@@ -5,7 +5,7 @@ import { diveNumber, isDayKey, shiftDay, todayKey } from "@/lib/daily";
 import { leaderboard } from "@/lib/social";
 import { MAX_SCORE, formatMs, tierInfo } from "@/lib/game-shared";
 
-export const metadata: Metadata = { alternates: { canonical: "/leaderboard" }, title: "Leaderboard — Devillion" };
+export const metadata: Metadata = { alternates: { canonical: "/leaderboard" }, title: "Leaderboard — Techillion" };
 
 type Search = { scope?: string; day?: string };
 

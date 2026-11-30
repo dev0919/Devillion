@@ -5,7 +5,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { profileStats } from "@/lib/social";
 import { MAX_SCORE, tierInfo } from "@/lib/game-shared";
 
-export const metadata: Metadata = { title: "Your profile — Devillion" };
+export const metadata: Metadata = { title: "Your profile — Techillion" };
 
 export default async function MePage() {
   const user = await getCurrentUser();

@@ -4,7 +4,7 @@ export const DEPTH_ZONES = [
   { depth: 600, name: "Stack Trace", note: "follow the calls into the dark", color: "#5df2b3" },
   { depth: 1200, name: "Root Access", note: "you are now the superuser", color: "#f5c451" },
   { depth: 2400, name: "Kernel Panic", note: "no recovery beyond this point", color: "#ff7a6b" },
-  { depth: 4800, name: "Devillion", note: "one signal in the void", color: "#c49bff" },
+  { depth: 4800, name: "Techillion", note: "one signal in the void", color: "#c49bff" },
 ] as const;
 
 export function depthZone(depth: number) {

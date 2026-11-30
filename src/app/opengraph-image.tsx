@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Devillion — one in a devillion";
+export const alt = "Techillion — one in a techillion";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -72,7 +72,7 @@ export default function OpenGraphImage() {
               display: "flex",
             }}
           />
-          Devillion
+          Techillion
         </div>
         <div
           style={{
@@ -83,7 +83,7 @@ export default function OpenGraphImage() {
             letterSpacing: "-0.02em",
           }}
         >
-          One in a devillion.
+          One in a techillion.
         </div>
         <div style={{ marginTop: 22, fontSize: 27, color: "#7d9a93" }}>
           7 tech prompts a day · 25 seconds each · rare answers win

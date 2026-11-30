@@ -13,7 +13,7 @@ export function useGameAudio() {
 
   useEffect(() => {
     try {
-      enabledRef.current = localStorage.getItem("devillion-sound") !== "off";
+      enabledRef.current = localStorage.getItem("techillion-sound") !== "off";
     } catch { /* Storage can be unavailable in private browsing. */ }
     setEnabled(enabledRef.current);
     return () => {
@@ -69,7 +69,7 @@ export function useGameAudio() {
     if (master.current && context.current) {
       master.current.gain.setValueAtTime(next ? 0.06 : 0, context.current.currentTime);
     }
-    try { localStorage.setItem("devillion-sound", next ? "on" : "off"); } catch {}
+    try { localStorage.setItem("techillion-sound", next ? "on" : "off"); } catch {}
     if (next) play("submit");
   }, [play]);
 
