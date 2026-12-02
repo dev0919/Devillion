@@ -137,7 +137,7 @@ array-libraries|NumPy;PyTorch;TensorFlow;JAX;CuPy;Dask Array;Eigen;xtensor;Matla
 @hardware
 before-smartphones|pager;Walkman;iPod;Game Boy;Palm Pilot;PDA;calculator;digital camera;discman;MiniDisc player;portable radio|Apple Watch
 portable-console|Game Boy;GBA;Game Gear;PSP;Nintendo DS;Atari Lynx;WonderSwan;Neo Geo Pocket Color;N-Gage;Game.com;PocketStation|Nintendo Switch
-pre-playstation|NES;SNES;Genesis;Atari 2600;Sega Saturn;PC Engine;Atari Jaguar;3DO;Philips CD-i;Sega CD;Atari 5200|Xbox
+pre-playstation|NES;Nintendo;SNES;Genesis;Atari 2600;Sega Saturn;PC Engine;Atari Jaguar;3DO;Philips CD-i;Sega CD;Atari 5200|Xbox
 home-80s|Commodore 64;ZX Spectrum;Amiga 1000;Atari ST;BBC Micro;Acorn Electron;Commodore VIC-20;Commodore 128;Apple IIe;IBM PCjr;ZX81|iMac
 storage-before-usb|Floppy disk;CD-R;Zip disk;DVD-R;Compact Flash;MO disc;SmartMedia;SyQuest;MiniDisc Data|Google Drive
 pc-connector|USB;HDMI;DisplayPort;Ethernet;VGA;DVI;PS2;Thunderbolt;3.5mm audio jack;eSATA;USB-C;Optical audio|Bluetooth

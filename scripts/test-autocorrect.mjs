@@ -86,6 +86,8 @@ assert.equal(scoreAnswer(getPrompt("coding-editors-v2"), "Kiro IDE").canonical, 
 assert.equal(scoreAnswer(getPrompt("coding-editors-v1"), "Kiro").matched, false);
 assert.equal(scoreAnswer(getPrompt("shop-platforms-v2"), "ebay stores").canonical, "eBay");
 assert.equal(scoreAnswer(getPrompt("hardware-game-media-2026-v1"), "CD").canonical, "CD-ROM");
+const prePlayStation = getPrompt("hardware-pre-playstation-2026-v1");
+assert.equal(scoreAnswer(prePlayStation, "Nintendo").canonical, "NES");
 const tracker = getPrompt("startups-customer-support-2026-v1");
 assert.equal(scoreAnswer(tracker, "Jira").canonical, "Jira");
 assert.equal(scoreAnswer(tracker, "Asana").canonical, "Asana");
