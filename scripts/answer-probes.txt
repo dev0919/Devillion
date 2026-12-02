@@ -179,7 +179,7 @@ payments-acq|PayPal;Venmo;Braintree;Afterpay;Zettle;Lemon Squeezy;Hyperwallet;We
 maker-saas|Wix;Squarespace;Webflow;Framer;WordPress;Carrd;Google Sites;Shopify;Canva Websites;Notion Sites;Jimdo;Odoo Website|vim
 email-newsletters|Substack;Mailchimp;Beehiiv;ConvertKit;Ghost;Brevo;Buttondown;MailerLite;Klaviyo;Mailjet;Constant Contact;Campaign Monitor|Slack Connect
 crm|Salesforce;HubSpot;Zoho CRM;Dynamics 365;Pipedrive;Freshsales;Close;Attio;Monday CRM;Streak;Nimble;Less Annoying CRM|Photoshop
-customer-support|Zendesk;Intercom;Freshdesk;Help Scout;Zoho Desk;Gorgias;Front;Jira Service Management;Kustomer;Salesforce Service Cloud;Re:amaze;Gladly|Google Maps
+customer-support|Jira;Asana;Trello;Linear;Notion;GitHub Issues;ClickUp;YouTrack;Azure DevOps;Plane|Google Maps
 team-design|Figma;Sketch;Adobe XD;Canva;Penpot;Balsamiq;Axure;Framer;Adobe Illustrator;ProtoPie;Figma Make;InVision|Excel
 video-meets-business|Zoom;Teams;Google Meet;Webex;GoToWebinar;Livestorm;Demio;BigMarker;Crowdcast;ON24;Airmeet;WebinarJam|GitHub Issues
 business-intelligence|PowerBI;Tableau;Looker;Looker Studio;Qlik;Metabase;Superset;Grafana;Redash;Sigma;Amazon QuickSight;Mode Analytics|Microsoft Paint

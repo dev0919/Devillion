@@ -22,7 +22,7 @@ export const startupBank = authoredBank("startups", [
   ["maker-saas", "Name a tool people use to build a website without code.", "Wix;Squarespace;Webflow;Framer;WordPress.com;Carrd;Google Sites;Weebly;Tilda;Dorik;Readymag;Typedream;Softr"],
   ["email-newsletters", "Name a platform that sends newsletters.", "Substack;Mailchimp;Beehiiv;Kit=ConvertKit;Ghost;Brevo=Sendinblue;Buttondown;MailerLite;Campaign Monitor;EmailOctopus;AWeber;Loops;Listmonk"],
   ["crm", "Name a CRM product.", "Salesforce;HubSpot;Zoho CRM;Microsoft Dynamics 365=Dynamics 365;Pipedrive;Freshsales;Close;Attio;SugarCRM;Copper;Insightly;Capsule CRM;SuiteCRM"],
-  ["customer-support", "Name a tool for managing customer support tickets.", "Zendesk;Intercom;Freshdesk;Help Scout;Jira Service Management;Zoho Desk;Gorgias;Front;HubSpot Service Hub;Tidio;Kayako;Zammad;osTicket"],
+  ["customer-support", "Name a project-management or issue-tracking tool.", "Jira=Jira Software;Asana;Trello;Linear;Notion;GitHub Issues;ClickUp;Monday.com;YouTrack;Basecamp;Azure DevOps;Redmine;Bugzilla;Shortcut;Plane"],
   ["team-design", "Name a tool teams use to create UI mockups.", "Figma;Sketch;Adobe XD;Canva;Balsamiq;Penpot;Axure RP;Framer;UXPin;Moqups;Marvel;Lunacy;Origami Studio"],
   ["video-meets-business", "Name a platform people use to host webinars.", "Zoom Webinars=Zoom;Microsoft Teams;Google Meet;Webex;GoTo Webinar=GoToWebinar;Livestorm;Demio;BigMarker;Crowdcast;Riverside;ClickMeeting;BigBlueButton"],
   ["business-intelligence", "Name a business intelligence dashboard tool.", "Power BI;Tableau;Looker;Looker Studio;Qlik;Metabase;Apache Superset=Superset;Grafana;Redash;Domo;Sisense;Mode;Lightdash"],

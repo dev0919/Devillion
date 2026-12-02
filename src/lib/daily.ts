@@ -43,6 +43,13 @@ type AnswerRow = {
 };
 
 const EPOCH_DAY = "2026-01-01";
+const CURRENT_DAILY_PROMPT_IDS = new Set(DAILY_PROMPTS.map((prompt) => prompt.id));
+
+function isCurrentDailySet(ids: string[]): boolean {
+  return ids.length === ROUNDS_PER_DIVE &&
+    new Set(ids).size === ids.length &&
+    ids.every((id) => CURRENT_DAILY_PROMPT_IDS.has(id));
+}
 
 export function todayKey(now = new Date()): string {
   return now.toISOString().slice(0, 10);
@@ -89,7 +96,12 @@ export function dailyPromptIds(day: string): string[] {
   const existing = db()
     .prepare("SELECT prompt_ids FROM daily_sets WHERE day = ?")
     .get(day) as { prompt_ids: string } | undefined;
-  if (existing) return JSON.parse(existing.prompt_ids) as string[];
+  if (existing) {
+    const ids = JSON.parse(existing.prompt_ids) as string[];
+    if (isCurrentDailySet(ids) || day < todayKey()) return ids;
+    // Rebuild sets cached before the concrete-only daily pool was introduced.
+    db().prepare("DELETE FROM daily_sets WHERE day = ?").run(day);
+  }
 
   const seed = [...day].reduce((acc, ch) => (acc * 31 + ch.charCodeAt(0)) >>> 0, 7);
   const rand = mulberry32(seed);
@@ -187,7 +199,15 @@ function findActiveUnlimited(userId: string): RunRow | undefined {
 
 export function getPlayState(userId: string | null, mode: Mode): PlayState {
   const day = mode === "daily" ? todayKey() : null;
-  const run = userId ? (day ? findDailyRun(userId, day) : findActiveUnlimited(userId)) : undefined;
+  let run = userId ? (day ? findDailyRun(userId, day) : findActiveUnlimited(userId)) : undefined;
+  if (run?.mode === "daily" && run.status === "playing") {
+    const ids = JSON.parse(run.prompt_ids) as string[];
+    if (!isCurrentDailySet(ids)) {
+      // Do not leave a player trapped in a run from the retired prompt pool.
+      db().prepare("DELETE FROM runs WHERE id = ?").run(run.id);
+      run = undefined;
+    }
+  }
 
   if (!run || !userId) {
     const best = db()
