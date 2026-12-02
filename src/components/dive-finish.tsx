@@ -16,7 +16,6 @@ type FinishProps = {
   error: string | null;
   onCopy: () => void;
   onCopyLink: () => void;
-  onNewDive: () => void;
   onNextDaily: () => void;
   onReportAnswer: (round: RoundResult) => Promise<void>;
 };
@@ -30,7 +29,7 @@ function roundOutcome(round: RoundResult): string {
 }
 
 export function DiveFinish({
-  summary, diveNumber, isGuest, copied, linkCopied, error, onCopy, onCopyLink, onNewDive, onNextDaily, onReportAnswer,
+  summary, diveNumber, isGuest, copied, linkCopied, error, onCopy, onCopyLink, onNextDaily, onReportAnswer,
 }: FinishProps) {
   const [selectedRound, setSelectedRound] = useState(0);
   const daily = summary.mode === "daily";
@@ -122,10 +121,11 @@ export function DiveFinish({
                 <span className="dive-finish-round-index" aria-label={`Round ${round.index + 1}`}>{round.index + 1}</span>
                 <div>
                   <h3>{round.prompt}</h3>
-                 <p className="dive-finish-round-outcome">
+                  <p className="dive-finish-round-outcome">
                     {round.answer && round.answer !== "No answer" && <><strong>{round.answer}</strong><span aria-hidden="true"> · </span></>}
                     <span>{roundOutcome(round)}</span>
-                 </p>
+                  </p>
+                  <p className="dive-finish-round-answer">Answer: <strong>{round.reference}</strong></p>
                  {!round.matched && round.answer && round.answer !== "No answer" ? (
                    <button type="button" className="dive-finish-report" onClick={() => void onReportAnswer(round)}>
                      Report a valid answer

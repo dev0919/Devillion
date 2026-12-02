@@ -29,7 +29,7 @@ export const hardwareBank = authoredBank("hardware", [
   ["server-rack", "Name a component you might install in a server rack.", "Server;Network switch;Router;UPS;Patch panel;PDU;NAS;KVM switch;Firewall;Storage array;Cable management panel;Console server"],
   ["chip-families", "Name a family of microcontrollers.", "Arduino AVR=AVR;PIC;ESP32;STM32;ARM Cortex-M=Cortex-M;RP2040;MSP430;8051=MCS-51;PICAXE;Renesas RX;NXP LPC;Parallax Propeller", "hard"],
   ["video-media", "Name a physical format people used to buy movies on.", "VHS;DVD;Blu-ray;LaserDisc;Betamax;Video CD=VCD;HD DVD;CED=Capacitance Electronic Disc;UMD;Video8;D-VHS", "hard"],
-  ["game-media", "Name a physical format used to distribute computer games.", "CD-ROM;DVD-ROM;Blu-ray;Floppy disk;Cassette tape;ROM cartridge;UMD;GD-ROM;HuCard;LaserDisc;3DS Game Card"],
+  ["game-media", "Name a physical format used to distribute computer games.", "CD-ROM=CD;DVD-ROM=DVD;Blu-ray;Floppy disk;Cassette tape;ROM cartridge;UMD;GD-ROM;HuCard;LaserDisc;3DS Game Card"],
   ["connector-ports", "Name a connector or protocol that can carry digital audio.", "HDMI;USB;DisplayPort;Bluetooth;S/PDIF=SPDIF;TOSLINK;AES3=AES EBU;Thunderbolt;FireWire;ADAT;Dante;MADI"],
   ["primary-batteries", "Name a battery chemistry.", "Lithium-ion=Li-ion;Alkaline;Lead-acid;Nickel-metal hydride=NiMH;Nickel-cadmium=NiCd;Lithium iron phosphate=LFP;Zinc-carbon;Silver oxide;Zinc-air;Lithium titanate=LTO;Sodium-ion;Vanadium redox"],
 ]);

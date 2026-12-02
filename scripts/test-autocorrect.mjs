@@ -81,6 +81,7 @@ const api = PROMPTS.find((p) => p.id === "practical-api-client-v2");
 assert.equal(scoreAnswer(getPrompt("coding-editors-v2"), "Kiro IDE").canonical, "Kiro");
 assert.equal(scoreAnswer(getPrompt("coding-editors-v1"), "Kiro").matched, false);
 assert.equal(scoreAnswer(getPrompt("shop-platforms-v2"), "ebay stores").canonical, "eBay");
+assert.equal(scoreAnswer(getPrompt("hardware-game-media-2026-v1"), "CD").canonical, "CD-ROM");
 for (const answer of ["Snapdeal", "Flipkart", "Meesho"]) {
   assert.equal(scoreAnswer(getPrompt("shop-platforms-v2"), answer).canonical, answer);
   assert.ok(scoreAnswer(getPrompt("shop-platforms-v2"), answer).points > 0);
@@ -151,7 +152,6 @@ try {
     assert.equal(dayRecap(day).prompts.length, 7, day);
   }
   assert.equal(firstMonth.size, 210);
-  const firstDay = dailyPromptIds("2026-01-01");
   const day31 = dailyPromptIds("2026-01-31");
     assert.equal(DAILY_PROMPTS.length, 210);
     assert.equal(day31.filter((id) => !firstMonth.has(id)).length, 0);

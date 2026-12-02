@@ -321,7 +321,6 @@ export function PlayClient({ mode, isGuest: initialGuest = false }: { mode: Mode
         error={error}
         onCopy={copyShare}
         onCopyLink={copyLink}
-         onNewDive={() => void start()}
          onNextDaily={() => void refresh()}
          onReportAnswer={reportAnswer}
        />
@@ -423,8 +422,7 @@ export function PlayClient({ mode, isGuest: initialGuest = false }: { mode: Mode
                      : !reveal.matched ? "No accepted answer this round."
                     : tier.blurb}
                 </p>
-                {reveal.tier < 5 ? <details className="game-reveal-reference"><summary>Reveal a 25-point answer</summary><p>{reveal.reference}</p></details> : null}
-              </div>}
+               </div>}
               <div className="game-reveal-continue">
                 {error ? <p className="mb-3 text-coral" role="alert">{error}</p> : null}
                 <button type="button" className="btn btn-primary game-descent-button" disabled={busy || descending} onClick={() => void continueAfterReveal()}>

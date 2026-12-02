@@ -261,14 +261,14 @@ function answerRows(runId: string): AnswerRow[] {
     .all(runId) as AnswerRow[];
 }
 
-function toRoundResult(row: AnswerRow): RoundResult {
+function toRoundResult(row: AnswerRow, revealReference = false): RoundResult {
   const prompt = getPrompt(row.prompt_id);
   return {
     index: row.idx,
     prompt: prompt.text,
     category: prompt.category,
     answer: row.answer,
-    reference: prompt.reference,
+    reference: revealReference ? prompt.reference : "",
     tier: row.tier,
     points: row.points,
     timedOut: row.timed_out === 1,
@@ -293,7 +293,7 @@ export function computeStreak(userId: string, today = todayKey()): number {
 }
 
 export function buildSummary(userId: string, run: RunRow): DiveSummary {
-  const rounds = answerRows(run.id).map(toRoundResult);
+  const rounds = answerRows(run.id).map((row) => toRoundResult(row, true));
   let rank: number | null = null;
   let totalPlayers: number | null = null;
   const account = db().prepare("SELECT is_guest FROM users WHERE id = ?").get(userId) as { is_guest: number } | undefined;
@@ -410,7 +410,7 @@ export function submitAnswer(userId: string, runId: string, raw: string, index?:
     if (!saved) throw new Error("Round not found.");
     const finished = run.status === "finished";
     return {
-      result: toRoundResult(saved), score: run.score, finished,
+      result: toRoundResult(saved, finished), score: run.score, finished,
       summary: finished ? buildSummary(userId, run) : undefined,
     };
   }
@@ -498,7 +498,9 @@ export function submitAnswer(userId: string, runId: string, raw: string, index?:
     prompt: prompt.text,
     category: prompt.category,
     answer: scored.matched ? scored.canonical : cleaned || "No answer",
-    reference: prompt.reference,
+    // Keep the reference answer sealed during the dive. The completed summary
+    // below is the only response that should contain the reveal for a round.
+    reference: finished ? prompt.reference : "",
     tier: scored.tier,
     points: scored.points,
     timedOut,

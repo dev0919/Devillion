@@ -262,6 +262,7 @@ def play_run(client, mode, answers):
         guess = answers.get(prompt["text"], "zzzz")
         status, result = client.req("POST", "/api/play/answer", {"runId": run_id, "answer": guess, "index": index})
         check(status == 200, f"{mode} answer {index + 1}", f"status={status} body={result}")
+        check(result["result"]["reference"] == (result["summary"]["rounds"][-1]["reference"] if result["finished"] else ""), f"{mode} keeps references sealed until finish")
         total += result["result"]["points"]
         tiers.append(result["result"]["tier"])
         if result["finished"]:
@@ -276,6 +277,7 @@ def play_run(client, mode, answers):
             check(unchanged["prompt"]["index"] == 1 and unchanged["score"] == total, f"{mode} retry cannot answer next prompt")
 
     check(len(summary["rounds"]) == 7, f"{mode} summary has 7 rounds")
+    check(all(round["reference"] for round in summary["rounds"]), f"{mode} summary reveals all references")
     check(summary["score"] == total, f"{mode} score matches round points", f"{summary['score']} vs {total}")
     check(summary["maxScore"] == 175, f"{mode} max score is 175")
     return summary, tiers
