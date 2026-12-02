@@ -262,7 +262,7 @@ def play_run(client, mode, answers):
         guess = answers.get(prompt["text"], "zzzz")
         status, result = client.req("POST", "/api/play/answer", {"runId": run_id, "answer": guess, "index": index})
         check(status == 200, f"{mode} answer {index + 1}", f"status={status} body={result}")
-        check(result["result"]["reference"] == (result["summary"]["rounds"][-1]["reference"] if result["finished"] else ""), f"{mode} keeps references sealed until finish")
+        check(result["result"]["reference"] == "", f"{mode} keeps references sealed until finish")
         total += result["result"]["points"]
         tiers.append(result["result"]["tier"])
         if result["finished"]:

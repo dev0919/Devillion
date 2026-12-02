@@ -498,9 +498,10 @@ export function submitAnswer(userId: string, runId: string, raw: string, index?:
     prompt: prompt.text,
     category: prompt.category,
     answer: scored.matched ? scored.canonical : cleaned || "No answer",
-    // Keep the reference answer sealed during the dive. The completed summary
-    // below is the only response that should contain the reveal for a round.
-    reference: finished ? prompt.reference : "",
+    // Keep the reference answer sealed during the dive, including the final
+    // round's landing screen. The completed summary is the only response that
+    // should contain the reveal for a round.
+    reference: "",
     tier: scored.tier,
     points: scored.points,
     timedOut,
