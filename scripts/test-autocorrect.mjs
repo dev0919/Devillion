@@ -88,6 +88,10 @@ assert.equal(scoreAnswer(getPrompt("shop-platforms-v2"), "ebay stores").canonica
 assert.equal(scoreAnswer(getPrompt("hardware-game-media-2026-v1"), "CD").canonical, "CD-ROM");
 const prePlayStation = getPrompt("hardware-pre-playstation-2026-v1");
 assert.equal(scoreAnswer(prePlayStation, "Nintendo").canonical, "NES");
+assert.equal(scoreAnswer(getPrompt("hardware-pre-playstation-2026-v1"), "Atari").matched, false, "ambiguous brands must not score");
+assert.equal(suggestAnswer(prePlayStation, "Nintnedo"), "NES");
+assert.equal(scoreAnswer(getPrompt("ai-gpu-cloud-2026-v1"), "Amazon").canonical, "AWS");
+assert.equal(scoreAnswer(getPrompt("startups-customer-support-2026-v1"), "Azure").canonical, "Azure DevOps");
 const tracker = getPrompt("startups-customer-support-2026-v1");
 assert.equal(scoreAnswer(tracker, "Jira").canonical, "Jira");
 assert.equal(scoreAnswer(tracker, "Asana").canonical, "Asana");

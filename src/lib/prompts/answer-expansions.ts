@@ -182,7 +182,6 @@ export const auditExpansions: Record<string, string[]> = {
   "startups-cloud-logs-2026-v1": ["Sumo Logic", "Datadog Logs", "Logz.io", "Honeycomb"],
   "startups-company-marketplace-2026-v1": ["Quikr", "Shpock", "Reverb"],
   "startups-crm-2026-v1": ["Monday CRM", "Streak", "Nimble", "Less Annoying CRM"],
-  "startups-customer-support-2026-v1": ["Kustomer", "Salesforce Service Cloud", "Re:amaze", "Gladly"],
   "startups-digital-downloads-2026-v1": ["Bandcamp", "Patreon", "Udemy"],
   "startups-early-ai-company-2026-v1": ["MILA", "MIT CSAIL", "Baidu Research"],
   "startups-email-newsletters-2026-v1": ["Klaviyo", "Mailjet", "Constant Contact"],
@@ -208,16 +207,94 @@ export const auditExpansions: Record<string, string[]> = {
   "web-security-headers-v2": ["CSP", "HSTS", "COOP", "X-XSS-Protection"],
 };
 
+// Players usually type the recognizable brand, not the full product name.
+// Add that shorthand when it is both plausible and unique within the prompt:
+// Nintendo -> Nintendo Entertainment System, Azure -> Azure DevOps, etc.
+// Generic words are deliberately excluded, and ambiguous prefixes are not
+// added (for example, "Sega" when a prompt contains several Sega products).
+const GENERIC_BRAND_PREFIXES = new Set([
+  "a", "an", "the", "one", "my", "our", "your", "this", "that",
+  "audio", "cloud", "core", "data", "digital", "game", "home", "image",
+  "large", "local", "mobile", "model", "new", "old", "online", "open",
+  "portable", "private", "public", "remote", "small", "speech", "stable",
+  "super", "text", "video", "visual", "web", "power",
+]);
+
+function normalizeExpansion(value: string): string {
+  return value.toLowerCase().replace(/[^a-z0-9+#]+/g, "").replace(/the/g, "");
+}
+
+function brandPrefix(value: string): string | null {
+  const words = value.trim().split(/\s+/);
+  if (words.length < 2) return null;
+  const first = words[0]?.replace(/^[([{]+|[)\]},.;:]+$/g, "");
+  if (!first || first.length < 3 || /[^a-zA-Z0-9.+#-]/.test(first)) return null;
+  const acronym = /^[A-Z0-9]{3,}$/.test(first);
+  const branded = /^[A-Z]/.test(first) || /[A-Z]/.test(first.slice(1));
+  if ((!acronym && !branded) || GENERIC_BRAND_PREFIXES.has(first.toLowerCase())) return null;
+  return first;
+}
+
+function expandUniqueBrandPrefixes(prompt: Prompt): Prompt {
+  const proposals = new Map<string, Set<number>>();
+  prompt.answers.forEach((answer, index) => {
+    for (const name of [answer.value, ...answer.aliases]) {
+      const proposal = brandPrefix(name);
+      if (!proposal) continue;
+      const key = normalizeExpansion(proposal);
+      const owners = proposals.get(key) ?? new Set<number>();
+      owners.add(index);
+      proposals.set(key, owners);
+    }
+  });
+  const existingOwners = new Map<string, Set<number>>();
+  prompt.answers.forEach((answer, index) => {
+    for (const name of [answer.value, ...answer.aliases]) {
+      const key = normalizeExpansion(name);
+      const owners = existingOwners.get(key) ?? new Set<number>();
+      owners.add(index);
+      existingOwners.set(key, owners);
+    }
+  });
+
+  const answers = prompt.answers.map((answer, index) => {
+    const additions = [...proposals.entries()]
+      .filter(([, owners]) => owners.size === 1 && owners.has(index))
+      .filter(([key]) => {
+        const owners = existingOwners.get(key);
+        return !owners;
+      })
+      .map(([key]) => {
+        for (const name of [answer.value, ...answer.aliases]) {
+          const proposal = brandPrefix(name);
+          if (proposal && normalizeExpansion(proposal) === key) return proposal;
+        }
+        return key;
+      });
+    if (!additions.length) return answer;
+    const aliases = [...answer.aliases];
+    const existing = new Set(aliases.map(normalizeExpansion));
+    additions.forEach((alias) => {
+      if (!existing.has(normalizeExpansion(alias))) {
+        aliases.push(alias);
+        existing.add(normalizeExpansion(alias));
+      }
+    });
+    return { ...answer, aliases };
+  });
+  return { ...prompt, answers };
+}
+
 export function expandAuditedPrompt(prompt: Prompt): Prompt {
   const extras = auditExpansions[prompt.id];
-  if (!extras?.length) return prompt;
-  const normalize = (value: string) => value.toLowerCase().replace(/[^a-z0-9+#]+/g, "").replace(/the/g, "");
+  const normalize = normalizeExpansion;
   const existing = new Set(prompt.answers.flatMap((answer) => [answer.value, ...answer.aliases].map(normalize)));
-  const additions = extras.filter((value) => {
+  const additions = (extras ?? []).filter((value) => {
     const key = normalize(value);
     if (!key || existing.has(key)) return false;
     existing.add(key);
     return true;
   }).map((value) => a(1, value));
-  return additions.length ? { ...prompt, answers: [...prompt.answers, ...additions] } : prompt;
+  const expanded = additions.length ? { ...prompt, answers: [...prompt.answers, ...additions] } : prompt;
+  return expandUniqueBrandPrefixes(expanded);
 }
