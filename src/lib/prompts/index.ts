@@ -215,9 +215,76 @@ const packOnlyFromDaily = new Set([
   "security-lock-screen-2026-v1",
   "startups-fundraising-terms-2026-v1",
 ]);
+
+// The bank contains useful hard-pack material, but the daily dive should be
+// answerable from a readable premise rather than rewarding specialist study.
+// These IDs are intentionally explicit so the daily pool can be audited and
+// the question-bank page can explain every exclusion.
+export const DAILY_PACK_REASONS: Record<string, string> = {
+  "programming-pre-git-2026-v1": "historical version-control specialist recall",
+  "programming-functional-2026-v1": "programming-paradigm taxonomy",
+  "programming-query-language-2026-v1": "query-language taxonomy",
+  "programming-sort-2026-v1": "algorithm memorization",
+  "programming-graph-2026-v1": "algorithm memorization",
+  "programming-data-structures-2026-v1": "data-structure taxonomy",
+  "programming-pre-web-language-2026-v1": "historical language catalogue recall",
+  "programming-experimental-language-2026-v1": "specialist language catalogue recall",
+  "internet-old-web-portals-2026-v1": "obscure web-history recall",
+  "internet-archive-web-2026-v1": "service catalogue with a narrow entry point",
+  "internet-web-before-2000-2026-v1": "web-technology history taxonomy",
+  "internet-dns-records-2026-v1": "protocol taxonomy",
+  "internet-http-methods-2026-v1": "protocol taxonomy",
+  "internet-network-protocol-2026-v1": "protocol taxonomy",
+  "internet-color-formats-2026-v1": "syntax taxonomy",
+  "internet-web-streaming-2026-v1": "web-technology taxonomy",
+  "hardware-home-80s-2026-v1": "era-specific computer catalogue recall",
+  "hardware-memory-2026-v1": "hardware taxonomy",
+  "hardware-cpu-2026-v1": "processor taxonomy",
+  "hardware-storage-connectors-2026-v1": "hardware taxonomy",
+  "hardware-semiconductor-2026-v1": "industry-specialist company taxonomy",
+  "hardware-early-ibm-compatible-2026-v1": "era-specific company catalogue recall",
+  "hardware-chip-families-2026-v1": "microcontroller taxonomy",
+  "hardware-video-media-2026-v1": "format catalogue recall",
+  "ai-papers-pre-transformer-2026-v1": "research-history specialist recall",
+  "ai-training-optimizers-2026-v1": "machine-learning taxonomy",
+  "ai-attention-variants-2026-v1": "machine-learning taxonomy",
+  "ai-object-detection-2026-v1": "model taxonomy",
+  "ai-rl-2026-v1": "algorithm memorization",
+  "ai-tokenization-2026-v1": "machine-learning taxonomy",
+  "ai-compute-formats-2026-v1": "format taxonomy",
+  "ai-benchmark-code-2026-v1": "benchmark catalogue recall",
+  "startups-tech-billionaires-2025-2026-v1": "date-sensitive ranking prompt",
+  "startups-paypal-alumni-2026-v1": "founder-network specialist recall",
+  "startups-fairchild-2026-v1": "founder-network specialist recall",
+  "startups-merchant-2026-v1": "payments-industry specialist prompt",
+  "startups-payments-acq-2026-v1": "date and acquisition-history specialist prompt",
+  "startups-open-source-venture-2026-v1": "company-history specialist prompt",
+  "startups-early-ai-company-2026-v1": "date-sensitive research-history prompt",
+};
+
+for (const id of Object.keys(DAILY_PACK_REASONS)) packOnlyFromDaily.add(id);
+for (const prompt of PROMPTS) {
+  if (prompt.difficulty === "hard" && !DAILY_PACK_REASONS[prompt.id]) {
+    DAILY_PACK_REASONS[prompt.id] = "specialist hard-round prompt";
+  }
+  if (prompt.difficulty === "hard") packOnlyFromDaily.add(prompt.id);
+}
+
 export const DAILY_PROMPTS: Prompt[] = PROMPTS.filter(
   (prompt) => !packOnlyFromDaily.has(prompt.id),
 );
+
+export type PromptAvailability = "daily" | "pack-only";
+
+export function promptAvailability(prompt: Prompt): PromptAvailability {
+  return packOnlyFromDaily.has(prompt.id) ? "pack-only" : "daily";
+}
+
+export function promptPackReason(prompt: Prompt): string | null {
+  return DAILY_PACK_REASONS[prompt.id] ?? (packOnlyFromDaily.has(prompt.id)
+    ? "abstract or taxonomy-heavy prompt"
+    : null);
+}
 
 // Saved dives and archives retain their original prompt IDs and answer sets.
 const allPrompts: Prompt[] = [

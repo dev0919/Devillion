@@ -1,6 +1,6 @@
 # Techillion question audit
 
-Updated 2026-11-30. This is an editorial map of the current 214-prompt bank,
+Updated 2026-12-03. This is an editorial map of the current 214-prompt bank,
 not a claim that every prompt is ready for the daily rotation.
 
 ## What Krillion's public model tells us
@@ -25,14 +25,19 @@ prompt dump.
 
 | Bucket | Prompts | Share | Role | Editorial read |
 | --- | ---: | ---: | --- | --- |
-| AI products and ecosystem | 33 | 15% | Current tools, models, infrastructure, and research | Strong identity, but some questions are catalogue recall and will age quickly. |
-| Internet infrastructure and web history | 31 | 14% | Browsers, protocols, hosting, web history | Good fit when grounded in a recognizable story; weaker when it becomes a protocol exam. |
-| Hardware and computing history | 31 | 14% | Devices, formats, chips, displays, computing history | Useful nostalgia and depth, but several questions are specialist taxonomy. |
-| Programming knowledge | 30 | 14% | Commands, languages, algorithms, developer tools | Strong for a developer audience; too much of it reads like certification practice if scheduled together. |
-| Practical tools and workflows | 27 | 13% | Things players might actually use | Closest to the product promise; prefer bounded scenarios over bare “name a tool”. |
-| Founders, companies, and business | 24 | 11% | Tech history, companies, founders, business software | Good narrative potential; founder and billionaire prompts need date/source snapshots. |
-| Security and identity | 22 | 10% | Sign-in, encryption, web security, privacy | Important but easy to make dry or overly specialist. Keep a few approachable prompts. |
-| Developer culture and internet lore | 12 | 6% | Vim, old services, memes, internet memory | The most naturally Krillion-like bucket: familiar premise, surprising long tail. |
+| Artificial Intelligence | 35 | 16% | Current tools, models, infrastructure, and research | Strong identity, but some questions are catalogue recall and will age quickly. |
+| Internet History | 37 | 17% | Browsers, protocols, hosting, and web history | Good fit when grounded in a recognizable story; weaker when it becomes a protocol exam. |
+| Hardware | 35 | 16% | Devices, formats, chips, displays, and computing history | Useful nostalgia and depth, but several questions are specialist taxonomy. |
+| Programming | 38 | 18% | Commands, languages, algorithms, and developer tools | Strong for a developer audience; too much of it reads like certification practice if scheduled together. |
+| Startups | 36 | 17% | Tech history, companies, founders, and business software | Good narrative potential; founder and billionaire prompts need date/source snapshots. |
+| Security | 33 | 15% | Sign-in, encryption, web security, and privacy | Important but easy to make dry or overly specialist. Keep a few approachable prompts. |
+
+The live bank is currently **214 active prompts** across these six product
+buckets. **118 prompts are daily eligible** (roughly 16 seven-round dives);
+the remaining 96 are pack-only because they are taxonomy-heavy, specialist,
+hard-round, or date-sensitive. The complete live inventory is available at
+[/questions](/questions), including each prompt's category, status, difficulty,
+and exclusion reason.
 
 The current bank is broad by subject, but not yet broad in *question shape*.
 Most prompts still use “Name a [technical class]”. Krillion's transferable

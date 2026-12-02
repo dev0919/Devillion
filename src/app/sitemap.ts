@@ -6,7 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const origin = process.env.DEVILION_SITE_URL;
   if (!origin) return [];
 
-  return ["/", "/rules", "/archive", "/leaderboard"].map((path) => ({
+  return ["/", "/rules", "/questions", "/archive", "/leaderboard"].map((path) => ({
     url: new URL(path, origin).href,
   }));
 }

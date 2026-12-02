@@ -59,6 +59,7 @@ export function PlayClient({ mode, isGuest: initialGuest = false }: { mode: Mode
   const finishedSummaryRef = useRef<DiveSummary | null>(null);
   const stateRef = useRef<PlayState | null>(null);
   const sendRef = useRef<(raw: string) => Promise<void>>(async () => {});
+  const lastTickRef = useRef<number | null>(null);
 
   const syncClock = useCallback((prompt: Extract<PlayState, { status: "playing" }>["prompt"], requestedAt: number) => {
     // Account conservatively for transit time; never round a fresh deadline up.
@@ -67,6 +68,7 @@ export function PlayClient({ mode, isGuest: initialGuest = false }: { mode: Mode
     opensRef.current = now + prompt.startsInMs;
     deadlineRef.current = now + prompt.startsInMs + prompt.remainingMs - latency;
     expiredRef.current = false;
+    lastTickRef.current = null;
     setEntering(opensRef.current > now);
     setRemaining(Math.max(0, Math.min(ROUND_MS, deadlineRef.current - Math.max(now, opensRef.current))) / 1000);
   }, []);
@@ -141,6 +143,7 @@ export function PlayClient({ mode, isGuest: initialGuest = false }: { mode: Mode
         suggestion?: string;
       };
       if (data.rejected) {
+        audio.play("reject");
         setError(data.error ?? "Answer not recognized. Try another.");
         if (performance.now() < deadlineRef.current) setSuggestion(data.suggestion ?? null);
         finishExpiredRejection = expiredRef.current;
@@ -187,16 +190,21 @@ export function PlayClient({ mode, isGuest: initialGuest = false }: { mode: Mode
       const current = stateRef.current;
       if (!current || current.status !== "playing" || revealRef.current || busyRef.current) return;
       const now = performance.now();
-      const ms = deadlineRef.current - now;
-      setEntering(now < opensRef.current);
-      setRemaining(Math.max(0, Math.min(ROUND_MS, ms)) / 1000);
+       const ms = deadlineRef.current - now;
+       setEntering(now < opensRef.current);
+       setRemaining(Math.max(0, Math.min(ROUND_MS, ms)) / 1000);
+       const seconds = Math.ceil(Math.max(0, ms) / 1000);
+       if (seconds > 0 && seconds <= 3 && seconds !== lastTickRef.current) {
+         lastTickRef.current = seconds;
+         playSound("tick");
+       }
       if (ms <= 0 && !expiredRef.current) {
         expiredRef.current = true;
         void sendRef.current(answerRef.current);
       }
     }, 50);
     return () => window.clearInterval(id);
-  }, []);
+  }, [playSound]);
 
   async function start() {
     if (busyRef.current) return;

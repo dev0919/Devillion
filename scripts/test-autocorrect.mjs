@@ -30,7 +30,7 @@ function load(file) {
   return loaded.exports;
 }
 const { scoreAnswer, suggestAnswer } = load(path.resolve("src/lib/scoring.ts"));
-const { PROMPTS, DAILY_PROMPTS, getPrompt } = load(path.resolve("src/lib/prompts/index.ts"));
+const { PROMPTS, DAILY_PROMPTS, getPrompt, promptAvailability, promptPackReason } = load(path.resolve("src/lib/prompts/index.ts"));
 assert.equal(PROMPTS.length >= 210 && PROMPTS.length <= 300, true, "30 days of active prompts");
 assert.equal(new Set(PROMPTS.map((prompt) => prompt.text)).size, PROMPTS.length, "active prompts have distinct wording");
 const abstractDailyWording = /\b(?:algorithm|protocol|paradigm|architecture|data structure|optimizer|embedding model|tokeniz|attention variant|status code|request method|record type|serialization|model family|model or toolkit|format used|type of pointing device|language with|resource a browser|way to write a color|technology used to stream)\b/i;
@@ -92,6 +92,11 @@ assert.equal(scoreAnswer(getPrompt("hardware-pre-playstation-2026-v1"), "Atari")
 assert.equal(suggestAnswer(prePlayStation, "Nintnedo"), "NES");
 assert.equal(scoreAnswer(getPrompt("ai-gpu-cloud-2026-v1"), "Amazon").canonical, "AWS");
 assert.equal(scoreAnswer(getPrompt("startups-customer-support-2026-v1"), "Azure").canonical, "Azure DevOps");
+assert.equal(scoreAnswer(getPrompt("heroku-alts-v2"), "DigitalOcean").canonical, "DigitalOcean");
+assert.equal(scoreAnswer(getPrompt("heroku-alts-v2"), "DigitalOcean App Platform").canonical, "DigitalOcean App Platform");
+assert.equal(promptAvailability(getPrompt("hardware-home-80s-2026-v1")), "pack-only");
+assert.ok(promptPackReason(getPrompt("hardware-home-80s-2026-v1")));
+assert.equal(promptAvailability(getPrompt("hardware-pre-playstation-2026-v1")), "daily");
 const tracker = getPrompt("startups-customer-support-2026-v1");
 assert.equal(scoreAnswer(tracker, "Jira").canonical, "Jira");
 assert.equal(scoreAnswer(tracker, "Asana").canonical, "Asana");
@@ -170,7 +175,7 @@ try {
     assert.equal(dayRecap(day).prompts.length, 7, day);
   }
   assert.ok(firstMonth.size <= DAILY_PROMPTS.length, `${firstMonth.size} unique prompts exceeds the daily pool`);
-  assert.ok(DAILY_PROMPTS.length >= 7 * 18, `daily bank should cover at least 18 days, got ${DAILY_PROMPTS.length}`);
+  assert.ok(DAILY_PROMPTS.length >= 7 * 15, `daily bank should cover at least 15 days, got ${DAILY_PROMPTS.length}`);
   const totalAnswers = PROMPTS.reduce((count, prompt) => count + prompt.answers.length, 0);
   console.log(`${PROMPTS.length} active prompts and ${totalAnswers} canonical answers.`);
   console.log(`Daily rotation and guest migration passed: ${DAILY_PROMPTS.length} concrete prompts, stable recaps, and legacy accounts preserved.`);

@@ -5,6 +5,7 @@ import { SiteNavVisibility } from "./site-nav-visibility";
 
 const links = [
   { href: "/play", label: "Daily" },
+  { href: "/questions", label: "Questions" },
   { href: "/leaderboard", label: "Leaderboard" },
   { href: "/friends", label: "Friends" },
   { href: "/rooms", label: "Rooms" },

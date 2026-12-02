@@ -35,18 +35,113 @@ const GENERIC_SUFFIXES = [
   "platform",
   "service",
   "sort",
+  "tickets",
+  "ticket",
+  "issues",
+  "issue",
+  "tasks",
+  "task",
+  "boards",
+  "board",
+  "stores",
+  "store",
+  "editor",
+  "ide",
+  "management",
+  "devops",
+  "services",
+  "service",
+  "cloud",
+  "search",
+  "maps",
+  "mail",
+  "music",
+  "player",
 ];
+
+const GENERIC_IDENTITY_WORDS = new Set([
+  "a", "an", "the", "and", "for", "with", "from", "new", "old", "open",
+  "cloud", "code", "data", "digital", "file", "game", "home", "image",
+  "large", "local", "mobile", "model", "online", "portable", "private",
+  "public", "remote", "small", "software", "speech", "stable", "super",
+  "system", "text", "tool", "video", "visual", "web", "power", "reader",
+]);
 
 function variants(raw: string): string[] {
   const base = normalizeAnswer(raw);
   if (!base) return [];
   const out = new Set<string>([base, base.replace(/\s+/g, "")]);
-  for (const suffix of GENERIC_SUFFIXES) {
-    if (base.endsWith(` ${suffix}`)) {
-      out.add(base.slice(0, -(suffix.length + 1)).trim());
+  let shortened = base;
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const suffix of GENERIC_SUFFIXES) {
+      if (shortened.endsWith(` ${suffix}`)) {
+        shortened = shortened.slice(0, -(suffix.length + 1)).trim();
+        if (shortened) out.add(shortened);
+        changed = true;
+        break;
+      }
     }
   }
   return [...out].filter(Boolean);
+}
+
+function exactVariants(raw: string): string[] {
+  const base = normalizeAnswer(raw);
+  return base ? [base, base.replace(/\s+/g, "")] : [];
+}
+
+/**
+ * Build one shared identity surface for every answer in the bank.
+ *
+ * This is intentionally derived at match time instead of being hand-authored
+ * per prompt. It covers the forms players naturally use: a product's brand,
+ * an initialism such as AWS/JSM/NES, and harmless suffixes such as "app" or
+ * "issues". The score path later suppresses any identity owned by more than
+ * one answer in the same prompt.
+ */
+function identityVariants(raw: string): string[] {
+  const out = new Set(variants(raw));
+  const words = normalizeAnswer(raw).split(" ").filter(Boolean);
+  if (words.length < 2 || words.length > 8) return [...out];
+
+  const meaningful = words.filter((word) => !GENERIC_IDENTITY_WORDS.has(word));
+  if (meaningful.length >= 2 && meaningful.length <= 6) {
+    const acronym = meaningful.map((word) => word[0]).join("");
+    if (acronym.length >= 3) out.add(acronym);
+  }
+
+  // A token is only useful as a shorthand when it is the recognizable brand
+  // at the front of a longer answer. Looking at every word would make
+  // `Super Nintendo` create an unsafe `Nintendo` identity alongside NES.
+  const brand = words[0];
+  if (brand && brand.length >= 3 && !GENERIC_IDENTITY_WORDS.has(brand) && !/^\d+$/.test(brand)) {
+    out.add(brand);
+  }
+  return [...out].filter(Boolean);
+}
+
+function buildIdentityIndex(prompt: Prompt): Map<string, Set<number>> {
+  const index = new Map<string, Set<number>>();
+  prompt.answers.forEach((spec, indexForAnswer) => {
+    // Derive brand/acronym identities from the canonical name only. Authored
+    // aliases are already deliberate identities; deriving a second brand from
+    // an alias such as `Super Nintendo` would incorrectly collide with the
+    // explicit `Nintendo` alias of NES.
+    const names = [
+      ...identityVariants(spec.value),
+      ...spec.aliases.flatMap((alias) => variants(alias)),
+    ];
+    for (const identity of names) {
+      if (identity) {
+        const owners = index.get(identity) ?? new Set<number>();
+        owners.add(indexForAnswer);
+        index.set(identity, owners);
+      }
+    }
+  });
+  return index;
 }
 
 export type ScoreResult = {
@@ -63,11 +158,38 @@ export function scoreAnswer(prompt: Prompt, raw: string): ScoreResult {
     : variants;
   const guesses = matchVariants(raw);
   let best: Prompt["answers"][number] | null = null;
+  const identityIndex = prompt.match === "command" ? null : buildIdentityIndex(prompt);
+  const matchedAnswers = new Set<number>();
+
+  // Explicit canonical names and authored aliases always win over a derived
+  // product suffix. For example, DigitalOcean is a valid company answer even
+  // when DigitalOcean App Platform is also listed in the same prompt.
+  if (prompt.match !== "command") {
+    const exactGuesses = exactVariants(raw);
+    for (const spec of prompt.answers) {
+      const explicit = [spec.value, ...spec.aliases].flatMap(exactVariants);
+      if (explicit.some((candidate) => exactGuesses.includes(candidate))) {
+        if (!best || spec.tier > best.tier) best = spec;
+      }
+    }
+    if (best) {
+      const tier = Math.max(0, Math.min(TIERS.length - 1, Math.trunc(best.tier)));
+      return { tier, points: TIERS[tier]!.points, matched: true, canonical: best.value };
+    }
+  }
 
   if (guesses.length > 0) {
-    for (const spec of prompt.answers) {
+    if (identityIndex) {
+      for (const guess of guesses) {
+        const owners = identityIndex.get(guess);
+        if (owners?.size === 1) owners.forEach((owner) => matchedAnswers.add(owner));
+      }
+    }
+    for (const [index, spec] of prompt.answers.entries()) {
       const candidates = [spec.value, ...spec.aliases].flatMap(matchVariants);
-      if (candidates.some((c) => guesses.includes(c))) {
+      const directMatch = candidates.some((candidate) => guesses.includes(candidate));
+      const identityMatch = matchedAnswers.has(index);
+      if (directMatch || identityMatch) {
         if (!best || spec.tier > best.tier) best = spec;
       }
     }
@@ -101,19 +223,25 @@ export function suggestAnswer(prompt: Prompt, raw: string): string | null {
   if (guess.length < 3 || guess.length > 100 || /[+#\d]/.test(guess)) return null;
   const closeMatches = new Set<string>();
   const longerMatches = new Set<string>();
+  const identityIndex = prompt.match === "command" ? null : buildIdentityIndex(prompt);
   for (const spec of prompt.answers) {
     for (const [index, name] of [spec.value, ...spec.aliases].entries()) {
-      const candidate = normalizeAnswer(name).replace(/\s+/g, "");
-      if (candidate.length < 3 || /[+#\d]/.test(candidate)) continue;
+      const candidates = (index === 0 ? identityVariants(name) : variants(name))
+        .map((candidate) => candidate.replace(/\s+/g, ""));
+      for (const candidate of candidates) {
+        if (candidate.length < 3 || /[+#\d]/.test(candidate)) continue;
+        const owners = identityIndex?.get(candidate);
+        if (owners && owners.size > 1) continue;
       // Three-letter typos are only corrected against an explicitly authored
       // acronym alias (for example JMS -> JSM). This keeps short guesses such
       // as `cur` from being guessed as a longer command like `curl`.
-      if (guess.length < 4 && (index === 0 || candidate.length !== 3)) continue;
-      if (oneTypoApart(guess, candidate)) {
-        closeMatches.add(spec.value);
-      } else if (guess.length >= 8 && candidate.length >= 8 &&
-        guess[0] === candidate[0] && twoEditsApart(guess, candidate)) {
-        longerMatches.add(spec.value);
+        if (guess.length < 4 && (index === 0 || candidate.length !== 3)) continue;
+        if (oneTypoApart(guess, candidate)) {
+          closeMatches.add(spec.value);
+        } else if (guess.length >= 8 && candidate.length >= 8 &&
+          guess[0] === candidate[0] && twoEditsApart(guess, candidate)) {
+          longerMatches.add(spec.value);
+        }
       }
     }
   }
