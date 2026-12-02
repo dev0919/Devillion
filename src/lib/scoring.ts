@@ -95,13 +95,20 @@ export function suggestAnswer(prompt: Prompt, raw: string): string | null {
   if (curated) return curated;
 
   // Numeric and punctuation-sensitive names still require an exact answer or alias.
-  if (guess.length < 5 || guess.length > 100 || /[+#\d]/.test(guess)) return null;
+  // Four-letter product names are common in this bank (Jira, Zoom, etc.).
+  // Keep the short-input guard for three characters and below, but allow a
+  // single typo in a four-letter name to surface the confirmation prompt.
+  if (guess.length < 3 || guess.length > 100 || /[+#\d]/.test(guess)) return null;
   const closeMatches = new Set<string>();
   const longerMatches = new Set<string>();
   for (const spec of prompt.answers) {
-    for (const name of [spec.value, ...spec.aliases]) {
+    for (const [index, name] of [spec.value, ...spec.aliases].entries()) {
       const candidate = normalizeAnswer(name).replace(/\s+/g, "");
-      if (candidate.length < 4 || /[+#\d]/.test(candidate)) continue;
+      if (candidate.length < 3 || /[+#\d]/.test(candidate)) continue;
+      // Three-letter typos are only corrected against an explicitly authored
+      // acronym alias (for example JMS -> JSM). This keeps short guesses such
+      // as `cur` from being guessed as a longer command like `curl`.
+      if (guess.length < 4 && (index === 0 || candidate.length !== 3)) continue;
       if (oneTypoApart(guess, candidate)) {
         closeMatches.add(spec.value);
       } else if (guess.length >= 8 && candidate.length >= 8 &&

@@ -89,6 +89,12 @@ assert.equal(scoreAnswer(getPrompt("hardware-game-media-2026-v1"), "CD").canonic
 const tracker = getPrompt("startups-customer-support-2026-v1");
 assert.equal(scoreAnswer(tracker, "Jira").canonical, "Jira");
 assert.equal(scoreAnswer(tracker, "Asana").canonical, "Asana");
+assert.equal(scoreAnswer(tracker, "JSM").canonical, "Jira");
+assert.equal(scoreAnswer(tracker, "Jira tickets").canonical, "Jira");
+assert.equal(suggestAnswer(tracker, "Jria"), "Jira");
+assert.equal(scoreAnswer(tracker, "Jria").matched, false, "typo suggestions require confirmation");
+assert.equal(suggestAnswer(tracker, "Asna"), "Asana");
+assert.equal(suggestAnswer(tracker, "JMS"), "Jira");
 for (const answer of ["Snapdeal", "Flipkart", "Meesho"]) {
   assert.equal(scoreAnswer(getPrompt("shop-platforms-v2"), answer).canonical, answer);
   assert.ok(scoreAnswer(getPrompt("shop-platforms-v2"), answer).points > 0);

@@ -265,11 +265,11 @@ export const practical: Prompt[] = [
     text: "Your team needs to track tasks and bugs. Name a tool you could use.",
     reference: "Plane",
     answers: [
-      a(1, "Jira"),
+      a(1, "Jira", "Jira Software", "Jira Service Management", "Jira Service Desk", "JSM", "Jira SM", "Jira tickets"),
       a(1, "Trello"),
       a(1, "Notion"),
       a(2, "Linear"),
-      a(2, "Asana"),
+      a(2, "Asana", "Asana app", "Asana tasks"),
       a(2, "GitHub Issues", "github", "github projects"),
       a(2, "ClickUp"),
       a(2, "Monday.com", "monday"),
