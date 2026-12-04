@@ -2,10 +2,11 @@ import "server-only";
 import type { Prompt } from "../prompts/types";
 import { correctedQuestionDefinitions, originalQuestionDefinitions, questionDefinitions } from "./questions";
 import { identityKey } from "./normalize";
+import { expansionQuestionDefinitions } from "./expansion";
 import type { EligibilityEdge, QuestionDefinition, TechEntity } from "./types";
 
 export const KNOWLEDGE_VERSION = "2026-12-v1";
-function compile(definitions: QuestionDefinition[]) {
+function compile(definitions: QuestionDefinition[], questionScopedAliases = false) {
 const entities = new Map<string, TechEntity>();
 const edges: EligibilityEdge[] = [];
 
@@ -14,6 +15,7 @@ const edges: EligibilityEdge[] = [];
 for (const question of definitions) {
   const seen = new Set<string>();
   question.tiers.forEach((band, tier) => {
+    if (!band.trim()) return;
     for (const entry of band.split(";")) {
       const [name, ...aliases] = entry.split("=").map((value) => value.trim());
       const id = identityKey(name);
@@ -36,7 +38,10 @@ for (const question of definitions) {
 const prompts: Prompt[] = definitions.map((question) => {
   const answers = edges.filter((edge) => edge.questionId === question.id).map((edge) => {
     const entity = entities.get(edge.entityId)!;
-    return { entityId: entity.id, value: entity.name, aliases: [...entity.aliases], tier: edge.tier };
+    const entry = questionScopedAliases ? question.tiers.flatMap((band) => band.split(";"))
+      .find((entry) => identityKey(entry.split("=")[0]) === entity.id) : undefined;
+    const aliases = entry ? entry.split("=").slice(1).map((name) => name.trim()) : [...entity.aliases];
+    return { entityId: entity.id, value: entity.name, aliases, tier: edge.tier };
   });
   const owners = new Map<string, string>();
   for (const answer of answers) {
@@ -69,9 +74,19 @@ return { entities: [...entities.values()], edges, prompts };
 }
 
 const current = compile(questionDefinitions);
-export const TECH_ENTITIES: readonly TechEntity[] = current.entities;
-export const ELIGIBILITY_EDGES: readonly EligibilityEdge[] = current.edges;
-export const broadPrompts = current.prompts;
+const expansion = compile(expansionQuestionDefinitions, true);
+// Merge only the discovery index, after immutable prompts have been compiled.
+const entityIndex = new Map(current.entities.map((entity) => [entity.id, entity]));
+for (const entity of expansion.entities) {
+  const existing = entityIndex.get(entity.id);
+  entityIndex.set(entity.id, existing ? {
+    ...existing, aliases: [...new Set([...existing.aliases, ...entity.aliases])],
+    kinds: [...new Set([...existing.kinds, ...entity.kinds])],
+  } : entity);
+}
+export const TECH_ENTITIES: readonly TechEntity[] = [...entityIndex.values()];
+export const ELIGIBILITY_EDGES: readonly EligibilityEdge[] = [...current.edges, ...expansion.edges];
+export const broadPrompts = [...current.prompts, ...expansion.prompts];
 // Compile each entire published registry separately: its shared aliases were also
 // part of the snapshot. Compiling old and new definitions together mutates history.
 export const historicalBroadPrompts = [...new Map([

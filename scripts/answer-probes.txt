@@ -1,4 +1,39 @@
 # Independent player guesses. Rows contain a prompt ID, accepted guesses, and rejected guesses.
+everyday-spreadsheets-2026-12-expansion-v1|Excel;Numbers;Gnumeric;Lotus 123;EtherCalc|CSV;PostgreSQL
+everyday-presentations-2026-12-expansion-v1|PowerPoint;Keynote;Prezi;Marp;Gamma|SlideShare;PowerPoint Viewer
+everyday-pdf-apps-2026-12-expansion-v1|Acrobat Reader;Preview;Okular;Firefox;Xournal++|PDFBox;PDFCreator
+everyday-audio-editing-2026-12-expansion-v1|Audacity;FruityLoops;REAPER;Ocenaudio;Rosegarden|Spotify;Winamp
+everyday-video-players-2026-12-expansion-v1|VLC;XBMC;mpv;IINA;SMPlayer|Netflix;Disney+
+everyday-screen-recording-2026-12-expansion-v1|OBS;Loom;ShareX;ScreenPal;Kazam|Greenshot;Elgato capture card
+everyday-3d-modeling-2026-12-expansion-v1|Blender;Tinkercad;Maya;FreeCAD;Anim8or|V-Ray;STL
+everyday-animation-2026-12-expansion-v1|FlipaClip;Pencil2D;Synfig;Krita;OpenToonz|GIF;YouTube
+everyday-file-archives-2026-12-expansion-v1|7zip;WinRAR;Keka;PeaZip;gzip;tar|ZIPX;MP3
+everyday-file-managers-2026-12-expansion-v1|Finder;File Explorer;Nautilus;MC;ranger|NTFS;ls
+everyday-email-clients-2026-12-expansion-v1|Thunderbird;Outlook;Gmail;K9 Mail;Mutt|IMAP;Postfix
+everyday-calendars-2026-12-expansion-v1|Google Calendar;iCal;Outlook;Fantastical;Calendly|ICS;cal
+everyday-feed-readers-2026-12-expansion-v1|Feedly;Inoreader;Google Reader;FreshRSS;Newsboat|RSS;Atom
+everyday-ebook-reading-2026-12-expansion-v1|Kindle;Libby;Calibre;FBReader;KOReader|EPUB;Kindle Paperwhite
+everyday-translation-2026-12-expansion-v1|Google Translate;DeepL;Papago;Apertium;IndicTrans2|UTF-8;Duolingo
+everyday-language-learning-2026-12-expansion-v1|Duolingo;Babbel;HelloTalk;LingoDeer;Mango Languages|Codecademy;C++
+everyday-film-streaming-2026-12-expansion-v1|Netflix;Hotstar;ZEE5;Shahid;Tubi;Kanopy|VLC;QuickTime
+everyday-food-delivery-2026-12-expansion-v1|Swiggy;Zomato;DoorDash;Talabat;iFood;PedidosYa|OpenTable;Google Maps
+everyday-travel-booking-2026-12-expansion-v1|Booking.com;IRCTC;redBus;Traveloka;Almosafer|Google Maps;Lonely Planet
+everyday-job-search-2026-12-expansion-v1|LinkedIn;Naukri;Internshala;Rozee;JobStreet;Upwork|Netflix;PostgreSQL
+everyday-game-stores-2026-12-expansion-v1|Steam;GOG;itch.io;Game Pass;WeGame;Desura|Unity;IGN
+everyday-game-creation-2026-12-expansion-v1|Unity;Godot;Roblox Studio;GDevelop;Renpy;Love2D|Steam;C++
+everyday-terminals-2026-12-expansion-v1|PuTTY;iTerm2;Termux;Warp;WezTerm;ZOC|Bash;Zsh;ls
+everyday-printer-brands-2026-12-expansion-v1|HP;Epson;Brother;TVS;Zebra;Olivetti|LaserJet;ink cartridge
+everyday-router-brands-2026-12-expansion-v1|TP-Link;Asus;MikroTik;DrayTek;Teltonika|OpenWrt;Qualcomm
+everyday-ssd-brands-2026-12-expansion-v1|Samsung;WD;Crucial;Kioxia;OWC;Innodisk|NVMe;NAND;990 Pro
+everyday-authenticator-apps-2026-12-expansion-v1|Google Authenticator;Authy;Aegis;Ente Auth;KeePassXC;2FAS|SMS;YubiKey
+everyday-ad-blockers-2026-12-expansion-v1|uBO;ABP;Pi-hole;AdGuard;NextDNS;Blokada|EasyList;YouTube Premium
+everyday-backup-apps-2026-12-expansion-v1|Time Machine;Macrium Reflect;Backblaze;Borg;Duplicati;Restic|USB stick;FTP
+everyday-smartwatch-brands-2026-12-expansion-v1|Apple;Garmin;Amazfit;Noise;Pebble;Withings|Apple Watch;Galaxy Watch
+everyday-monitor-brands-2026-12-expansion-v1|Dell;BenQ;ViewSonic;AOC;Eizo;Iiyama|UltraSharp;DisplayPort
+everyday-code-hosting-2026-12-expansion-v1|GitHub;GitLab;Codeberg;Gitea;SourceHut;Gitee|Git;VS Code
+everyday-ai-video-2026-12-expansion-v1|Sora;Veo;Kling;Pika;Dream Machine;HunyuanVideo|FLUX.1;OpenAI
+everyday-speech-transcription-2026-12-expansion-v1|Whisper;Otter;Wispr Flow;Kaldi;Deepgram;Sonix|microphone;UTF-8
+everyday-ai-coding-2026-12-expansion-v1|GitHub Copilot;Cursor;Claude Code;Aider;Cline;Qodo|Intel;Notepad
 # Separate guesses with semicolons; write guess=expected canonical when the exact mapping matters.
 # Under a category heading, slugs use that category's authored-bank IDs.
 practical-api-client-v2|postman;Insomnia;Thunder Client;curl;Powershell Invoke-RestMethod|PostgreSQL
