@@ -406,6 +406,7 @@ export function PlayClient({ mode, isGuest: initialGuest = false }: { mode: Mode
         <section className="game-question-panel" aria-labelledby="game-prompt">
           {!reveal ? <p className="game-prompt-label">{categoryLabel(prompt.category)}</p> : null}
           <h1 id="game-prompt" className="mono">{prompt.text}</h1>
+          {!reveal && prompt.boundary ? <p className="mx-auto mt-3 max-w-xl text-xs leading-relaxed text-muted">{prompt.boundary}</p> : null}
           {!reveal ? <p className="game-prompt-hint">▼ rarer answers sink deeper ▼</p> : null}
         </section>
           {reveal && tier ? (

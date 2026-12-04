@@ -1,19 +1,12 @@
 import "server-only";
 import { TIERS } from "./game-shared";
 import type { Prompt } from "./prompts";
+import { normalizeIdentity } from "./knowledge/normalize";
+import { isKnownEntityName } from "./knowledge";
 
 /** Lowercase, strip accents/punctuation, collapse whitespace. Keeps + and # for C++ / C#. */
 export function normalizeAnswer(input: string): string {
-  return input
-    .toLowerCase()
-    .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/&/g, " and ")
-    .replace(/['\u2019]/g, "")
-    .replace(/[^a-z0-9+#]+/g, " ")
-    .replace(/\bthe\b/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
+  return normalizeIdentity(input);
 }
 
 const GENERIC_SUFFIXES = [
@@ -130,8 +123,8 @@ function buildIdentityIndex(prompt: Prompt): Map<string, Set<number>> {
     // an alias such as `Super Nintendo` would incorrectly collide with the
     // explicit `Nintendo` alias of NES.
     const names = [
-      ...identityVariants(spec.value),
-      ...spec.aliases.flatMap((alias) => variants(alias)),
+      ...(prompt.knowledgeVersion ? exactVariants(spec.value) : identityVariants(spec.value)),
+      ...spec.aliases.flatMap((alias) => prompt.knowledgeVersion ? exactVariants(alias) : variants(alias)),
     ];
     for (const identity of names) {
       if (identity) {
@@ -155,7 +148,7 @@ export type ScoreResult = {
 export function scoreAnswer(prompt: Prompt, raw: string): ScoreResult {
   const matchVariants = prompt.match === "command"
     ? (value: string) => [value.trim().replace(/^:/, "")]
-    : variants;
+    : prompt.knowledgeVersion ? exactVariants : variants;
   const guesses = matchVariants(raw);
   let best: Prompt["answers"][number] | null = null;
   const identityIndex = prompt.match === "command" ? null : buildIdentityIndex(prompt);
@@ -166,12 +159,15 @@ export function scoreAnswer(prompt: Prompt, raw: string): ScoreResult {
   // when DigitalOcean App Platform is also listed in the same prompt.
   if (prompt.match !== "command") {
     const exactGuesses = exactVariants(raw);
+    const exactMatches = new Set<Prompt["answers"][number]>();
     for (const spec of prompt.answers) {
       const explicit = [spec.value, ...spec.aliases].flatMap(exactVariants);
       if (explicit.some((candidate) => exactGuesses.includes(candidate))) {
-        if (!best || spec.tier > best.tier) best = spec;
+        exactMatches.add(spec);
       }
     }
+    if (exactMatches.size > 1) return { tier: 0, points: 0, matched: false, canonical: raw.trim() };
+    best = [...exactMatches][0] ?? null;
     if (best) {
       const tier = Math.max(0, Math.min(TIERS.length - 1, Math.trunc(best.tier)));
       return { tier, points: TIERS[tier]!.points, matched: true, canonical: best.value };
@@ -187,7 +183,8 @@ export function scoreAnswer(prompt: Prompt, raw: string): ScoreResult {
     }
     for (const [index, spec] of prompt.answers.entries()) {
       const candidates = [spec.value, ...spec.aliases].flatMap(matchVariants);
-      const directMatch = candidates.some((candidate) => guesses.includes(candidate));
+      const directMatch = candidates.some((candidate) => guesses.includes(candidate) &&
+        (!identityIndex || identityIndex.get(candidate)?.size === 1));
       const identityMatch = matchedAnswers.has(index);
       if (directMatch || identityMatch) {
         if (!best || spec.tier > best.tier) best = spec;
@@ -214,7 +211,9 @@ export function suggestAnswer(prompt: Prompt, raw: string): string | null {
   const curated = prompt.corrections && Object.hasOwn(prompt.corrections, guess)
     ? prompt.corrections[guess]
     : undefined;
-  if (curated) return curated;
+  if (curated && scoreAnswer(prompt, curated).matched) return curated;
+  // A recognized but ineligible company/product isn't a typo of a valid one.
+  if (prompt.knowledgeVersion && isKnownEntityName(raw)) return null;
 
   // Numeric and punctuation-sensitive names still require an exact answer or alias.
   // Four-letter product names are common in this bank (Jira, Zoom, etc.).
@@ -226,7 +225,7 @@ export function suggestAnswer(prompt: Prompt, raw: string): string | null {
   const identityIndex = prompt.match === "command" ? null : buildIdentityIndex(prompt);
   for (const spec of prompt.answers) {
     for (const [index, name] of [spec.value, ...spec.aliases].entries()) {
-      const candidates = (index === 0 ? identityVariants(name) : variants(name))
+      const candidates = (prompt.knowledgeVersion ? exactVariants(name) : index === 0 ? identityVariants(name) : variants(name))
         .map((candidate) => candidate.replace(/\s+/g, ""));
       for (const candidate of candidates) {
         if (candidate.length < 3 || /[+#\d]/.test(candidate)) continue;

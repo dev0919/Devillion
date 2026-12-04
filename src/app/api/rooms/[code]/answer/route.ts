@@ -15,9 +15,9 @@ export async function POST(request: Request, { params }: Ctx) {
   if (typeof body.round !== "number" || !Number.isInteger(body.round) || body.round < 1) return fail("round is required.");
 
   try {
-    const outcome = submitRoomAnswer(code, user.id, body.answer, body.round);
+    const outcome = await submitRoomAnswer(code, user.id, body.answer, body.round);
     if (outcome?.rejected) return json(outcome, 409);
-    const state = roomState(code, user.id);
+    const state = await roomState(code, user.id);
     if (!state) return fail("Room not found.", 404);
     return json(state);
   } catch (error) {

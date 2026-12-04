@@ -1,0 +1,68 @@
+import "server-only";
+import type { Prompt } from "../prompts/types";
+import { questionDefinitions } from "./questions";
+import { identityKey } from "./normalize";
+import type { EligibilityEdge, TechEntity } from "./types";
+
+export const KNOWLEDGE_VERSION = "2026-12-v1";
+const entities = new Map<string, TechEntity>();
+const edges: EligibilityEdge[] = [];
+
+// First collect identities globally. Only explicit canonical identity creates a
+// node; similar names, manufacturers and products never merge automatically.
+for (const question of questionDefinitions) {
+  const seen = new Set<string>();
+  question.tiers.forEach((band, tier) => {
+    for (const entry of band.split(";")) {
+      const [name, ...aliases] = entry.split("=").map((value) => value.trim());
+      const id = identityKey(name);
+      if (!id || seen.has(id)) throw new Error(`Duplicate/empty entity: ${question.id}/${name}`);
+      seen.add(id);
+      const entity = entities.get(id) ?? { id, name, aliases: [], kinds: [] };
+      entity.aliases = [...new Set([...entity.aliases, ...aliases])];
+      if (!entity.kinds.includes(question.kind)) entity.kinds.push(question.kind);
+      entities.set(id, entity);
+      edges.push({ entityId: id, questionId: question.id, relation: "qualifies-for", tier, sources: question.sources });
+    }
+  });
+}
+
+export const TECH_ENTITIES: readonly TechEntity[] = [...entities.values()];
+export const ELIGIBILITY_EDGES: readonly EligibilityEdge[] = edges;
+const knownNames = new Set(TECH_ENTITIES.flatMap((entity) => [entity.name, ...entity.aliases].map(identityKey)));
+export function isKnownEntityName(input: string): boolean { return knownNames.has(identityKey(input)); }
+
+// Immutable deployment snapshot. Adding an alias or eligibility edge requires
+// a new version before publishing; old question definitions remain available.
+export const broadPrompts: Prompt[] = questionDefinitions.map((question) => {
+  const answers = edges.filter((edge) => edge.questionId === question.id).map((edge) => {
+    const entity = entities.get(edge.entityId)!;
+    return { entityId: entity.id, value: entity.name, aliases: [...entity.aliases], tier: edge.tier };
+  });
+  const owners = new Map<string, string>();
+  for (const answer of answers) {
+    for (const name of [answer.value, ...answer.aliases]) {
+      const key = identityKey(name);
+      const owner = owners.get(key);
+      if (owner && owner !== answer.entityId) throw new Error(`Ambiguous identity: ${question.id}/${name}`);
+      owners.set(key, answer.entityId);
+    }
+  }
+  const corrections = Object.fromEntries(Object.entries(question.clarifications ?? {}).map(([input, target]) => {
+    const answer = answers.find((answer) => answer.entityId === identityKey(target));
+    if (!answer) throw new Error(`Ineligible clarification: ${question.id}/${target}`);
+    return [identityKey(input), answer.value];
+  }));
+  return {
+    id: `everyday-${question.id}-${KNOWLEDGE_VERSION}`,
+    category: question.category,
+    cluster: question.cluster,
+    text: question.text,
+    boundary: question.boundary,
+    knowledgeVersion: KNOWLEDGE_VERSION,
+    reference: answers.find((answer) => answer.tier === 5)!.value,
+    researchSources: question.sources,
+    corrections,
+    answers,
+  };
+});

@@ -11,7 +11,7 @@ export default async function MePage() {
   const user = await getCurrentUser();
   if (!user) redirect("/login");
 
-  const stats = profileStats(user.id, user.username, user.createdAt);
+  const stats = await profileStats(user.id, user.username, user.createdAt);
   const joined = new Date(stats.createdAt).toLocaleDateString("en-US", {
     month: "short",
     day: "numeric",

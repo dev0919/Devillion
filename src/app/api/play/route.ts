@@ -7,8 +7,8 @@ export async function GET(request: Request) {
   const mode = modeFrom(new URL(request.url).searchParams.get("mode"));
   if (!mode) return fail("Only the daily dive is currently available.");
   const user = await getCurrentUser();
-  if (!user) return json({ ...getPlayState(null, mode), isGuest: true });
-  return json({ ...getPlayState(user.id, mode), isGuest: user.isGuest });
+  if (!user) return json({ ...await getPlayState(null, mode), isGuest: true });
+  return json({ ...await getPlayState(user.id, mode), isGuest: user.isGuest });
 }
 
 export async function POST(request: Request) {
@@ -22,5 +22,5 @@ export async function POST(request: Request) {
     user = await createGuestSession();
   }
 
-  return json({ ...startRun(user.id, mode), isGuest: user.isGuest });
+  return json({ ...await startRun(user.id, mode), isGuest: user.isGuest });
 }

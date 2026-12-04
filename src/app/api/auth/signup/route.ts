@@ -12,13 +12,20 @@ export async function POST(request: Request) {
   const parsed = validateCredentials(body?.username, body?.password);
   if (!parsed.ok) return fail(parsed.error);
 
-  if (findUserByName(parsed.username)) {
+  if (await findUserByName(parsed.username)) {
     return fail("That username is taken.", 409);
   }
 
-  const user = createUser(parsed.username, parsed.password);
+  let user;
+  try {
+    user = await createUser(parsed.username, parsed.password);
+  } catch (error) {
+    // The unique index also protects simultaneous, case-insensitive signups.
+    if (await findUserByName(parsed.username)) return fail("That username is taken.", 409);
+    throw error;
+  }
   const previous = await getCurrentUser();
-  if (previous?.isGuest) claimGuestRuns(previous.id, user.id);
+  if (previous?.isGuest) await claimGuestRuns(previous.id, user.id);
   await createSession(user.id);
   return json({ user: { id: user.id, username: user.username } }, 201);
 }

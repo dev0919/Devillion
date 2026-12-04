@@ -10,7 +10,7 @@ export async function generateMetadata({
   params: Promise<{ runId: string }>;
 }): Promise<Metadata> {
   const { runId } = await params;
-  const run = publicRun(runId);
+  const run = await publicRun(runId);
   if (!run) return { title: "Dive not found — Techillion" };
   const label = run.diveNumber ? `Daily dive #${run.diveNumber}` : "Daily dive";
   return {
@@ -22,7 +22,7 @@ export async function generateMetadata({
 
 export default async function SharePage({ params }: { params: Promise<{ runId: string }> }) {
   const { runId } = await params;
-  const run = publicRun(runId);
+  const run = await publicRun(runId);
   if (!run) notFound();
 
   const grid = run.grid.map((tier) => tierInfo(tier).square).join("");

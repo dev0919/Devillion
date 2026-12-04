@@ -17,7 +17,7 @@ export default async function LeaderboardPage({ searchParams }: { searchParams: 
 
   const user = await getCurrentUser();
   const signedIn = Boolean(user);
-  const entries = scope === "friends" && !user ? [] : leaderboard(day, scope, user?.id ?? null);
+  const entries = scope === "friends" && !user ? [] : await leaderboard(day, scope, user?.id ?? null);
 
   const isToday = day === today;
   const topScore = entries[0]?.score ?? null;

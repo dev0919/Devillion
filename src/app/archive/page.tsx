@@ -7,7 +7,7 @@ import { MAX_SCORE } from "@/lib/game-shared";
 export const metadata: Metadata = { alternates: { canonical: "/archive" }, title: "Archive — Techillion" };
 
 export default async function ArchivePage() {
-  const days = archiveDays(30);
+  const days = await archiveDays(30);
   const today = todayKey();
 
   return (

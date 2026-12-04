@@ -8,7 +8,7 @@ export async function GET() {
   const user = await getCurrentUser();
   if (!user || user.isGuest) return fail("Sign in first.", 401);
 
-  const rows = db()
+  const rows = await db()
     .prepare(
       `SELECT r.code, r.status, r.created_at,
         (SELECT COUNT(*) FROM room_players p WHERE p.code = r.code) AS players,
@@ -37,7 +37,7 @@ export async function POST() {
   if (!limit.ok) return tooManyRequests(limit.retryAfterSeconds, "Too many rooms created. Try again later.");
 
   try {
-    const code = createRoom(user.id);
+    const code = await createRoom(user.id);
     return json({ code }, 201);
   } catch (error) {
     return fail(errorMessage(error), 500);

@@ -13,7 +13,7 @@ export default function RulesPage() {
     <article className="mx-auto max-w-2xl space-y-6 py-8">
       <header>
         <h1 className="text-3xl font-bold text-ink">How to play Techillion</h1>
-        <p className="mt-3 text-muted">Seven questions about developer culture, AI, and tech history. Think of an unusual answer that fits before the 25 seconds run out.</p>
+        <p className="mt-3 text-muted">Seven broad questions about apps, devices, games, AI, and everyday technology. Think of an unusual answer that fits before the 25 seconds run out.</p>
       </header>
       <section className="space-y-3">
         <h2 className="text-xl font-semibold text-ink">How scoring works</h2>

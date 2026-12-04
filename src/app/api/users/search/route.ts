@@ -12,5 +12,5 @@ export async function GET(request: Request) {
 
   const q = new URL(request.url).searchParams.get("q")?.trim() ?? "";
   if (q.length < 1) return json({ users: [] });
-  return json({ users: searchUsers(q.slice(0, 30), user.id) });
+  return json({ users: await searchUsers(q.slice(0, 30), user.id) });
 }

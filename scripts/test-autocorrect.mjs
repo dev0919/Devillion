@@ -23,7 +23,7 @@ function load(file) {
     process, crypto: globalThis.crypto,
     require(name) {
       if (name === "server-only") return {};
-      if (name.startsWith("node:")) return requireNative(name);
+      if (!name.startsWith(".")) return requireNative(name);
       return load(path.resolve(path.dirname(file), `${name}.ts`));
     },
   }, { filename: file });
@@ -96,7 +96,7 @@ assert.equal(scoreAnswer(getPrompt("heroku-alts-v2"), "DigitalOcean").canonical,
 assert.equal(scoreAnswer(getPrompt("heroku-alts-v2"), "DigitalOcean App Platform").canonical, "DigitalOcean App Platform");
 assert.equal(promptAvailability(getPrompt("hardware-home-80s-2026-v1")), "pack-only");
 assert.ok(promptPackReason(getPrompt("hardware-home-80s-2026-v1")));
-assert.equal(promptAvailability(getPrompt("hardware-pre-playstation-2026-v1")), "daily");
+assert.equal(promptAvailability(getPrompt("hardware-pre-playstation-2026-v1")), "pack-only");
 const tracker = getPrompt("startups-customer-support-2026-v1");
 assert.equal(scoreAnswer(tracker, "Jira").canonical, "Jira");
 assert.equal(scoreAnswer(tracker, "Asana").canonical, "Asana");
@@ -159,27 +159,63 @@ try {
   legacy.close();
 
   const { db } = load(path.resolve("src/lib/db.ts"));
-  const migrated = db().prepare("SELECT is_guest FROM users ORDER BY username").all();
+  const migrated = await db().prepare("SELECT is_guest FROM users ORDER BY username").all();
   assert.deepEqual(migrated.map((row) => row.is_guest), [0, 1]);
   const { dailyPromptIds } = load(path.resolve("src/lib/daily.ts"));
   const { dayRecap } = load(path.resolve("src/lib/share.ts"));
   const firstMonth = new Set();
   for (let date = 1; date <= 20; date += 1) {
     const day = `2026-01-${String(date).padStart(2, "0")}`;
-    const ids = dailyPromptIds(day);
+    const ids = await dailyPromptIds(day);
     assert.equal(ids.length, 7);
     assert.equal(new Set(ids).size, 7);
     const hardCount = ids.filter((id) => getPrompt(id).difficulty === "hard").length;
     assert.ok(hardCount <= 2, `${day}: expected at most two hard questions, got ${hardCount}`);
     ids.forEach((id) => firstMonth.add(id));
-    assert.equal(dayRecap(day).prompts.length, 7, day);
+    assert.equal((await dayRecap(day)).prompts.length, 7, day);
   }
   assert.ok(firstMonth.size <= DAILY_PROMPTS.length, `${firstMonth.size} unique prompts exceeds the daily pool`);
-  assert.ok(DAILY_PROMPTS.length >= 7 * 15, `daily bank should cover at least 15 days, got ${DAILY_PROMPTS.length}`);
+  assert.ok(DAILY_PROMPTS.length >= 35, "at least five complete days of broad questions");
+  for (const prompt of DAILY_PROMPTS) {
+    assert.ok(prompt.knowledgeVersion && prompt.boundary && prompt.cluster, prompt.id);
+    assert.ok(prompt.answers.length >= 30, `${prompt.id}: needs a substantial answer pool`);
+    assert.ok(prompt.answers.filter((answer) => answer.tier <= 1).length >= 5, `${prompt.id}: needs familiar entry points`);
+  }
+  const everyday = (slug) => getPrompt(`everyday-${slug}-2026-12-v1`);
+  for (const [slug, input, target] of [
+    ["code-editors", "Vusial Studio Code", "Visual Studio Code"],
+    ["phone-brands", "Samsnug", "Samsung"],
+    ["tasks", "Jria", "Jira"],
+    ["ai-chat", "Anthropic", "Claude"],
+    ["phone-brands", "iPhone", "Apple"],
+    ["code-editors", "Microsoft", "Visual Studio Code"],
+  ]) {
+    assert.equal(scoreAnswer(everyday(slug), input).matched, false, `${input}: must require confirmation`);
+    assert.equal(suggestAnswer(everyday(slug), input), target);
+    assert.equal(scoreAnswer(everyday(slug), target).matched, true);
+  }
+  assert.equal(scoreAnswer(everyday("consoles"), "Nintendo").matched, false);
+  assert.equal(suggestAnswer(everyday("consoles"), "Nintendo"), null, "several Nintendo consoles: do not pick one");
+  assert.equal(scoreAnswer(everyday("languages"), "C++").canonical, "C++");
+  assert.equal(scoreAnswer(everyday("languages"), "C#").canonical, "C#");
+  const ambiguous = { ...everyday("code-editors"), answers: [
+    { value: "One", aliases: ["Shared"], tier: 1 },
+    { value: "Two", aliases: ["Shared"], tier: 5 },
+  ] };
+  assert.equal(scoreAnswer(ambiguous, "Shared").matched, false, "ambiguous aliases cannot choose the highest tier");
+  const { scheduledPromptIds } = load(path.resolve("src/lib/daily-schedule.ts"));
+  for (let day = 0; day < 365; day++) {
+    const date = new Date(Date.UTC(2027, 0, day + 1)).toISOString().slice(0, 10);
+    const ids = scheduledPromptIds(date, DAILY_PROMPTS);
+    assert.equal(new Set(ids).size, 7);
+    assert.equal(new Set(ids.map((id) => getPrompt(id).cluster)).size, 7, `${date}: topic siblings`);
+    assert.ok(new Set(ids.map((id) => getPrompt(id).category)).size >= 4, `${date}: category diversity`);
+    assert.equal(JSON.stringify(scheduledPromptIds(date, DAILY_PROMPTS)), JSON.stringify(ids));
+  }
   const totalAnswers = PROMPTS.reduce((count, prompt) => count + prompt.answers.length, 0);
   console.log(`${PROMPTS.length} active prompts and ${totalAnswers} canonical answers.`);
   console.log(`Daily rotation and guest migration passed: ${DAILY_PROMPTS.length} concrete prompts, stable recaps, and legacy accounts preserved.`);
-  db().close();
+  await db().close();
 } finally {
   fs.rmSync(temporaryDatabase, { recursive: true, force: true });
 }

@@ -1,4 +1,5 @@
 export type AnswerSpec = {
+  entityId?: string;
   /** Canonical spelling shown in reveals. */
   value: string;
   /** 0 = Surface (obvious), 5 = Techillion (one in a techillion). */
@@ -11,6 +12,9 @@ export type Prompt = {
   category: CategoryId;
   text: string;
   difficulty?: "hard";
+  cluster?: string;
+  boundary?: string;
+  knowledgeVersion?: string;
   /** The rare exemplar shown after the round. */
   reference: string;
   source?: string;
@@ -23,10 +27,10 @@ export type Prompt = {
 
 export const CATEGORIES = {
   programming: "Programming",
-  internet: "Internet History",
+  internet: "Internet & Apps",
   hardware: "Hardware",
   ai: "Artificial Intelligence",
-  startups: "Startups",
+  startups: "Products & Companies",
   security: "Security",
 } as const;
 

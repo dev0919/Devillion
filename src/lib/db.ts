@@ -1,158 +1,103 @@
 import "server-only";
-import { DatabaseSync } from "node:sqlite";
-import fs from "node:fs";
-import path from "node:path";
+import { AsyncLocalStorage } from "node:async_hooks";
+import { Pool, types, type PoolClient } from "pg";
+import { db as sqlite } from "./db-sqlite";
+export { newId } from "./db-sqlite";
 
-const DATA_DIR = process.env.DEVILION_DATA_DIR ?? path.join(process.cwd(), "data");
-// Keep the filename stable so a brand rename never strands an existing
-// deployment's accounts, scores, rooms, or daily sets.
-const DB_PATH = path.join(DATA_DIR, "devillion.db");
+// All stored integers are JS-safe timestamps, scores or counts.
+types.setTypeParser(20, Number);
+types.setTypeParser(1700, Number);
 
-type GlobalWithDb = typeof globalThis & { __devillionDb?: DatabaseSync };
+type Value = string | number | null;
+type Row = Record<string, string | number | boolean | null>;
+type Connection = { query: (sql: string, values?: Value[]) => Promise<{ rows: Row[]; rowCount: number | null }> };
+const transactionContext = new AsyncLocalStorage<Connection | "sqlite">();
+let pool: Pool | undefined;
 
-function createDb(): DatabaseSync {
-  fs.mkdirSync(DATA_DIR, { recursive: true });
-  const db = new DatabaseSync(DB_PATH);
-  db.exec("PRAGMA journal_mode = WAL;");
-  db.exec("PRAGMA foreign_keys = ON;");
-  db.exec(`
-    CREATE TABLE IF NOT EXISTS users (
-      id TEXT PRIMARY KEY,
-      username TEXT NOT NULL UNIQUE COLLATE NOCASE,
-      password_hash TEXT NOT NULL,
-      created_at INTEGER NOT NULL,
-      is_guest INTEGER NOT NULL DEFAULT 0
-    );
+function postgres(): Pool {
+  pool ??= new Pool({
+    connectionString: process.env.DATABASE_URL,
+    max: 5,
+    idleTimeoutMillis: 10_000,
+    connectionTimeoutMillis: 10_000,
+  });
+  return pool;
+}
 
-    CREATE TABLE IF NOT EXISTS sessions (
-      token TEXT PRIMARY KEY,
-      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-      created_at INTEGER NOT NULL,
-      expires_at INTEGER NOT NULL
-    );
-    CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);
+/** Our SQL uses ? binds for local SQLite; translate only this bounded subset. */
+export function postgresSql(sql: string): string {
+  let index = 0;
+  const ignore = /^\s*INSERT OR IGNORE\b/i.test(sql);
+  const converted = sql.replace(/INSERT OR IGNORE/i, "INSERT")
+    .replace(/'(?:''|[^'])*'|\?/g, (match) => match === "?" ? `$${++index}` : match);
+  return ignore ? `${converted.trim().replace(/;$/, "")} ON CONFLICT DO NOTHING` : converted;
+}
 
-    CREATE TABLE IF NOT EXISTS follows (
-      follower_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-      followee_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-      created_at INTEGER NOT NULL,
-      PRIMARY KEY (follower_id, followee_id)
-    );
-
-    CREATE TABLE IF NOT EXISTS daily_sets (
-      day TEXT PRIMARY KEY,
-      prompt_ids TEXT NOT NULL,
-      created_at INTEGER NOT NULL
-    );
-
-    CREATE TABLE IF NOT EXISTS runs (
-      id TEXT PRIMARY KEY,
-      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-      mode TEXT NOT NULL CHECK (mode IN ('daily', 'unlimited')),
-      day TEXT,
-      prompt_ids TEXT NOT NULL,
-      idx INTEGER NOT NULL DEFAULT 0,
-      score INTEGER NOT NULL DEFAULT 0,
-      status TEXT NOT NULL DEFAULT 'playing' CHECK (status IN ('playing', 'finished')),
-      served_at INTEGER,
-      started_at INTEGER NOT NULL,
-      finished_at INTEGER,
-      total_ms INTEGER NOT NULL DEFAULT 0
-    );
-    CREATE INDEX IF NOT EXISTS idx_runs_user ON runs(user_id, mode);
-    CREATE INDEX IF NOT EXISTS idx_runs_day ON runs(mode, day, status);
-    CREATE UNIQUE INDEX IF NOT EXISTS idx_runs_daily_once
-      ON runs(user_id, day) WHERE mode = 'daily';
-
-    CREATE TABLE IF NOT EXISTS answers (
-      run_id TEXT NOT NULL REFERENCES runs(id) ON DELETE CASCADE,
-      idx INTEGER NOT NULL,
-      prompt_id TEXT NOT NULL,
-      answer TEXT NOT NULL,
-      tier INTEGER NOT NULL,
-      points INTEGER NOT NULL,
-      elapsed_ms INTEGER NOT NULL,
-      timed_out INTEGER NOT NULL DEFAULT 0,
-      matched INTEGER NOT NULL DEFAULT 0,
-      PRIMARY KEY (run_id, idx)
-    );
-
-    CREATE TABLE IF NOT EXISTS unknown_answers (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      prompt_id TEXT NOT NULL,
-      raw_answer TEXT NOT NULL,
-      normalized_answer TEXT NOT NULL,
-      first_seen_at INTEGER NOT NULL,
-      last_seen_at INTEGER NOT NULL,
-      count INTEGER NOT NULL DEFAULT 1,
-      UNIQUE(prompt_id, normalized_answer)
-    );
-
-    CREATE TABLE IF NOT EXISTS answer_reports (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-      run_id TEXT NOT NULL REFERENCES runs(id) ON DELETE CASCADE,
-      round_index INTEGER NOT NULL,
-      prompt_id TEXT NOT NULL,
-      raw_answer TEXT NOT NULL,
-      normalized_answer TEXT NOT NULL,
-      created_at INTEGER NOT NULL,
-      UNIQUE(user_id, run_id, round_index, normalized_answer)
-    );
-    CREATE INDEX IF NOT EXISTS idx_answer_reports_review
-      ON answer_reports(prompt_id, normalized_answer, created_at);
-
-    CREATE TABLE IF NOT EXISTS rooms (
-      code TEXT PRIMARY KEY,
-      host_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-      status TEXT NOT NULL DEFAULT 'lobby' CHECK (status IN ('lobby', 'playing', 'finished')),
-      round INTEGER NOT NULL DEFAULT 0,
-      prompt_ids TEXT NOT NULL,
-      round_started_at INTEGER,
-      advance_at INTEGER,
-      created_at INTEGER NOT NULL
-    );
-
-    CREATE TABLE IF NOT EXISTS room_players (
-      code TEXT NOT NULL REFERENCES rooms(code) ON DELETE CASCADE,
-      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-      joined_at INTEGER NOT NULL,
-      score INTEGER NOT NULL DEFAULT 0,
-      PRIMARY KEY (code, user_id)
-    );
-
-    CREATE TABLE IF NOT EXISTS room_answers (
-      code TEXT NOT NULL REFERENCES rooms(code) ON DELETE CASCADE,
-      round INTEGER NOT NULL,
-      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-      answer TEXT NOT NULL,
-      tier INTEGER NOT NULL,
-      points INTEGER NOT NULL,
-      elapsed_ms INTEGER NOT NULL,
-      PRIMARY KEY (code, round, user_id)
-    );
-  `);
-  const userColumns = db.prepare("PRAGMA table_info(users)").all() as { name: string }[];
-  if (!userColumns.some((column) => column.name === "is_guest")) {
-    db.exec(`BEGIN IMMEDIATE;
-      ALTER TABLE users ADD COLUMN is_guest INTEGER NOT NULL DEFAULT 0;
-      UPDATE users SET is_guest = 1
-        WHERE username GLOB 'guest_*' AND length(id) = 32;
-      COMMIT;`);
+async function query(sql: string, values: Value[]) {
+  if (process.env.DATABASE_URL) {
+    if (!/^postgres(?:ql)?:\/\//.test(process.env.DATABASE_URL)) throw new Error("Invalid DATABASE_URL");
+    const context = transactionContext.getStore();
+    const connection = context && context !== "sqlite" ? context : postgres();
+    return connection.query(postgresSql(sql), values);
   }
-  const roomColumns = db.prepare("PRAGMA table_info(rooms)").all() as { name: string }[];
-  if (!roomColumns.some((column) => column.name === "advance_at")) {
-    db.exec("ALTER TABLE rooms ADD COLUMN advance_at INTEGER");
+  if (process.env.VERCEL) throw new Error("DATABASE_URL is required on Vercel; ephemeral storage is disabled");
+  if (!transactionContext.getStore()) await localTransaction;
+  const statement = sqlite().prepare(sql);
+  if (/^\s*(SELECT|WITH|PRAGMA)\b/i.test(sql)) {
+    const rows = statement.all(...values) as Row[];
+    return { rows, rowCount: rows.length };
   }
-  return db;
+  const result = statement.run(...values);
+  return { rows: [] as Row[], rowCount: Number(result.changes) };
 }
 
-export function db(): DatabaseSync {
-  const g = globalThis as GlobalWithDb;
-  if (!g.__devillionDb) g.__devillionDb = createDb();
-  return g.__devillionDb;
-}
-
-export function newId(bytes = 12): string {
-  return Buffer.from(crypto.getRandomValues(new Uint8Array(bytes))).toString("hex");
-}
+const database = {
+  prepare(sql: string) {
+    return {
+      async get(...values: Value[]): Promise<Row | undefined> { return (await query(sql, values)).rows[0]; },
+      async all(...values: Value[]): Promise<Row[]> { return (await query(sql, values)).rows; },
+      async run(...values: Value[]): Promise<{ changes: number }> { return { changes: (await query(sql, values)).rowCount ?? 0 }; },
+    };
+  },
+  async transaction<T>(work: () => Promise<T>): Promise<T> {
+    if (transactionContext.getStore()) return work();
+    if (!process.env.DATABASE_URL) {
+      if (process.env.VERCEL) throw new Error("DATABASE_URL is required on Vercel");
+      // Serialize async local transactions as SQLite shares one connection.
+      const previous = localTransaction;
+      let release!: () => void;
+      localTransaction = new Promise<void>((resolve) => { release = resolve; });
+      await previous;
+      try {
+        sqlite().exec("BEGIN IMMEDIATE");
+        try {
+          const result = await transactionContext.run("sqlite", work);
+          sqlite().exec("COMMIT");
+          return result;
+        } catch (error) {
+          sqlite().exec("ROLLBACK");
+          throw error;
+        }
+      } finally { release(); }
+    }
+    const client: PoolClient = await postgres().connect();
+    try {
+      await client.query("BEGIN");
+      const result = await transactionContext.run(client, work);
+      await client.query("COMMIT");
+      return result;
+    } catch (error) {
+      await client.query("ROLLBACK");
+      throw error;
+    } finally { client.release(); }
+  },
+  async lockRun(id: string) {
+    if (process.env.DATABASE_URL) await query("SELECT id FROM runs WHERE id = ? FOR UPDATE", [id]);
+  },
+  async close() {
+    if (pool) { await pool.end(); pool = undefined; }
+    else if (!process.env.DATABASE_URL) sqlite().close();
+  },
+};
+let localTransaction = Promise.resolve();
+export function db() { return database; }

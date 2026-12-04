@@ -8,10 +8,10 @@ export type Mode = "daily";
 
 export const CATEGORY_LABELS: Record<string, string> = {
   programming: "Programming",
-  internet: "Internet History",
+  internet: "Internet & Apps",
   hardware: "Hardware",
   ai: "Artificial Intelligence",
-  startups: "Startups",
+  startups: "Products & Companies",
   security: "Security",
 };
 
@@ -77,6 +77,7 @@ export type PromptView = {
   total: number;
   category: string;
   text: string;
+  boundary?: string;
   secondsLeft: number;
   remainingMs: number;
   startsInMs: number;

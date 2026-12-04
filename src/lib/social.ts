@@ -11,11 +11,11 @@ type LeaderRow = {
   total_ms: number;
 };
 
-function gridsFor(runIds: string[]): Map<string, number[]> {
+async function gridsFor(runIds: string[]): Promise<Map<string, number[]>> {
   const map = new Map<string, number[]>();
   if (runIds.length === 0) return map;
   const placeholders = runIds.map(() => "?").join(",");
-  const rows = db()
+  const rows = await db()
     .prepare(`SELECT run_id, tier FROM answers WHERE run_id IN (${placeholders}) ORDER BY run_id, idx ASC`)
     .all(...runIds) as { run_id: string; tier: number }[];
   for (const row of rows) {
@@ -26,11 +26,11 @@ function gridsFor(runIds: string[]): Map<string, number[]> {
   return map;
 }
 
-export function leaderboard(
+export async function leaderboard(
   day: string,
   scope: "global" | "friends",
   viewerId: string | null,
-): LeaderboardEntry[] {
+): Promise<LeaderboardEntry[]> {
   const friendsClause =
     scope === "friends" && viewerId
       ? "AND (r.user_id = ? OR r.user_id IN (SELECT followee_id FROM follows WHERE follower_id = ?))"
@@ -38,7 +38,7 @@ export function leaderboard(
   const params: (string | number)[] = [day];
   if (scope === "friends" && viewerId) params.push(viewerId, viewerId);
 
-  const rows = db()
+  const rows = await db()
     .prepare(
       `SELECT r.id AS run_id, r.user_id, u.username, r.score, r.total_ms
        FROM runs r JOIN users u ON u.id = r.user_id
@@ -48,7 +48,7 @@ export function leaderboard(
     )
     .all(...params) as LeaderRow[];
 
-  const grids = gridsFor(rows.map((r) => r.run_id));
+  const grids = await gridsFor(rows.map((r) => r.run_id));
   return rows.map((row, i) => ({
     rank: i + 1,
     username: row.username,
@@ -59,40 +59,40 @@ export function leaderboard(
   }));
 }
 
-export function follow(followerId: string, followeeId: string): void {
+export async function follow(followerId: string, followeeId: string): Promise<void> {
   if (followerId === followeeId) return;
-  db()
+  await db()
     .prepare("INSERT OR IGNORE INTO follows (follower_id, followee_id, created_at) VALUES (?, ?, ?)")
     .run(followerId, followeeId, Date.now());
 }
 
-export function unfollow(followerId: string, followeeId: string): void {
-  db()
+export async function unfollow(followerId: string, followeeId: string): Promise<void> {
+  await db()
     .prepare("DELETE FROM follows WHERE follower_id = ? AND followee_id = ?")
     .run(followerId, followeeId);
 }
 
-export function isFollowing(followerId: string | null, followeeId: string): boolean {
+export async function isFollowing(followerId: string | null, followeeId: string): Promise<boolean> {
   if (!followerId || followerId === followeeId) return false;
-  const row = db()
+  const row = await db()
     .prepare("SELECT 1 FROM follows WHERE follower_id = ? AND followee_id = ?")
     .get(followerId, followeeId);
   return Boolean(row);
 }
 
-export function friendRows(viewerId: string): FriendRow[] {
-  const users = db()
+export async function friendRows(viewerId: string): Promise<FriendRow[]> {
+  const users = await db()
     .prepare(
-       `SELECT u.id, u.username, u.created_at,
+       `SELECT * FROM (SELECT u.id, u.username, u.created_at,
         EXISTS(SELECT 1 FROM follows f WHERE f.follower_id = ? AND f.followee_id = u.id) AS following,
         EXISTS(SELECT 1 FROM follows f WHERE f.follower_id = u.id AND f.followee_id = ?) AS follows_me
        FROM users u
-       WHERE u.id != ? AND u.is_guest = 0 AND (
-         following = 1 OR follows_me = 1 OR u.id IN (
+        WHERE u.id != ? AND u.is_guest = 0) AS candidates WHERE (
+          following OR follows_me OR id IN (
            SELECT id FROM users WHERE is_guest = 0 ORDER BY username ASC LIMIT 200
          )
        )
-       ORDER BY u.username ASC`,
+        ORDER BY username ASC`,
     )
     .all(viewerId, viewerId, viewerId) as {
     id: string;
@@ -101,8 +101,8 @@ export function friendRows(viewerId: string): FriendRow[] {
     follows_me: number;
   }[];
 
-  return users.map((u) => {
-    const best = db()
+  return Promise.all(users.map(async (u) => {
+    const best = await db()
       .prepare(
         "SELECT MAX(score) AS best FROM runs WHERE user_id = ? AND mode = 'daily' AND status = 'finished'",
       )
@@ -110,28 +110,28 @@ export function friendRows(viewerId: string): FriendRow[] {
     return {
       id: u.id,
       username: u.username,
-      streak: computeStreak(u.id),
+      streak: await computeStreak(u.id),
       bestScore: best.best,
-      following: u.following === 1,
-      followsMe: u.follows_me === 1,
+      following: Boolean(u.following),
+      followsMe: Boolean(u.follows_me),
     };
-  });
+  }));
 }
 
-export function searchUsers(query: string, viewerId: string, limit = 10): FriendRow[] {
+export async function searchUsers(query: string, viewerId: string, limit = 10): Promise<FriendRow[]> {
   const escaped = query
     .trim()
     .replace(/\\/g, "\\\\")
     .replace(/[%_]/g, (match) => `\\${match}`);
   const q = `%${escaped}%`;
-  const users = db()
+  const users = await db()
     .prepare(
        `SELECT u.id, u.username, u.created_at,
         EXISTS(SELECT 1 FROM follows f WHERE f.follower_id = ? AND f.followee_id = u.id) AS following,
         EXISTS(SELECT 1 FROM follows f WHERE f.follower_id = u.id AND f.followee_id = ?) AS follows_me
        FROM users u
-       WHERE u.id != ? AND u.is_guest = 0 AND u.username LIKE ? ESCAPE '\\'
-        ORDER BY (u.username = ?) DESC, (u.username LIKE ? || '%') DESC, u.created_at DESC, u.username ASC LIMIT ?`,
+        WHERE u.id != ? AND u.is_guest = 0 AND lower(u.username) LIKE lower(?) ESCAPE '\\'
+         ORDER BY (lower(u.username) = lower(?)) DESC, (lower(u.username) LIKE lower(?) || '%') DESC, u.created_at DESC, u.username ASC LIMIT ?`,
     )
     .all(viewerId, viewerId, viewerId, q, query.trim(), query.trim(), limit) as {
     id: string;
@@ -140,14 +140,14 @@ export function searchUsers(query: string, viewerId: string, limit = 10): Friend
     following: number;
     follows_me: number;
   }[];
-  return users.map((u) => ({
+  return Promise.all(users.map(async (u) => ({
     id: u.id,
     username: u.username,
-    streak: computeStreak(u.id),
+    streak: await computeStreak(u.id),
     bestScore: null,
-    following: u.following === 1,
-    followsMe: u.follows_me === 1,
-  }));
+    following: Boolean(u.following),
+    followsMe: Boolean(u.follows_me),
+  })));
 }
 
 export type RecentDive = {
@@ -170,16 +170,16 @@ export type ProfileStats = {
   recent: RecentDive[];
 };
 
-export function profileStats(userId: string, username: string, createdAt: number): ProfileStats {
+export async function profileStats(userId: string, username: string, createdAt: number): Promise<ProfileStats> {
   const today = todayKey();
-  const aggregate = db()
+  const aggregate = await db()
     .prepare(
       `SELECT COUNT(*) AS total, MAX(score) AS best, AVG(score) AS avg
        FROM runs WHERE user_id = ? AND mode = 'daily' AND status = 'finished'`,
     )
     .get(userId) as { total: number; best: number | null; avg: number | null };
 
-  const todayRun = db()
+  const todayRun = await db()
     .prepare(
       "SELECT id, score FROM runs WHERE user_id = ? AND mode = 'daily' AND day = ? AND status = 'finished'",
     )
@@ -187,10 +187,10 @@ export function profileStats(userId: string, username: string, createdAt: number
 
   let todayRank: number | null = null;
   if (todayRun) {
-    const runRow = db().prepare("SELECT total_ms FROM runs WHERE id = ?").get(todayRun.id) as {
+    const runRow = await db().prepare("SELECT total_ms FROM runs WHERE id = ?").get(todayRun.id) as {
       total_ms: number;
     };
-    const ahead = db()
+    const ahead = await db()
       .prepare(
         `SELECT COUNT(*) AS c FROM runs
          WHERE mode = 'daily' AND day = ? AND status = 'finished'
@@ -200,7 +200,7 @@ export function profileStats(userId: string, username: string, createdAt: number
     todayRank = ahead.c + 1;
   }
 
-  const recentRows = db()
+  const recentRows = await db()
     .prepare(
       `SELECT id, day, score FROM runs
        WHERE user_id = ? AND mode = 'daily' AND status = 'finished'
@@ -208,19 +208,19 @@ export function profileStats(userId: string, username: string, createdAt: number
     )
     .all(userId) as { id: string; day: string; score: number }[];
 
-  const grids = gridsFor(recentRows.map((r) => r.id));
+  const grids = await gridsFor(recentRows.map((r) => r.id));
 
-  const followers = db()
+  const followers = await db()
     .prepare("SELECT COUNT(*) AS c FROM follows WHERE followee_id = ?")
     .get(userId) as { c: number };
-  const following = db()
+  const following = await db()
     .prepare("SELECT COUNT(*) AS c FROM follows WHERE follower_id = ?")
     .get(userId) as { c: number };
 
   return {
     username,
     createdAt,
-    streak: computeStreak(userId, today),
+    streak: await computeStreak(userId, today),
     bestScore: aggregate.best,
     avgScore: aggregate.avg === null ? null : Math.round(aggregate.avg * 10) / 10,
     totalDives: aggregate.total,
@@ -243,8 +243,8 @@ export type ArchiveDay = {
   topScore: number | null;
 };
 
-export function archiveDays(limit = 30): ArchiveDay[] {
-  const rows = db()
+export async function archiveDays(limit = 30): Promise<ArchiveDay[]> {
+  const rows = await db()
     .prepare(
       `SELECT day, COUNT(*) AS players, MAX(score) AS top
        FROM runs WHERE mode = 'daily' AND day IS NOT NULL

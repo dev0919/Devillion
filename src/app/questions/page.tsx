@@ -60,7 +60,9 @@ export default function QuestionsPage() {
                           <span className="chip !px-2 !py-1">{availability === "daily" ? "Daily eligible" : "Pack only"}</span>
                           {prompt.difficulty === "hard" && <span className="text-sand">Hard round</span>}
                         </div>
-                        <h3 className="mt-2 font-semibold leading-snug">{prompt.text}</h3>
+                         <h3 className="mt-2 font-semibold leading-snug">{prompt.text}</h3>
+                         <p className="mt-2 text-xs text-muted">{prompt.answers.length} accepted answers{prompt.cluster ? ` · ${prompt.cluster}` : ""}</p>
+                         {prompt.boundary && <p className="mt-2 text-xs text-muted">{prompt.boundary}</p>}
                         {availability === "pack-only" && <p className="mt-2 text-xs text-muted">{promptPackReason(prompt)}</p>}
                       </div>
                     </article>

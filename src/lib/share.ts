@@ -45,16 +45,16 @@ export type PublicRun = {
 };
 
 /** A finished run, viewable by anyone holding the link. IDs are unguessable. */
-export function publicRun(runId: string): PublicRun | null {
-  const run = db().prepare("SELECT * FROM runs WHERE id = ?").get(runId) as RunRow | undefined;
+export async function publicRun(runId: string): Promise<PublicRun | null> {
+  const run = await db().prepare("SELECT * FROM runs WHERE id = ?").get(runId) as RunRow | undefined;
   if (!run || run.status !== "finished") return null;
 
-  const user = db()
+  const user = await db()
     .prepare("SELECT username, is_guest FROM users WHERE id = ?")
     .get(run.user_id) as { username: string; is_guest: number } | undefined;
   if (!user) return null;
 
-  const answers = db()
+  const answers = await db()
     .prepare("SELECT * FROM answers WHERE run_id = ? ORDER BY idx ASC")
     .all(runId) as AnswerRow[];
 
@@ -77,7 +77,7 @@ export function publicRun(runId: string): PublicRun | null {
   let rank: number | null = null;
   let totalPlayers: number | null = null;
   if (run.mode === "daily" && run.day && user.is_guest === 0) {
-    const ahead = db()
+    const ahead = await db()
       .prepare(
         `SELECT COUNT(*) AS c FROM runs
          WHERE mode = 'daily' AND day = ? AND status = 'finished'
@@ -85,7 +85,7 @@ export function publicRun(runId: string): PublicRun | null {
            AND (score > ? OR (score = ? AND total_ms < ?))`,
       )
       .get(run.day, run.score, run.score, run.total_ms) as { c: number };
-    const total = db()
+    const total = await db()
       .prepare("SELECT COUNT(*) AS c FROM runs WHERE mode = 'daily' AND day = ? AND status = 'finished' AND user_id IN (SELECT id FROM users WHERE is_guest = 0)")
       .get(run.day) as { c: number };
     rank = ahead.c + 1;
@@ -130,14 +130,14 @@ export type DayRecap = {
   prompts: RecapPrompt[];
 };
 
-export function dayRecap(day: string): DayRecap | null {
+export async function dayRecap(day: string): Promise<DayRecap | null> {
   if (!isDayKey(day)) return null;
   const today = todayKey();
   // No recaps before the epoch or for the future.
   if (day < EPOCH_DAY || day > today) return null;
 
   const isToday = day === today;
-  const totals = db()
+  const totals = await db()
     .prepare(
       `SELECT COUNT(*) AS players, MAX(score) AS top
        FROM runs WHERE mode = 'daily' AND day = ? AND status = 'finished'`,
@@ -146,19 +146,19 @@ export function dayRecap(day: string): DayRecap | null {
 
   const prompts: RecapPrompt[] = [];
   if (!isToday) {
-    const saved = db().prepare("SELECT prompt_ids FROM daily_sets WHERE day = ?")
+    const saved = await db().prepare("SELECT prompt_ids FROM daily_sets WHERE day = ?")
       .get(day) as { prompt_ids: string } | undefined;
     if (!saved) return null;
     const ids = JSON.parse(saved.prompt_ids) as string[];
-    ids.forEach((id, index) => {
+    for (const [index, id] of ids.entries()) {
       const prompt = getPrompt(id);
-      const top = db()
+      const top = await db()
         .prepare(
-          `SELECT a.answer AS value, a.tier AS tier, COUNT(*) AS c
+           `SELECT a.answer AS value, a.tier AS tier, COUNT(*) AS count
            FROM answers a JOIN runs r ON r.id = a.run_id
            WHERE r.mode = 'daily' AND r.day = ? AND r.status = 'finished'
              AND a.prompt_id = ? AND a.matched = 1
-           GROUP BY a.answer, a.tier ORDER BY c DESC, a.tier DESC LIMIT 1`,
+            GROUP BY a.answer, a.tier ORDER BY count DESC, a.tier DESC LIMIT 1`,
         )
         .get(day, id) as { value: string; tier: number; count: number } | undefined;
       prompts.push({
@@ -170,7 +170,7 @@ export function dayRecap(day: string): DayRecap | null {
         source: prompt.source,
         topAnswer: top ? { value: top.value, tier: top.tier, count: top.count } : null,
       });
-    });
+    }
   }
 
   return {
@@ -184,6 +184,6 @@ export function dayRecap(day: string): DayRecap | null {
   };
 }
 
-export function dayBoard(day: string, viewerId: string | null) {
+export async function dayBoard(day: string, viewerId: string | null) {
   return leaderboard(day, "global", viewerId);
 }

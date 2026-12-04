@@ -17,7 +17,7 @@ export async function POST(request: Request) {
   if (!limit.ok) return tooManyRequests(limit.retryAfterSeconds);
 
   try {
-    return json(submitAnswer(user.id, body.runId, body.answer, body.index));
+    return json(await submitAnswer(user.id, body.runId, body.answer, body.index));
   } catch (error) {
     return fail(errorMessage(error), 409);
   }

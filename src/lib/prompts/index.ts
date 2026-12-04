@@ -16,6 +16,7 @@ import { programmingBank } from "./sets/programming";
 import { securityBank } from "./sets/security";
 import { startupBank } from "./sets/startups";
 import { expandAuditedPrompt } from "./answer-expansions";
+import { broadPrompts } from "../knowledge";
 
 export { CATEGORIES, type CategoryId, type Prompt, type AnswerSpec } from "./types";
 
@@ -115,7 +116,7 @@ const newCulturePrompts = culture.map((prompt): Prompt => {
 });
 
 const retiredFromDaily = new Set(["security-keys-v1", "keyboard-layouts-v1", "mfa-v1"]);
-export const PROMPTS: Prompt[] = [
+const specialistPrompts: Prompt[] = [
   ...shortPracticalPrompts,
   ...newCulturePrompts.filter((prompt) => !retiredFromDaily.has(prompt.id)),
   ...programmingBank,
@@ -125,6 +126,8 @@ export const PROMPTS: Prompt[] = [
   ...startupBank,
   ...securityBank,
 ].map(expandAuditedPrompt);
+
+export const PROMPTS: Prompt[] = [...broadPrompts, ...specialistPrompts];
 
 // The daily dive is made of concrete names players can reasonably type:
 // products, services, companies, people, commands, and physical devices.
@@ -263,6 +266,10 @@ export const DAILY_PACK_REASONS: Record<string, string> = {
 };
 
 for (const id of Object.keys(DAILY_PACK_REASONS)) packOnlyFromDaily.add(id);
+for (const prompt of specialistPrompts) {
+  packOnlyFromDaily.add(prompt.id);
+  DAILY_PACK_REASONS[prompt.id] ??= "replaced in Daily by a broader, deeper-covered question";
+}
 for (const prompt of PROMPTS) {
   if (prompt.difficulty === "hard" && !DAILY_PACK_REASONS[prompt.id]) {
     DAILY_PACK_REASONS[prompt.id] = "specialist hard-round prompt";

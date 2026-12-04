@@ -16,13 +16,13 @@ export async function POST(request: Request) {
   if (body.username.length > 20 || body.password.length > 200) return fail("Wrong username or password.", 401);
   const accountLimit = rateLimit(`login-account:${body.username.trim().toLowerCase()}`, 12, 15 * MINUTE);
   if (!accountLimit.ok) return tooManyRequests(accountLimit.retryAfterSeconds);
-  const row = findUserByName(body.username.trim());
+  const row = await findUserByName(body.username.trim());
   if (!row || !verifyPassword(body.password, row.password_hash)) {
     return fail("Wrong username or password.", 401);
   }
 
   const previous = await getCurrentUser();
-  if (previous?.isGuest) claimGuestRuns(previous.id, row.id);
+  if (previous?.isGuest) await claimGuestRuns(previous.id, row.id);
   await createSession(row.id);
   return json({ user: { id: row.id, username: row.username } });
 }

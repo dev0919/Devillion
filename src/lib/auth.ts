@@ -59,7 +59,7 @@ export function validateCredentials(
 export async function createSession(userId: string): Promise<string> {
   const token = crypto.randomBytes(32).toString("base64url");
   const now = Date.now();
-  db()
+  await db()
     .prepare("INSERT INTO sessions (token, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)")
     .run(token, userId, now, now + SESSION_TTL_MS);
   const store = await cookies();
@@ -81,7 +81,7 @@ export async function createGuestSession(): Promise<User> {
     createdAt: Date.now(),
     isGuest: true,
   } satisfies User;
-  db()
+  await db()
     .prepare("INSERT INTO users (id, username, password_hash, created_at, is_guest) VALUES (?, ?, '', ?, 1)")
     .run(user.id, user.username, user.createdAt);
   await createSession(user.id);
@@ -91,7 +91,7 @@ export async function createGuestSession(): Promise<User> {
 export async function destroySession(): Promise<void> {
   const store = await cookies();
   const token = store.get(SESSION_COOKIE)?.value;
-  if (token) db().prepare("DELETE FROM sessions WHERE token = ?").run(token);
+  if (token) await db().prepare("DELETE FROM sessions WHERE token = ?").run(token);
   store.delete(SESSION_COOKIE);
 }
 
@@ -100,7 +100,7 @@ export async function getCurrentUser(): Promise<User | null> {
   const token = store.get(SESSION_COOKIE)?.value;
   if (!token) return null;
 
-  const row = db()
+  const row = await db()
     .prepare(
       `SELECT u.id, u.username, u.created_at, u.is_guest, s.expires_at
        FROM sessions s JOIN users u ON u.id = s.user_id
@@ -110,7 +110,7 @@ export async function getCurrentUser(): Promise<User | null> {
 
   if (!row) return null;
   if (row.expires_at <= Date.now()) {
-    db().prepare("DELETE FROM sessions WHERE token = ?").run(token);
+    await db().prepare("DELETE FROM sessions WHERE token = ?").run(token);
     return null;
   }
   return {
@@ -121,44 +121,41 @@ export async function getCurrentUser(): Promise<User | null> {
   };
 }
 
-export function findUserByName(username: string): UserRow | undefined {
-  return db()
-    .prepare("SELECT * FROM users WHERE username = ?")
+export async function findUserByName(username: string): Promise<UserRow | undefined> {
+  return await db()
+    .prepare("SELECT * FROM users WHERE lower(username) = lower(?)")
     .get(username) as UserRow | undefined;
 }
 
-export function createUser(username: string, password: string): User {
+export async function createUser(username: string, password: string): Promise<User> {
   const id = newId();
   const now = Date.now();
-  db()
+  await db()
     .prepare("INSERT INTO users (id, username, password_hash, created_at) VALUES (?, ?, ?, ?)")
     .run(id, username, hashPassword(password), now);
   return { id, username, createdAt: now, isGuest: false };
 }
 
 /** Move a guest's completed and in-progress runs onto a newly created account. */
-export function claimGuestRuns(guestId: string, userId: string): void {
+export async function claimGuestRuns(guestId: string, userId: string): Promise<void> {
   if (guestId === userId) return;
   const connection = db();
-  connection.exec("BEGIN IMMEDIATE");
-  try {
-    const guest = connection.prepare("SELECT is_guest FROM users WHERE id = ?").get(guestId);
+  await connection.transaction(async () => {
+    const guest = await connection.prepare("SELECT is_guest FROM users WHERE id = ?").get(guestId);
     if (guest?.is_guest === 1) {
       // Keep the account's existing daily run on conflicts. Preserve the guest
       // record and its share links if it still owns another run.
-      connection.prepare("UPDATE OR IGNORE runs SET user_id = ? WHERE user_id = ?").run(userId, guestId);
-      connection.prepare("DELETE FROM sessions WHERE user_id = ?").run(guestId);
-      connection.prepare("DELETE FROM users WHERE id = ? AND NOT EXISTS (SELECT 1 FROM runs WHERE user_id = ?)").run(guestId, guestId);
+      await connection.prepare(`UPDATE runs SET user_id = ? WHERE user_id = ? AND
+        (mode != 'daily' OR NOT EXISTS (SELECT 1 FROM runs AS owned
+          WHERE owned.user_id = ? AND owned.mode = 'daily' AND owned.day = runs.day))`).run(userId, guestId, userId);
+      await connection.prepare("DELETE FROM sessions WHERE user_id = ?").run(guestId);
+      await connection.prepare("DELETE FROM users WHERE id = ? AND NOT EXISTS (SELECT 1 FROM runs WHERE user_id = ?)").run(guestId, guestId);
     }
-    connection.exec("COMMIT");
-  } catch (error) {
-    connection.exec("ROLLBACK");
-    throw error;
-  }
+  });
 }
 
-export function userById(id: string): User | null {
-  const row = db().prepare("SELECT id, username, created_at, is_guest FROM users WHERE id = ?").get(id) as
+export async function userById(id: string): Promise<User | null> {
+  const row = await db().prepare("SELECT id, username, created_at, is_guest FROM users WHERE id = ?").get(id) as
     | { id: string; username: string; created_at: number; is_guest: number }
     | undefined;
   return row

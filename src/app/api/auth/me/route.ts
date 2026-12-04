@@ -7,6 +7,6 @@ export async function GET() {
   if (!user) return json({ user: null });
   return json({
     user: { id: user.id, username: user.username },
-    streak: computeStreak(user.id),
+    streak: await computeStreak(user.id),
   });
 }

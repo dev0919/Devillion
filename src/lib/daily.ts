@@ -12,8 +12,9 @@ import {
   type PromptView,
   type RoundResult,
 } from "./game-shared";
-import { DAILY_PROMPTS, getPrompt, PROMPTS } from "./prompts";
+import { DAILY_PROMPTS, getPrompt } from "./prompts";
 import { normalizeAnswer, scoreAnswer, suggestAnswer } from "./scoring";
+import { scheduledPromptIds } from "./daily-schedule";
 
 type RunRow = {
   id: string;
@@ -71,17 +72,6 @@ export function diveNumber(day: string): number {
   return Math.floor(diff / 86_400_000) + 1;
 }
 
-function mulberry32(seed: number): () => number {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
 function seededShuffle<T>(items: T[], rand: () => number): T[] {
   const copy = [...items];
   for (let i = copy.length - 1; i > 0; i--) {
@@ -92,74 +82,27 @@ function seededShuffle<T>(items: T[], rand: () => number): T[] {
 }
 
 /** Deterministic, category-balanced daily selection. Persisted the first time a day is requested. */
-export function dailyPromptIds(day: string): string[] {
-  const existing = db()
+export async function dailyPromptIds(day: string): Promise<string[]> {
+  const existing = await db()
     .prepare("SELECT prompt_ids FROM daily_sets WHERE day = ?")
     .get(day) as { prompt_ids: string } | undefined;
   if (existing) {
     const ids = JSON.parse(existing.prompt_ids) as string[];
     if (isCurrentDailySet(ids) || day < todayKey()) return ids;
     // Rebuild sets cached before the concrete-only daily pool was introduced.
-    db().prepare("DELETE FROM daily_sets WHERE day = ?").run(day);
+    await db().prepare("DELETE FROM daily_sets WHERE day = ? AND prompt_ids = ?").run(day, existing.prompt_ids);
   }
 
-  const seed = [...day].reduce((acc, ch) => (acc * 31 + ch.charCodeAt(0)) >>> 0, 7);
-  const rand = mulberry32(seed);
-  const recentDays = Array.from({ length: 60 }, (_, index) => shiftDay(day, -(index + 1)));
-  const recentIds = new Set<string>();
-  if (recentDays.length > 0) {
-    const placeholders = recentDays.map(() => "?").join(",");
-    const recent = db().prepare(`SELECT prompt_ids FROM daily_sets WHERE day IN (${placeholders})`).all(...recentDays) as { prompt_ids: string }[];
-    for (const row of recent) {
-      for (const id of JSON.parse(row.prompt_ids) as string[]) recentIds.add(id);
-    }
-  }
-  const fresh = DAILY_PROMPTS.filter((prompt) => !recentIds.has(prompt.id));
-  const shuffled = seededShuffle(fresh, rand);
-
-  const picked: string[] = [];
-  const seenCategories = new Set<string>();
-  const hard = shuffled.filter((prompt) => prompt.difficulty === "hard");
-  const regular = shuffled.filter((prompt) => prompt.difficulty !== "hard");
-  const hardSlots = Math.min(2, Math.ceil(hard.length / Math.max(1, fresh.length / ROUNDS_PER_DIVE)));
-  const reserved = hard.slice(0, hardSlots);
-  const preferred = [...reserved, ...regular];
-  for (const prompt of preferred) {
-    if (picked.length === 6) break;
-    if (seenCategories.has(prompt.category) && !reserved.includes(prompt)) continue;
-    seenCategories.add(prompt.category);
-    picked.push(prompt.id);
-  }
-  for (const prompt of [...preferred, ...shuffled]) {
-    if (picked.length === ROUNDS_PER_DIVE) break;
-    if (!picked.includes(prompt.id)) picked.push(prompt.id);
-  }
-
-  if (picked.length < ROUNDS_PER_DIVE) {
-    const recentSets = db().prepare(
-      "SELECT prompt_ids FROM daily_sets WHERE day < ? ORDER BY day DESC LIMIT 60",
-    ).all(day) as { prompt_ids: string }[];
-    const lastUsed = new Map<string, number>();
-    recentSets.forEach((set, index) => {
-      for (const id of JSON.parse(set.prompt_ids) as string[]) {
-        if (!lastUsed.has(id)) lastUsed.set(id, index);
-      }
-    });
-    const older = seededShuffle(DAILY_PROMPTS.filter((prompt) => recentIds.has(prompt.id)), rand)
-      .sort((a, b) => (lastUsed.get(b.id) ?? 60) - (lastUsed.get(a.id) ?? 60));
-    picked.push(...older.slice(0, ROUNDS_PER_DIVE - picked.length).map((prompt) => prompt.id));
-  }
-
-  const order = seededShuffle(picked, rand);
-  const inserted = db()
+  const order = scheduledPromptIds(day, DAILY_PROMPTS);
+  const inserted = await db()
     .prepare("INSERT OR IGNORE INTO daily_sets (day, prompt_ids, created_at) VALUES (?, ?, ?)")
     .run(day, JSON.stringify(order), Date.now());
   return inserted.changes > 0 ? order : dailyPromptIds(day);
 }
 
-export function practicePromptIds(): string[] {
-  const today = new Set(dailyPromptIds(todayKey()));
-  const shuffled = seededShuffle(PROMPTS.filter((prompt) => !today.has(prompt.id)), Math.random);
+export async function practicePromptIds(): Promise<string[]> {
+  const today = new Set(await dailyPromptIds(todayKey()));
+  const shuffled = seededShuffle(DAILY_PROMPTS.filter((prompt) => !today.has(prompt.id)), Math.random);
   return shuffled.slice(0, ROUNDS_PER_DIVE).map((p) => p.id);
 }
 
@@ -172,24 +115,25 @@ function promptView(index: number, promptId: string, servedAt: number): PromptVi
     total: ROUNDS_PER_DIVE,
     category: prompt.category,
     text: prompt.text,
+    boundary: prompt.boundary,
     secondsLeft,
     remainingMs: Math.max(0, ROUND_MS - elapsed),
     startsInMs: Math.max(0, servedAt - Date.now()),
   };
 }
 
-function runById(runId: string): RunRow | undefined {
-  return db().prepare("SELECT * FROM runs WHERE id = ?").get(runId) as RunRow | undefined;
+async function runById(runId: string): Promise<RunRow | undefined> {
+  return await db().prepare("SELECT * FROM runs WHERE id = ?").get(runId) as RunRow | undefined;
 }
 
-function findDailyRun(userId: string, day: string): RunRow | undefined {
-  return db()
+async function findDailyRun(userId: string, day: string): Promise<RunRow | undefined> {
+  return await db()
     .prepare("SELECT * FROM runs WHERE user_id = ? AND mode = 'daily' AND day = ?")
     .get(userId, day) as RunRow | undefined;
 }
 
-function findActiveUnlimited(userId: string): RunRow | undefined {
-  return db()
+async function findActiveUnlimited(userId: string): Promise<RunRow | undefined> {
+  return await db()
     .prepare(
       `SELECT * FROM runs WHERE user_id = ? AND mode = 'unlimited' AND status = 'playing'
        ORDER BY started_at DESC LIMIT 1`,
@@ -197,20 +141,22 @@ function findActiveUnlimited(userId: string): RunRow | undefined {
     .get(userId) as RunRow | undefined;
 }
 
-export function getPlayState(userId: string | null, mode: Mode): PlayState {
+export async function getPlayState(userId: string | null, mode: Mode): Promise<PlayState> {
+  return db().transaction(async () => {
+    const day = mode === "daily" ? todayKey() : null;
+    const run = userId ? await (day ? findDailyRun(userId, day) : findActiveUnlimited(userId)) : undefined;
+    if (run) await db().lockRun(run.id);
+    return getPlayStateLocked(userId, mode);
+  });
+}
+
+async function getPlayStateLocked(userId: string | null, mode: Mode): Promise<PlayState> {
   const day = mode === "daily" ? todayKey() : null;
-  let run = userId ? (day ? findDailyRun(userId, day) : findActiveUnlimited(userId)) : undefined;
-  if (run?.mode === "daily" && run.status === "playing") {
-    const ids = JSON.parse(run.prompt_ids) as string[];
-    if (!isCurrentDailySet(ids)) {
-      // Do not leave a player trapped in a run from the retired prompt pool.
-      db().prepare("DELETE FROM runs WHERE id = ?").run(run.id);
-      run = undefined;
-    }
-  }
+  // Existing runs retain their published questions, even after a bank update.
+  const run = userId ? await (day ? findDailyRun(userId, day) : findActiveUnlimited(userId)) : undefined;
 
   if (!run || !userId) {
-    const best = db()
+    const best = await db()
       .prepare("SELECT MAX(score) AS best FROM runs WHERE user_id = ? AND mode = ? AND status = 'finished'")
       .get(userId, mode) as { best: number | null };
     return {
@@ -228,14 +174,15 @@ export function getPlayState(userId: string | null, mode: Mode): PlayState {
       mode,
       day,
       diveNumber: day ? diveNumber(day) : null,
-      summary: buildSummary(userId, run),
+      summary: await buildSummary(userId, run),
     };
   }
 
   const ids = JSON.parse(run.prompt_ids) as string[];
+  const results = (await answerRows(run.id)).map((a) => toRoundResult(a));
   const servedAt = run.served_at ?? Date.now() + ROUND_ENTRANCE_MS;
   if (run.served_at === null) {
-    db().prepare("UPDATE runs SET served_at = ? WHERE id = ?").run(servedAt, run.id);
+    await db().prepare("UPDATE runs SET served_at = ? WHERE id = ? AND served_at IS NULL").run(servedAt, run.id);
   }
 
   return {
@@ -246,28 +193,28 @@ export function getPlayState(userId: string | null, mode: Mode): PlayState {
     runId: run.id,
     prompt: promptView(run.idx, ids[run.idx]!, servedAt),
     score: run.score,
-    results: answerRows(run.id).map((a) => toRoundResult(a)),
+    results,
   };
 }
 
-export function startRun(userId: string, mode: Mode): PlayState {
+export async function startRun(userId: string, mode: Mode): Promise<PlayState> {
   const day = mode === "daily" ? todayKey() : null;
-  const existing = day ? findDailyRun(userId, day) : findActiveUnlimited(userId);
+  const existing = await (day ? findDailyRun(userId, day) : findActiveUnlimited(userId));
   if (existing) return getPlayState(userId, mode);
 
-  const ids = day ? dailyPromptIds(day) : practicePromptIds();
+  const ids = await (day ? dailyPromptIds(day) : practicePromptIds());
   const id = newId(16);
   const now = Date.now();
   try {
-    db()
+    await db()
       .prepare(
         `INSERT INTO runs (id, user_id, mode, day, prompt_ids, idx, score, status, served_at, started_at, total_ms)
-         VALUES (?, ?, ?, ?, ?, 0, 0, 'playing', ?, ?, 0)`,
+         VALUES (?, ?, ?, ?, ?, 0, 0, 'playing', NULL, ?, 0)`,
       )
-      .run(id, userId, mode, day, JSON.stringify(ids), now + ROUND_ENTRANCE_MS, now);
+      .run(id, userId, mode, day, JSON.stringify(ids), now);
   } catch (error) {
     // A concurrent request may have created the run first (daily has a unique index).
-    const raced = day ? findDailyRun(userId, day) : findActiveUnlimited(userId);
+    const raced = await (day ? findDailyRun(userId, day) : findActiveUnlimited(userId));
     if (raced) return getPlayState(userId, mode);
     throw error;
   }
@@ -275,8 +222,8 @@ export function startRun(userId: string, mode: Mode): PlayState {
   return getPlayState(userId, mode);
 }
 
-function answerRows(runId: string): AnswerRow[] {
-  return db()
+async function answerRows(runId: string): Promise<AnswerRow[]> {
+  return await db()
     .prepare("SELECT * FROM answers WHERE run_id = ? ORDER BY idx ASC")
     .all(runId) as AnswerRow[];
 }
@@ -296,8 +243,8 @@ function toRoundResult(row: AnswerRow, revealReference = false): RoundResult {
   };
 }
 
-export function computeStreak(userId: string, today = todayKey()): number {
-  const rows = db()
+export async function computeStreak(userId: string, today = todayKey()): Promise<number> {
+  const rows = await db()
     .prepare(
       "SELECT DISTINCT day FROM runs WHERE user_id = ? AND mode = 'daily' AND status = 'finished' AND day IS NOT NULL",
     )
@@ -312,15 +259,15 @@ export function computeStreak(userId: string, today = todayKey()): number {
   return streak;
 }
 
-export function buildSummary(userId: string, run: RunRow): DiveSummary {
-  const rounds = answerRows(run.id).map((row) => toRoundResult(row, true));
+export async function buildSummary(userId: string, run: RunRow): Promise<DiveSummary> {
+  const rounds = (await answerRows(run.id)).map((row) => toRoundResult(row, true));
   let rank: number | null = null;
   let totalPlayers: number | null = null;
-  const account = db().prepare("SELECT is_guest FROM users WHERE id = ?").get(userId) as { is_guest: number } | undefined;
+  const account = await db().prepare("SELECT is_guest FROM users WHERE id = ?").get(userId) as { is_guest: number } | undefined;
   const isGuest = account?.is_guest === 1;
 
   if (run.mode === "daily" && run.day && !isGuest) {
-    const ahead = db()
+    const ahead = await db()
       .prepare(
         `SELECT COUNT(*) AS c FROM runs
          WHERE mode = 'daily' AND day = ? AND status = 'finished'
@@ -328,7 +275,7 @@ export function buildSummary(userId: string, run: RunRow): DiveSummary {
            AND (score > ? OR (score = ? AND total_ms < ?))`,
       )
        .get(run.day, run.score, run.score, run.total_ms) as { c: number };
-    const total = db()
+    const total = await db()
       .prepare("SELECT COUNT(*) AS c FROM runs WHERE mode = 'daily' AND day = ? AND status = 'finished' AND user_id IN (SELECT id FROM users WHERE is_guest = 0)")
       .get(run.day) as { c: number };
     rank = ahead.c + 1;
@@ -336,10 +283,10 @@ export function buildSummary(userId: string, run: RunRow): DiveSummary {
   }
 
   const comparison = run.mode === "daily" && run.day && run.status === "finished"
-    ? compareDailyScore(run.day, run.id, run.score)
+    ? await compareDailyScore(run.day, run.id, run.score)
     : undefined;
 
-  const stats = db()
+  const stats = await db()
     .prepare(
       `SELECT MAX(score) AS best, AVG(score) AS avg FROM runs
        WHERE user_id = ? AND mode = 'daily' AND status = 'finished'`,
@@ -356,14 +303,14 @@ export function buildSummary(userId: string, run: RunRow): DiveSummary {
     rank,
     totalPlayers,
     comparison,
-    streak: computeStreak(userId),
+    streak: await computeStreak(userId),
     bestScore: stats.best,
     avgScore: stats.avg === null ? null : Math.round(stats.avg * 10) / 10,
   };
 }
 
-function compareDailyScore(day: string, runId: string, ownScore: number) {
-  const scores = db().prepare(
+async function compareDailyScore(day: string, runId: string, ownScore: number) {
+  const scores = await db().prepare(
     `SELECT score, COUNT(*) AS count FROM runs
      WHERE mode = 'daily' AND day = ? AND status = 'finished' AND id != ?
      GROUP BY score`,
@@ -390,13 +337,13 @@ export type SubmitOutcome = {
 
 export type AnswerReportOutcome = { created: boolean };
 
-export function reportMissingAnswer(
+export async function reportMissingAnswer(
   userId: string,
   runId: string,
   index: number,
   rawAnswer: string,
-): AnswerReportOutcome {
-  const run = runById(runId);
+): Promise<AnswerReportOutcome> {
+  const run = await runById(runId);
   if (!run || run.user_id !== userId) throw new Error("That dive was not found.");
   const answer = rawAnswer.trim().slice(0, 200);
   if (!answer) throw new Error("Enter the answer you want reviewed.");
@@ -412,7 +359,7 @@ export function reportMissingAnswer(
   }
   const normalized = normalizeAnswer(answer);
   if (!normalized) throw new Error("Enter a readable answer.");
-  const result = db().prepare(
+  const result = await db().prepare(
     `INSERT OR IGNORE INTO answer_reports
       (user_id, run_id, round_index, prompt_id, raw_answer, normalized_answer, created_at)
      VALUES (?, ?, ?, ?, ?, ?, ?)`,
@@ -420,18 +367,25 @@ export function reportMissingAnswer(
   return { created: result.changes > 0 };
 }
 
-export function submitAnswer(userId: string, runId: string, raw: string, index?: number): SubmitOutcome | { rejected: true; error: string; suggestion?: string } {
-  const run = runById(runId);
+export async function submitAnswer(userId: string, runId: string, raw: string, index?: number) {
+  return db().transaction(async () => {
+    await db().lockRun(runId);
+    return submitAnswerLocked(userId, runId, raw, index);
+  });
+}
+
+async function submitAnswerLocked(userId: string, runId: string, raw: string, index?: number): Promise<SubmitOutcome | { rejected: true; error: string; suggestion?: string }> {
+  const run = await runById(runId);
   if (!run) throw new Error("Dive not found.");
   if (run.user_id !== userId) throw new Error("That dive belongs to someone else.");
   // A lost response can be retried without answering the following prompt.
   if (index !== undefined && index < run.idx) {
-    const saved = answerRows(run.id).find((row) => row.idx === index);
+    const saved = (await answerRows(run.id)).find((row) => row.idx === index);
     if (!saved) throw new Error("Round not found.");
     const finished = run.status === "finished";
     return {
-      result: toRoundResult(saved, finished), score: run.score, finished,
-      summary: finished ? buildSummary(userId, run) : undefined,
+      result: toRoundResult(saved), score: run.score, finished,
+      summary: finished ? await buildSummary(userId, run) : undefined,
     };
   }
   if (index !== undefined && index !== run.idx) throw new Error("That prompt is not active.");
@@ -456,7 +410,7 @@ export function submitAnswer(userId: string, runId: string, raw: string, index?:
   if (!timedOut && !scored.matched && cleaned) {
     const normalized = normalizeAnswer(cleaned);
     if (normalized) {
-      db()
+      await db()
         .prepare(
           `INSERT INTO unknown_answers (prompt_id, raw_answer, normalized_answer, first_seen_at, last_seen_at)
            VALUES (?, ?, ?, ?, ?)
@@ -473,7 +427,7 @@ export function submitAnswer(userId: string, runId: string, raw: string, index?:
     timedOut = true;
   }
 
-  const inserted = db()
+  const inserted = await db()
     .prepare(
       `INSERT OR IGNORE INTO answers
        (run_id, idx, prompt_id, answer, tier, points, elapsed_ms, timed_out, matched)
@@ -498,7 +452,7 @@ export function submitAnswer(userId: string, runId: string, raw: string, index?:
   const totalMs = run.total_ms + Math.min(elapsed, ROUND_MS + GRACE_MS);
   const newScore = run.score + scored.points;
 
-  db()
+  await db()
     .prepare(
       `UPDATE runs SET idx = ?, score = ?, total_ms = ?, status = ?, served_at = ?, finished_at = ?
        WHERE id = ?`,
@@ -528,17 +482,17 @@ export function submitAnswer(userId: string, runId: string, raw: string, index?:
     matched: scored.matched,
   };
 
-  const updated = runById(run.id)!;
+  const updated = (await runById(run.id))!;
   return {
     result,
     score: newScore,
     finished,
-    summary: finished ? buildSummary(userId, updated) : undefined,
+    summary: finished ? await buildSummary(userId, updated) : undefined,
   };
 }
 
-export function getRunSummary(userId: string, runId: string): DiveSummary | null {
-  const run = runById(runId);
-  if (!run || run.user_id !== userId) return null;
+export async function getRunSummary(userId: string, runId: string): Promise<DiveSummary | null> {
+  const run = await runById(runId);
+  if (!run || run.user_id !== userId || run.status !== "finished") return null;
   return buildSummary(userId, run);
 }

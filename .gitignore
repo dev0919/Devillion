@@ -16,3 +16,5 @@
 # devillion
 data/
 .vercel
+.env*
+!.env.example

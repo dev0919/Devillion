@@ -221,3 +221,39 @@ security-standards|ISO 27001;NIST CSF;SOC2;PCI DSS;CIS Controls;ISO27002;NIST 80
 private-dns|Google DNS;Cloudflare;Quad9;OpenDNS;AdGuard DNS;NextDNS;CleanBrowsing;Control D;Mullvad DNS;DNS0.eu;Yandex DNS;OpenNIC;Alternate DNS|DHCP
 secure-backup|Time Machine;Restic;Borg;Duplicati;Duplicacy;Kopia;Arq;Backblaze;UrBackup;Veeam;Proxmox Backup Server;rclone crypt;Amanda;Déjà Dup|git public repo
 authenticator-spec|JWT;X.509;SAML assertion;Kerberos ticket;TOTP code;SSH public key;WebAuthn;PASETO;Macaroon;personal access token;access token;OAuth bearer token;refresh token;client certificate|email address
+@
+everyday-browsers-2026-12-v1|chrome=Google Chrome;firefox=Mozilla Firefox;IE=Internet Explorer;Zen=Zen Browser;Lynx;w3m|Google;Microsoft;Blink;WebKit;YouTube
+everyday-search-2026-12-v1|google=Google Search;bing=Bing;Ask Jeeves=Ask.com;DuckDuckGo;Kagi|Chrome;Firefox;Instagram
+everyday-messaging-2026-12-v1|whats app=WhatsApp;Messenger=Facebook Messenger;Teams=Microsoft Teams;BBM=BlackBerry Messenger;SimpleX=SimpleX Chat|SMS;XMPP;SMTP
+everyday-video-calls-2026-12-v1|Meet=Google Meet;Zoom;Webex=Cisco Webex;Jitsi=Jitsi Meet;LINE|YouTube;Netflix;Google
+everyday-social-2026-12-v1|twitter=X;Google Plus=Google+;RedNote=Xiaohongshu;Orkut;Friendica|AWS;Nostr;Bluetooth
+everyday-video-publishing-2026-12-v1|YouTube;TikTok;Vine;PeerTube;Flickr|Netflix;Disney Plus;Final Cut Pro
+everyday-music-2026-12-v1|Spotify;Saavn=JioSaavn;SomaFM;Rdio;YouTube|VLC;Audacity;AirPods
+everyday-email-2026-12-v1|Gmail;hotmail=Outlook.com;ProtonMail=Proton Mail;Tutanota=Tuta;Posteo|Thunderbird;Apple;Google
+everyday-cloud-files-2026-12-v1|Google Drive;OneDrive=OneDrive;S3=Amazon S3;SwissTransfer;Wasabi|USB;Dropbox Paper;FTP
+everyday-notes-2026-12-v1|Notion;OneNote=Microsoft OneNote;Notepad=Windows Notepad;Org-mode=Org mode;SilverBullet|paper;SSD;Spotify
+everyday-photo-editing-2026-12-v1|Photoshop=Adobe Photoshop;GIMP;MS Paint=Microsoft Paint;RawTherapee;PhotoDemon|Canon;Light;Adobe
+everyday-video-editing-2026-12-v1|Premiere=Adobe Premiere Pro;FCP=Final Cut Pro;Resolve=DaVinci Resolve;Kdenlive;Pitivi|VLC;Netflix;Adobe
+everyday-design-2026-12-v1|Figma;Illustrator=Adobe Illustrator;MS Paint=Microsoft Paint;Inkscape;sK1|Adobe;Spotify;CSS
+everyday-tasks-2026-12-v1|Jira;Asana;Monday=Monday.com;Todoist;Taskwarrior;Plane|Monday morning;Microsoft;Google Calendar
+everyday-code-editors-2026-12-v1|VSCode=Visual Studio Code;VS Code=Visual Studio Code;IntelliJ=IntelliJ IDEA;Notepad=Windows Notepad;Helix|Microsoft;Visual;Code;ChatGPT;VS
+everyday-languages-2026-12-v1|JS=JavaScript;Golang=Go;C Sharp=C#;C++;Python;Odin|HTML;CSS;React;C+
+everyday-databases-2026-12-v1|Postgres=PostgreSQL;MSSQL=Microsoft SQL Server;Redis;DynamoDB=Amazon DynamoDB;Valkey|SQL;Oracle;Microsoft
+everyday-website-hosting-2026-12-v1|AWS=Amazon Web Services;GCP=Google Cloud;Azure=Microsoft Azure;Neocities;DigitalOcean|Google Chrome;NGINX;HTML
+everyday-learn-coding-2026-12-v1|YouTube;MDN=MDN Web Docs;SQLBolt;LeetCode;Exercism|Netflix;Python;Harvard
+everyday-phone-brands-2026-12-v1|Apple;Samsung;Mi=Xiaomi;RIM=BlackBerry;Unihertz;Micromax|iPhone;Galaxy;Pixel;MacBook;Nintendo
+everyday-computer-brands-2026-12-v1|HP;Hewlett Packard=HP;International Business Machines=IBM;Lenovo;Acorn|MacBook;ThinkPad;Surface;Intel
+everyday-headphones-2026-12-v1|Apple;boat=boAt;B&W=Bowers & Wilkins;B&O=Bang & Olufsen;Truthear|AirPods;Spotify;Canon
+everyday-cameras-2026-12-v1|Fuji=Fujifilm;Canon;RED=RED Digital Cinema;Blackmagic=Blackmagic Design;Voigtländer=Voigtlander|iPhone;Apple;Nintendo
+everyday-consoles-2026-12-v1|PS5=PlayStation 5;Switch=Nintendo Switch;Super Nintendo=SNES;Nintendo Entertainment System=NES;GameCube;Xbox;Playdate|Nintendo;Sony;Atari;Sega;Switchboard
+everyday-operating-systems-2026-12-v1|Windows=Microsoft Windows;Mac OS X=macOS;Android;RHEL=Red Hat Enterprise Linux;OS/2;NixOS|Chrome;Microsoft;Linux Foundation
+everyday-game-makers-2026-12-v1|Nintendo;EA=Electronic Arts;Rockstar=Rockstar Games;Valve;Team Cherry;Finji|Mario;PS5;Minecraft
+everyday-shopping-2026-12-v1|Amazon;Flipkart;Myntra;Reverb;Allegro;Discogs|Steam;App Store;Google Play
+everyday-payments-2026-12-v1|GPay=Google Pay;PayPal;BHIM;M-Pesa;TransferWise=Wise;dLocal|Visa;Bitcoin;Mastercard
+everyday-maps-2026-12-v1|Google Maps;Waze;OSM=OpenStreetMap;HERE Maps=HERE WeGo;BRouter;Mapy.cz=Mapy.com|Google;Booking.com;Compass
+everyday-ride-hailing-2026-12-v1|Uber;Ola;Taxify=Bolt;FREENOW=FREE NOW;BiTaksi;SafeBoda|DoorDash;Deliveroo;Moove
+everyday-ai-chat-2026-12-v1|ChatGPT;Bard=Google Gemini;Copilot=Microsoft Copilot;Mistral Le Chat=Le Chat;ELIZA;Grok|OpenAI;Anthropic;Llama;Stable Diffusion
+everyday-ai-images-2026-12-v1|ChatGPT;Dall E=DALL-E;SD=Stable Diffusion;Firefly=Adobe Firefly;ComfyUI;Janus-Pro|OpenAI;Anthropic;Claude
+everyday-passwords-2026-12-v1|OnePassword=1Password;Bitwarden;Chrome=Google Chrome;Firefox=Mozilla Firefox;gopass;Clipperz|Google;Apple;Notepad;Proton
+everyday-antivirus-2026-12-v1|Windows Defender=Microsoft Defender;Norton=Norton Antivirus;Malwarebytes;ClamAV;K7 Antivirus=K7 Total Security|NordVPN;Firefox;Windows
+everyday-vpn-2026-12-v1|NordVPN;ProtonVPN=Proton VPN;PIA=Private Internet Access;Mullvad;RiseupVPN|WireGuard;OpenVPN;Tor;Incognito

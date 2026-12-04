@@ -11,7 +11,7 @@ export async function generateMetadata({
   params: Promise<{ day: string }>;
 }): Promise<Metadata> {
   const { day } = await params;
-  const recap = dayRecap(day);
+  const recap = await dayRecap(day);
   if (!recap) return { title: "Day not found — Techillion" };
   return {
     alternates: { canonical: `/archive/${day}` },
@@ -24,11 +24,11 @@ export async function generateMetadata({
 
 export default async function DayPage({ params }: { params: Promise<{ day: string }> }) {
   const { day } = await params;
-  const recap = dayRecap(day);
+  const recap = await dayRecap(day);
   if (!recap) notFound();
 
   const viewer = await getCurrentUser();
-  const board = dayBoard(day, viewer?.id ?? null);
+  const board = await dayBoard(day, viewer?.id ?? null);
 
   return (
     <div className="mx-auto max-w-3xl">

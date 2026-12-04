@@ -16,6 +16,6 @@ export async function GET(request: Request) {
     day,
     diveNumber: diveNumber(day),
     scope,
-    entries: leaderboard(day, scope, user?.id ?? null),
+    entries: await leaderboard(day, scope, user?.id ?? null),
   });
 }

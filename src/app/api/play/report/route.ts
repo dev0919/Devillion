@@ -13,7 +13,7 @@ export async function POST(request: Request) {
   const limit = rateLimit(`play-report:${user.id}`, 20, MINUTE);
   if (!limit.ok) return tooManyRequests(limit.retryAfterSeconds);
   try {
-    return json(reportMissingAnswer(user.id, body.runId, body.index!, body.answer));
+    return json(await reportMissingAnswer(user.id, body.runId, body.index!, body.answer));
   } catch (error) {
     return fail(errorMessage(error));
   }

@@ -1,7 +1,26 @@
 # Techillion question audit
 
-Updated 2026-12-03. This is an editorial map of the current 214-prompt bank,
-not a claim that every prompt is ready for the daily rotation.
+Updated 2026-12-04. The shipped content model now contains 35 broad Daily questions,
+214 legacy pack-only questions, and preserved historical versions.
+
+## December broad-question release
+
+- Daily questions cover everyday apps, devices, games, shopping, payments, maps, AI, and security.
+- Each has 33–62 accepted entities, averaging 46: 1,625 eligibility edges and 1,538 shared entities.
+- Canonical identities and explicit aliases are shared; eligibility and six editorial rarity tiers
+  remain question-specific. The versioned snapshot is `2026-12-v1`.
+- Exact identity matches score directly. Typos and curated company/product clarifications require
+  confirmation on the original clock. Ambiguous aliases and known ineligible entities do not score.
+- `/questions` lists every active question, category, boundary, accepted count, and Daily eligibility.
+- Five-day deterministic cycles use all 35 questions, with distinct clusters and at least four
+  categories per dive. Repeats are possible at cycle boundaries; this is five days of content,
+  not the prior specialist bank's nominal month of content.
+- Validation: 2,337 independent acceptance probes, 337 rejection probes, all canonical/alias
+  matches, correction-confirmation regressions, and a year of deterministic schedule checks.
+- Published rarity remains an editorial estimate. This is a curated entity/eligibility registry,
+  not an embedding search or a claim of exhaustive coverage for every possible valid answer.
+
+The following audit records why the earlier specialist pool was replaced.
 
 ## What Krillion's public model tells us
 
@@ -21,7 +40,7 @@ question text in server-rendered HTML, so this comparison uses the published
 format and curation rules rather than pretending to have a complete Krillion
 prompt dump.
 
-## Current Techillion buckets
+## Previous Techillion buckets (December 3)
 
 | Bucket | Prompts | Share | Role | Editorial read |
 | --- | ---: | ---: | --- | --- |
@@ -32,14 +51,14 @@ prompt dump.
 | Startups | 36 | 17% | Tech history, companies, founders, and business software | Good narrative potential; founder and billionaire prompts need date/source snapshots. |
 | Security | 33 | 15% | Sign-in, encryption, web security, and privacy | Important but easy to make dry or overly specialist. Keep a few approachable prompts. |
 
-The live bank is currently **214 active prompts** across these six product
-buckets. **118 prompts are daily eligible** (roughly 16 seven-round dives);
+The previous bank had **214 active prompts** across these six product
+buckets. **118 prompts were daily eligible** (roughly 16 seven-round dives);
 the remaining 96 are pack-only because they are taxonomy-heavy, specialist,
 hard-round, or date-sensitive. The complete live inventory is available at
 [/questions](/questions), including each prompt's category, status, difficulty,
 and exclusion reason.
 
-The current bank is broad by subject, but not yet broad in *question shape*.
+That bank was broad by subject, but not yet broad in *question shape*.
 Most prompts still use “Name a [technical class]”. Krillion's transferable
 pattern is a broad, legible category with many defensible answers, followed by
 editorial ranking and a satisfying deep answer.

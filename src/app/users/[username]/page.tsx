@@ -26,13 +26,13 @@ export default async function ProfilePage({
 }) {
   const { username } = await params;
   const handle = decodeURIComponent(username);
-  const row = findUserByName(handle);
+  const row = await findUserByName(handle);
   if (!row) notFound();
 
   const viewer = await getCurrentUser();
-  const stats = profileStats(row.id, row.username, row.created_at);
+  const stats = await profileStats(row.id, row.username, row.created_at);
   const isMe = viewer?.id === row.id;
-  const viewerFollowing = viewer && !isMe ? isFollowing(viewer.id, row.id) : false;
+  const viewerFollowing = viewer && !isMe ? await isFollowing(viewer.id, row.id) : false;
 
   const joined = new Date(stats.createdAt).toLocaleDateString("en-US", {
     month: "short",

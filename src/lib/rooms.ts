@@ -27,88 +27,88 @@ type RoomRow = {
 const CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const MAX_PLAYERS = 8;
 
-function makeCode(): string {
+async function makeCode(): Promise<string> {
   for (let attempt = 0; attempt < 20; attempt++) {
     let code = "";
     const bytes = crypto.getRandomValues(new Uint8Array(5));
     for (const b of bytes) code += CODE_ALPHABET[b % CODE_ALPHABET.length];
-    const exists = db().prepare("SELECT 1 FROM rooms WHERE code = ?").get(code);
+    const exists = await db().prepare("SELECT 1 FROM rooms WHERE code = ?").get(code);
     if (!exists) return code;
   }
   throw new Error("Could not allocate a room code. Try again.");
 }
 
-function roomByCode(code: string): RoomRow | undefined {
-  return db().prepare("SELECT * FROM rooms WHERE code = ?").get(code.toUpperCase()) as
+async function roomByCode(code: string): Promise<RoomRow | undefined> {
+  return await db().prepare("SELECT * FROM rooms WHERE code = ?").get(code.toUpperCase()) as
     | RoomRow
     | undefined;
 }
 
-export function createRoom(userId: string): string {
-  const code = makeCode();
-  const ids = practicePromptIds();
-  db()
+export async function createRoom(userId: string): Promise<string> {
+  const code = await makeCode();
+  const ids = await practicePromptIds();
+  await db()
     .prepare(
       `INSERT INTO rooms (code, host_id, status, round, prompt_ids, round_started_at, advance_at, created_at)
        VALUES (?, ?, 'lobby', 0, ?, NULL, NULL, ?)`,
     )
     .run(code, userId, JSON.stringify(ids), Date.now());
-  db()
+  await db()
     .prepare("INSERT INTO room_players (code, user_id, joined_at, score) VALUES (?, ?, ?, 0)")
     .run(code, userId, Date.now());
   return code;
 }
 
-export function joinRoom(code: string, userId: string): void {
-  const room = roomByCode(code);
+export async function joinRoom(code: string, userId: string): Promise<void> {
+  const room = await roomByCode(code);
   if (!room) throw new Error("Room not found.");
-  const count = db()
+  const count = await db()
     .prepare("SELECT COUNT(*) AS c FROM room_players WHERE code = ?")
     .get(room.code) as { c: number };
-  const already = db()
+  const already = await db()
     .prepare("SELECT 1 FROM room_players WHERE code = ? AND user_id = ?")
     .get(room.code, userId);
   if (!already && count.c >= MAX_PLAYERS) throw new Error("This room is full (8 players).");
   if (!already && room.status !== "lobby") throw new Error("This dive already started.");
-  db()
+  await db()
     .prepare("INSERT OR IGNORE INTO room_players (code, user_id, joined_at, score) VALUES (?, ?, ?, 0)")
     .run(room.code, userId, Date.now());
 }
 
-export function leaveRoom(code: string, userId: string): void {
-  const room = roomByCode(code);
+export async function leaveRoom(code: string, userId: string): Promise<void> {
+  const room = await roomByCode(code);
   if (!room) return;
-  const removed = db().prepare("DELETE FROM room_players WHERE code = ? AND user_id = ?").run(room.code, userId);
+  const removed = await db().prepare("DELETE FROM room_players WHERE code = ? AND user_id = ?").run(room.code, userId);
   if (!removed.changes) return;
 
-  db().prepare("DELETE FROM room_answers WHERE code = ? AND user_id = ?").run(room.code, userId);
-  const remaining = db()
+  await db().prepare("DELETE FROM room_answers WHERE code = ? AND user_id = ?").run(room.code, userId);
+  const remaining = await db()
     .prepare("SELECT user_id FROM room_players WHERE code = ? ORDER BY joined_at ASC")
     .all(room.code) as { user_id: string }[];
   if (remaining.length === 0) {
-    db().prepare("DELETE FROM rooms WHERE code = ?").run(room.code);
+    await db().prepare("DELETE FROM rooms WHERE code = ?").run(room.code);
   } else {
     if (room.host_id === userId) {
-      db().prepare("UPDATE rooms SET host_id = ? WHERE code = ?").run(remaining[0]!.user_id, room.code);
+      await db().prepare("UPDATE rooms SET host_id = ? WHERE code = ?").run(remaining[0]!.user_id, room.code);
     }
-    if (room.status === "playing" && allAnswered(room.code, room.round, remaining.length)) {
-      db().prepare("UPDATE rooms SET advance_at = ? WHERE code = ? AND advance_at IS NULL").run(Date.now() + 2_500, room.code);
+    if (room.status === "playing" && await allAnswered(room.code, room.round, remaining.length)) {
+      await db().prepare("UPDATE rooms SET advance_at = ? WHERE code = ? AND advance_at IS NULL").run(Date.now() + 2_500, room.code);
     }
   }
 }
 
-export function startRoom(code: string, userId: string): void {
-  const room = roomByCode(code);
+export async function startRoom(code: string, userId: string): Promise<void> {
+  const room = await roomByCode(code);
   if (!room) throw new Error("Room not found.");
   if (room.host_id !== userId) throw new Error("Only the host can start the dive.");
   if (room.status !== "lobby") throw new Error("This dive already started.");
-  db()
+  await db()
     .prepare("UPDATE rooms SET status = 'playing', round = 0, round_started_at = ?, advance_at = NULL WHERE code = ?")
     .run(Date.now(), room.code);
 }
 
-function allAnswered(code: string, round: number, players: number): boolean {
-  const answered = db()
+async function allAnswered(code: string, round: number, players: number): Promise<boolean> {
+  const answered = await db()
     .prepare(`SELECT COUNT(*) AS c FROM room_answers a JOIN room_players p
       ON p.code = a.code AND p.user_id = a.user_id WHERE a.code = ? AND a.round = ?`)
     .get(code, round) as { c: number };
@@ -116,9 +116,9 @@ function allAnswered(code: string, round: number, players: number): boolean {
 }
 
 /** Advance expired rounds. Safe to call from any poll; it is idempotent. */
-function advance(code: string): void {
+async function advance(code: string): Promise<void> {
   for (let guard = 0; guard < ROUNDS_PER_DIVE + 2; guard++) {
-    const room = roomByCode(code);
+    const room = await roomByCode(code);
     if (!room || room.status !== "playing" || room.round_started_at === null) return;
 
     const elapsed = Date.now() - room.round_started_at;
@@ -129,26 +129,26 @@ function advance(code: string): void {
 
     const next = room.round + 1;
     if (next >= ROUNDS_PER_DIVE) {
-      db()
+      await db()
         .prepare(
           "UPDATE rooms SET status = 'finished', round = ?, round_started_at = NULL, advance_at = NULL WHERE code = ?",
         )
         .run(room.round, room.code);
       return;
     }
-    db()
+    await db()
       .prepare("UPDATE rooms SET round = ?, round_started_at = ?, advance_at = NULL WHERE code = ?")
       .run(next, Date.now(), room.code);
   }
 }
 
-export function submitRoomAnswer(code: string, userId: string, raw: string, round: number): { rejected: true; error: string; suggestion?: string; round: number } | void {
-  const room = roomByCode(code);
+export async function submitRoomAnswer(code: string, userId: string, raw: string, round: number): Promise<{ rejected: true; error: string; suggestion?: string; round: number } | void> {
+  const room = await roomByCode(code);
   if (!room) throw new Error("Room not found.");
   if (round <= room.round) return;
   if (round !== room.round + 1) throw new Error("That round is not active.");
   if (room.status !== "playing" || room.round_started_at === null) throw new Error("The dive is not running.");
-  const member = db()
+  const member = await db()
     .prepare("SELECT 1 FROM room_players WHERE code = ? AND user_id = ?")
     .get(room.code, userId);
   if (!member) throw new Error("You are not in this room.");
@@ -168,7 +168,7 @@ export function submitRoomAnswer(code: string, userId: string, raw: string, roun
     return { rejected: true, error: "Not in this question’s answer list. Try another — the clock is still running.", suggestion: suggestAnswer(prompt, cleaned) ?? undefined, round: room.round + 1 };
   }
 
-  const inserted = db()
+  const inserted = await db()
     .prepare(
       `INSERT OR IGNORE INTO room_answers
        (code, round, user_id, answer, tier, points, elapsed_ms)
@@ -177,26 +177,26 @@ export function submitRoomAnswer(code: string, userId: string, raw: string, roun
     .run(room.code, room.round, userId, scored.canonical, scored.tier, scored.points, elapsed);
 
   if (inserted.changes > 0 && scored.points > 0) {
-    db()
+    await db()
       .prepare("UPDATE room_players SET score = score + ? WHERE code = ? AND user_id = ?")
       .run(scored.points, room.code, userId);
   }
 
-  const players = db()
+  const players = await db()
     .prepare("SELECT COUNT(*) AS c FROM room_players WHERE code = ?")
     .get(room.code) as { c: number };
-  if (allAnswered(room.code, room.round, players.c)) {
+  if (await allAnswered(room.code, room.round, players.c)) {
     // Everyone is in: show the reveal for ~2.5s, then advance on the next poll.
-    db().prepare("UPDATE rooms SET advance_at = ? WHERE code = ? AND advance_at IS NULL").run(Date.now() + 2_500, room.code);
+    await db().prepare("UPDATE rooms SET advance_at = ? WHERE code = ? AND advance_at IS NULL").run(Date.now() + 2_500, room.code);
   }
 }
 
-export function roomState(code: string, viewerId: string | null): RoomState | null {
-  advance(code);
-  const room = roomByCode(code);
+export async function roomState(code: string, viewerId: string | null): Promise<RoomState | null> {
+  await advance(code);
+  const room = await roomByCode(code);
   if (!room) return null;
 
-  const players = db()
+  const players = await db()
     .prepare(
       `SELECT p.user_id, u.username, p.score
        FROM room_players p JOIN users u ON u.id = p.user_id
@@ -204,7 +204,7 @@ export function roomState(code: string, viewerId: string | null): RoomState | nu
     )
     .all(room.code) as { user_id: string; username: string; score: number }[];
 
-  const answeredRows = db()
+  const answeredRows = await db()
     .prepare("SELECT user_id FROM room_answers WHERE code = ? AND round = ?")
     .all(room.code, room.round) as { user_id: string }[];
   const activePlayers = new Set(players.map((player) => player.user_id));
@@ -216,7 +216,7 @@ export function roomState(code: string, viewerId: string | null): RoomState | nu
 
   let myAnswer: RoomState["myAnswer"] = null;
   if (viewerId && isMember) {
-    const row = db()
+    const row = await db()
       .prepare("SELECT answer, tier, points FROM room_answers WHERE code = ? AND round = ? AND user_id = ?")
       .get(room.code, room.round, viewerId) as
       | { answer: string; tier: number; points: number }
@@ -234,8 +234,8 @@ export function roomState(code: string, viewerId: string | null): RoomState | nu
 
   let results: RoomResultView[] | null = null;
   if (room.status === "finished" && isMember) {
-    results = players.map((p) => {
-      const rows = db()
+    results = await Promise.all(players.map(async (p) => {
+      const rows = await db()
         .prepare(
           `SELECT round, answer, tier, points FROM room_answers
            WHERE code = ? AND user_id = ? ORDER BY round ASC`,
@@ -260,7 +260,7 @@ export function roomState(code: string, viewerId: string | null): RoomState | nu
         };
       });
       return { username: p.username, score: p.score, rounds };
-    });
+    }));
     results.sort((a, b) => b.score - a.score || a.username.localeCompare(b.username));
   }
 
