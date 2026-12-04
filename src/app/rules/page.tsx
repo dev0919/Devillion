@@ -26,7 +26,7 @@ export default function RulesPage() {
             </div>
           ))}
         </dl>
-        <p className="text-muted">If the game does not recognize your guess, you can try again while the clock runs. A spelling suggestion needs your confirmation.</p>
+        <p className="text-muted">If the game does not recognize your guess, it may be missing from our curated list. Try another while the clock runs. Unrecognized guesses are logged for review; they are not automatically approved. A spelling or related-name suggestion needs your confirmation before it scores.</p>
       </section>
       <section className="space-y-3">
         <h2 className="text-xl font-semibold text-ink">When the quiz resets</h2>

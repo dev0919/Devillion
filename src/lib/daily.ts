@@ -15,6 +15,7 @@ import {
 import { DAILY_PROMPTS, getPrompt } from "./prompts";
 import { normalizeAnswer, scoreAnswer, suggestAnswer } from "./scoring";
 import { scheduledPromptIds } from "./daily-schedule";
+import { historicalBroadPrompts } from "./knowledge";
 
 type RunRow = {
   id: string;
@@ -44,12 +45,12 @@ type AnswerRow = {
 };
 
 const EPOCH_DAY = "2026-01-01";
-const CURRENT_DAILY_PROMPT_IDS = new Set(DAILY_PROMPTS.map((prompt) => prompt.id));
+const PUBLISHED_DAILY_PROMPT_IDS = new Set([...DAILY_PROMPTS, ...historicalBroadPrompts].map((prompt) => prompt.id));
 
-function isCurrentDailySet(ids: string[]): boolean {
+function isPublishedDailySet(ids: string[]): boolean {
   return ids.length === ROUNDS_PER_DIVE &&
     new Set(ids).size === ids.length &&
-    ids.every((id) => CURRENT_DAILY_PROMPT_IDS.has(id));
+    ids.every((id) => PUBLISHED_DAILY_PROMPT_IDS.has(id));
 }
 
 export function todayKey(now = new Date()): string {
@@ -88,7 +89,8 @@ export async function dailyPromptIds(day: string): Promise<string[]> {
     .get(day) as { prompt_ids: string } | undefined;
   if (existing) {
     const ids = JSON.parse(existing.prompt_ids) as string[];
-    if (isCurrentDailySet(ids) || day < todayKey()) return ids;
+    // A content release must not give players different banks on the same day.
+    if (isPublishedDailySet(ids) || day < todayKey()) return ids;
     // Rebuild sets cached before the concrete-only daily pool was introduced.
     await db().prepare("DELETE FROM daily_sets WHERE day = ? AND prompt_ids = ?").run(day, existing.prompt_ids);
   }

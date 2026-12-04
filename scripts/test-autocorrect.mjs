@@ -162,6 +162,11 @@ try {
   const migrated = await db().prepare("SELECT is_guest FROM users ORDER BY username").all();
   assert.deepEqual(migrated.map((row) => row.is_guest), [0, 1]);
   const { dailyPromptIds } = load(path.resolve("src/lib/daily.ts"));
+  const { historicalBroadPrompts } = load(path.resolve("src/lib/knowledge/index.ts"));
+  const today = new Date().toISOString().slice(0, 10);
+  const publishedIds = historicalBroadPrompts.filter((prompt) => prompt.id.endsWith("-v1")).slice(0, 7).map((prompt) => prompt.id);
+  await db().prepare("INSERT INTO daily_sets (day, prompt_ids, created_at) VALUES (?, ?, ?)").run(today, JSON.stringify(publishedIds), Date.now());
+  assert.equal(JSON.stringify(await dailyPromptIds(today)), JSON.stringify(publishedIds), "a content release must preserve today's published bank for every player");
   const { dayRecap } = load(path.resolve("src/lib/share.ts"));
   const firstMonth = new Set();
   for (let date = 1; date <= 20; date += 1) {

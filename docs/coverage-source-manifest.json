@@ -1,0 +1,3733 @@
+{
+  "version": "2026-12-v3",
+  "reviewDate": "2026-12-05",
+  "note": "Retrieval is separate from editorial eligibility. Null means no direct-fetch record; errors are not evidence. Search-index review may supplement a failed/missing fetch. Full response bodies remain in the local research cache; hashes allow later comparison, not reconstruction.",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/List_of_web_browsers",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:03:37.185874+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/List_of_web_browsers",
+        "responseSha256": "88a254983f8ce2bb20ff1824032ed24f6b9179b9e9f1a60e743825ff6243727c",
+        "error": null,
+        "extractedTextSha256": "d5d698cf89644460b45a285f636c465e7b8ec1ae7ace65adfebec117d3749321"
+      },
+      "decisions": [
+        {
+          "question": "browsers",
+          "tier": 2,
+          "entries": [
+            "Opera Mini",
+            "Opera Mobile",
+            "Puffin Browser=Puffin",
+            "Dolphin Browser=Dolphin"
+          ],
+          "basis": "Mobile browsers and Java-platform sections identify released browser applications."
+        },
+        {
+          "question": "browsers",
+          "tier": 3,
+          "entries": [
+            "QQ Browser",
+            "Coc Coc=Cốc Cốc",
+            "Naver Whale=Whale",
+            "JioPages",
+            "Avast Secure Browser",
+            "UC Browser"
+          ],
+          "basis": "Graphical and mobile browser sections identify these regional/consumer applications."
+        },
+        {
+          "question": "browsers",
+          "tier": 4,
+          "entries": [
+            "Camino",
+            "GNU IceCat=IceCat",
+            "Comodo Dragon",
+            "Comodo IceDragon",
+            "SRWare Iron=Iron",
+            "Sleipnir",
+            "Lunascape",
+            "Torch",
+            "Ungoogled Chromium",
+            "Otter Browser",
+            "Baidu Browser",
+            "360 Secure Browser",
+            "SlimBrowser"
+          ],
+          "basis": "Named released browsers in Gecko, Trident, WebKit and Blink sections; engines themselves excluded."
+        },
+        {
+          "question": "browsers",
+          "tier": 5,
+          "entries": [
+            "Galeon",
+            "Arora",
+            "Dooble",
+            "Rockmelt",
+            "HotJava",
+            "NetFront",
+            "Amaya",
+            "Arachne",
+            "IBrowse",
+            "AWeb",
+            "WebPositive",
+            "Links",
+            "ELinks",
+            "EWW",
+            "Line Mode Browser",
+            "AOL Explorer",
+            "MSN Explorer",
+            "NetCaptor",
+            "Classilla",
+            "TenFourFox"
+          ],
+          "basis": "Historical graphical, specialist and text-browser sections; past browsers explicitly qualify."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Beaker_(web_browser)",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:16:53.063738+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/Beaker_(web_browser)",
+        "responseSha256": "8c2377ece234cc8c075da5d20f42130a5cc97a6bb8e31f1f2a74a9c0fec923a1",
+        "error": null,
+        "extractedTextSha256": "bd962a6426640203d03ba2c3997b0f8081c5a3ec2fb4418a3e09fad8e40d91f1"
+      },
+      "decisions": [
+        {
+          "question": "browsers",
+          "tier": 4,
+          "entries": [
+            "Beaker Browser=Beaker"
+          ],
+          "basis": "Discontinued peer-to-peer web browser; historical releases qualify."
+        }
+      ]
+    },
+    {
+      "url": "https://openai.com/index/introducing-chatgpt-atlas/",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:05:58.085293+00:00",
+        "finalUrl": "https://openai.com/index/introducing-chatgpt-atlas/",
+        "responseSha256": "2516192eca97ea7b29b28a51bf28afabd7163e55c268f05961ae3b77740c0739",
+        "error": null,
+        "extractedTextSha256": "cd665a5a966274e46646f81b6a9cd244b85ad8bf9a85d4a8c87a18d3aa623c98"
+      },
+      "decisions": [
+        {
+          "question": "browsers",
+          "tier": 2,
+          "entries": [
+            "ChatGPT Atlas=Atlas"
+          ],
+          "basis": "OpenAI announcement identifies Atlas as a new released web browser built with ChatGPT."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/List_of_search_engines",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:03:37.186552+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/List_of_search_engines",
+        "responseSha256": "c713db6f13627db0ec2513229bfe1dffd554164c042817d4a7ae1291548b9763",
+        "error": null,
+        "extractedTextSha256": "2749e26b24f123fc1cfd33d756f04215a734960ca450c384e23fbcd8cd38e608"
+      },
+      "decisions": [
+        {
+          "question": "search",
+          "tier": 3,
+          "entries": [
+            "Petal Search=Petal",
+            "Daum",
+            "Yahoo Japan",
+            "Rambler",
+            "SearXNG",
+            "Searx",
+            "Perplexity=Perplexity.ai"
+          ],
+          "basis": "General web, geographically localized, metasearch and natural-language sections; Searx also appears in defunct engines."
+        },
+        {
+          "question": "search",
+          "tier": 4,
+          "entries": [
+            "Yep",
+            "YaCy",
+            "Presearch",
+            "Info.com",
+            "Goo",
+            "Nate",
+            "Fireball",
+            "SAPO",
+            "Rediff",
+            "Neeva",
+            "Cuil",
+            "Blekko"
+          ],
+          "basis": "General-web/localized search and defunct general search entries, excluding specialized vertical search."
+        },
+        {
+          "question": "search",
+          "tier": 5,
+          "entries": [
+            "Pipilika",
+            "Parsijoo",
+            "Walla",
+            "Najdi.si",
+            "Leit.is",
+            "Yongzin",
+            "Egerin",
+            "WiseNut",
+            "Wikia Search",
+            "Scroogle",
+            "Kartoo",
+            "Yippy",
+            "Soso",
+            "Inktomi"
+          ],
+          "basis": "Localized and former web search services listed in geographically localized and defunct sections."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Zalo",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:05:53.942870+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/Zalo",
+        "responseSha256": "97f95a8fb5b4958e31c6f68371a3074be0d2d69e7e19f6151ba72d6bc5691f17",
+        "error": null,
+        "extractedTextSha256": "46e31171aea582ff1e5e60b342f17ba95c190ec05e8d92549051790353f94d06"
+      },
+      "decisions": [
+        {
+          "question": "messaging",
+          "tier": 2,
+          "entries": [
+            "Zalo"
+          ],
+          "basis": "Vietnamese instant messaging application; text messaging and calling described in article."
+        },
+        {
+          "question": "video-calls",
+          "tier": 3,
+          "entries": [
+            "Zalo"
+          ],
+          "basis": "Application includes video calling, not just text messaging."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Imo.im",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:05:54.602491+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/Imo.im",
+        "responseSha256": "c0261d93ff3bcf70fa249401a20d6a3b89a8cdc7d0c513c0062bf1752c7c7475",
+        "error": null,
+        "extractedTextSha256": "bac2f41a727afdc88d8828c447f5bff472e6733a3719aa7f43aac46e18d9790c"
+      },
+      "decisions": [
+        {
+          "question": "messaging",
+          "tier": 3,
+          "entries": [
+            "imo"
+          ],
+          "basis": "Instant messaging and voice/video calling application."
+        },
+        {
+          "question": "video-calls",
+          "tier": 3,
+          "entries": [
+            "imo"
+          ],
+          "basis": "Application provides video calls in addition to instant messaging."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Hike_Messenger",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:05:54.786397+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/Hike_Messenger",
+        "responseSha256": "e24c171d0e158f68e8386a27b5481d15f6cac4af628ee235e38b734b999841ef",
+        "error": null,
+        "extractedTextSha256": "43cae393d19c3be74dcb6c9b9e64c9f2a07a35653d7f34a939e410be71589177"
+      },
+      "decisions": [
+        {
+          "question": "messaging",
+          "tier": 3,
+          "entries": [
+            "Hike Messenger=Hike"
+          ],
+          "basis": "Indian cross-platform instant messaging application, including its discontinued history."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Comparison_of_instant_messaging_clients",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:03:37.186839+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/Comparison_of_instant_messaging_clients",
+        "responseSha256": "d43e68579be49b71b5a223e2ef9bc458a7501f55ee19296d9989579bda3e76e9",
+        "error": null,
+        "extractedTextSha256": "2633eb3263b5f46a27add0dfcfe865edf14a2269b7a2ef2856da0fd530a1cb9b"
+      },
+      "decisions": [
+        {
+          "question": "messaging",
+          "tier": 4,
+          "entries": [
+            "Gadu-Gadu=GG",
+            "Nimbuzz",
+            "Adium",
+            "Kopete",
+            "Miranda NG",
+            "Movim",
+            "Psi",
+            "Spark"
+          ],
+          "basis": "Named instant-messaging clients in comparison tables and historical-client list; protocol names excluded."
+        }
+      ]
+    },
+    {
+      "url": "https://www.jio.com/apps/jiomeet",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:32:49.961661+00:00",
+        "finalUrl": null,
+        "responseSha256": null,
+        "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1147)>",
+        "extractedTextSha256": null
+      },
+      "decisions": [
+        {
+          "question": "video-calls",
+          "tier": 2,
+          "entries": [
+            "JioMeet"
+          ],
+          "basis": "Jio describes its video-call and video-conferencing app."
+        }
+      ]
+    },
+    {
+      "url": "https://www.voovmeeting.com/",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:05:54.847786+00:00",
+        "finalUrl": "https://voovmeeting.com/",
+        "responseSha256": "7965231d288d866b17b51f4fc9e0c5bb0787f88520a29d57e4086e1971140f07",
+        "error": null,
+        "extractedTextSha256": "3b1bceaadbdb73984eac4094684c654e838c6fd8a9d1e29d57cdd491dc6f4f64"
+      },
+      "decisions": [
+        {
+          "question": "video-calls",
+          "tier": 3,
+          "entries": [
+            "VooV Meeting"
+          ],
+          "basis": "Product describes video conferencing, meetings and cross-device participation."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Comparison_of_web_conferencing_software",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:03:37.187117+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/Comparison_of_web_conferencing_software",
+        "responseSha256": "490582acd546547c2894d97b6ea68643e915e386e7c48fcae112ae19e88a1d15",
+        "error": null,
+        "extractedTextSha256": "bb176916dcb6b506e98d154a6d3fb630db419da29be1ae430c66e5799aa1b4f9"
+      },
+      "decisions": [
+        {
+          "question": "video-calls",
+          "tier": 4,
+          "entries": [
+            "AnyMeeting",
+            "AT&T Connect",
+            "alfaview",
+            "OpenMeetings=Apache OpenMeetings"
+          ],
+          "basis": "Comparison table records HQ or VGA video support for these conferencing products; screen-sharing-only clients excluded."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/List_of_social_networking_services",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:03:37.187334+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/List_of_social_networking_services",
+        "responseSha256": "53eb9521596ccd384c87d07ac43d1a446fa099afbd74311cfe0f09503f7c5dde",
+        "error": null,
+        "extractedTextSha256": "a019732ee8371acd4e99bda0f0761cd0300974d1cc80ccbee0a6658e740a36f6"
+      },
+      "decisions": [
+        {
+          "question": "social",
+          "tier": 2,
+          "entries": [
+            "ShareChat",
+            "Goodreads"
+          ],
+          "basis": "Social-network table identifies India-focused ShareChat and book-community Goodreads."
+        },
+        {
+          "question": "social",
+          "tier": 3,
+          "entries": [
+            "Qzone",
+            "Odnoklassniki=OK.ru",
+            "Douban",
+            "Cyworld",
+            "XING",
+            "ResearchGate",
+            "Behance",
+            "Tagged",
+            "Hi5"
+          ],
+          "basis": "Named networks and communities for China, Korea, Russia, professional work and older social profiles."
+        },
+        {
+          "question": "social",
+          "tier": 4,
+          "entries": [
+            "BlackPlanet",
+            "Classmates.com",
+            "Draugiem.lv",
+            "Dreamwidth",
+            "Band",
+            "Are.na",
+            "Cara",
+            "Dispo",
+            "CouchSurfing",
+            "Habbo",
+            "italki",
+            "Last.fm",
+            "Ning",
+            "Ravelry",
+            "ReverbNation"
+          ],
+          "basis": "Profile/community services in the social-network table; content need not be general-purpose social posting."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/List_of_online_video_platforms",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:03:37.187560+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/List_of_online_video_platforms",
+        "responseSha256": "718fc1444764c87d3e2e126002165e04d556b72eec05ebbcd96965cc8db078c3",
+        "error": null,
+        "extractedTextSha256": "550ddc69886f9ef483b4122eab7f5f474c54097c3656bea4200757e35bd313dc"
+      },
+      "decisions": [
+        {
+          "question": "video-publishing",
+          "tier": 3,
+          "entries": [
+            "AcFun",
+            "Aparat",
+            "Bigo Live=Bigo",
+            "YouNow",
+            "Myspace"
+          ],
+          "basis": "Video-hosting, predominantly livestreaming and broader-site sections identify user publishing platforms."
+        },
+        {
+          "question": "video-publishing",
+          "tier": 4,
+          "entries": [
+            "56.com",
+            "FC2 Video",
+            "SchoolTube",
+            "GodTube",
+            "Gan Jing World"
+          ],
+          "basis": "Regional and specialist user-video hosting entries, including past services."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Comparison_of_music_streaming_services",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:03:37.981933+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/Comparison_of_music_streaming_services",
+        "responseSha256": "6759913b3602ef9cb6b1f9909743dd391d126aac7f74507e2b7aca4f5ee1cea6",
+        "error": null,
+        "extractedTextSha256": "bebc232c65e91e15b25aef25c08fce3e4bae68764ed9250648f9b7464a7af398"
+      },
+      "decisions": [
+        {
+          "question": "music",
+          "tier": 3,
+          "entries": [
+            "JOOX",
+            "Last.fm",
+            "Beats Music",
+            "Groove Music Pass",
+            "Xbox Music Pass",
+            "MixRadio"
+          ],
+          "basis": "Active JOOX entry and discontinued streaming-service table establish music streaming, including former Last.fm radio."
+        },
+        {
+          "question": "music",
+          "tier": 4,
+          "entries": [
+            "MOG",
+            "Songza",
+            "WiMP",
+            "Simfy",
+            "Guvera",
+            "Rara",
+            "Music Unlimited",
+            "Zune Pass",
+            "iTunes Radio",
+            "Ubuntu One Music",
+            "Blinkbox Music",
+            "Batanga Radio",
+            "Musicovery",
+            "Slacker Radio"
+          ],
+          "basis": "Discontinued table records former music streaming/radio offerings; historical services qualify."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Yahoo!_Music_Unlimited",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:16:53.064485+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/Yahoo!_Music_Unlimited",
+        "responseSha256": "d32b81c37d791eee691c8102f7d3f5c0226d0e55bbe7f5ae70e51f0bcad28d89",
+        "error": null,
+        "extractedTextSha256": "ca0213caabc8f954b937427b49e1799f4b33b0e27c18ea061a141f2d8441301d"
+      },
+      "decisions": [
+        {
+          "question": "music",
+          "tier": 4,
+          "entries": [
+            "Yahoo Music Unlimited=Yahoo! Music Unlimited"
+          ],
+          "basis": "Subscription music service provided streaming and downloads before closure."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Comparison_of_webmail_providers",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:03:38.031105+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/Comparison_of_webmail_providers",
+        "responseSha256": "1b6382d592f18f1e8c735b536f50d7e596786723033db55c3d3c172fcb953164",
+        "error": null,
+        "extractedTextSha256": "b0091260225a759530a151f6ccf040f762dc0720daf760f3a75f77ef4162404e"
+      },
+      "decisions": [
+        {
+          "question": "email",
+          "tier": 2,
+          "entries": [
+            "Mail.ru"
+          ],
+          "basis": "Mail.ru row records hosted mailbox storage, pricing and account features."
+        },
+        {
+          "question": "email",
+          "tier": 4,
+          "entries": [
+            "Kolab Now",
+            "Laposte.net"
+          ],
+          "basis": "Provider and account-security tables identify hosted email services."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Comparison_of_file_hosting_services",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:03:38.089228+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/Comparison_of_file_hosting_services",
+        "responseSha256": "8c63190701f10eba6f2207f85f20ee4473f8796c0e1279c6a062cfa51ecfbe77",
+        "error": null,
+        "extractedTextSha256": "f9ad80c35a62756da5320f65a70cc59a915fb90061c2c136ff77180f1d2491fc"
+      },
+      "decisions": [
+        {
+          "question": "cloud-files",
+          "tier": 3,
+          "entries": [
+            "Baidu Cloud=Baidu Netdisk=Baidu Wangpan",
+            "Yandex Disk=Yandex.Disk",
+            "Tencent Weiyun",
+            "Jumpshare"
+          ],
+          "basis": "File-host table documents storage allocations and file-sharing/storage offerings."
+        },
+        {
+          "question": "cloud-files",
+          "tier": 4,
+          "entries": [
+            "CloudMe",
+            "Nutstore",
+            "Synology C2",
+            "Tarsnap",
+            "TitanFile",
+            "SecureSafe",
+            "Oracle Cloud Infrastructure Object Storage=Oracle Object Storage",
+            "HCL Connections Files Cloud"
+          ],
+          "basis": "Hosted file/object storage table entries; local-only sync software is not inferred to be a hosted service."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Comparison_of_note-taking_software",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:03:38.089666+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/Comparison_of_note-taking_software",
+        "responseSha256": "c46ff787b68c5d7bde5ce55aacdf59edbfb59ba02607bc16d5e0c3e4a25c0379",
+        "error": null,
+        "extractedTextSha256": "cab10444972a3d5ff67a6ad227c7147cdbe372db0558afe10029041f8ba64aed"
+      },
+      "decisions": [
+        {
+          "question": "notes",
+          "tier": 3,
+          "entries": [
+            "Day One",
+            "Ulysses",
+            "Tomboy",
+            "Gnote",
+            "Zettlr",
+            "Notational Velocity"
+          ],
+          "basis": "Note-taking table and feature rows establish writing, note storage and organization."
+        },
+        {
+          "question": "notes",
+          "tier": 4,
+          "entries": [
+            "AllMyNotes Organizer",
+            "ConnectedText",
+            "KeyNote NF",
+            "MyInfo",
+            "MyNotex",
+            "Memonic",
+            "Personal Knowbase",
+            "TagSpaces",
+            "WhizFolders",
+            "Microsoft Windows Journal=Windows Journal"
+          ],
+          "basis": "Named note-taking applications; KeyNote NF is distinct from Apple's presentation app."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/List_of_text_editors",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:03:38.951683+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/List_of_text_editors",
+        "responseSha256": "36ea38cae22963289d1a72fb3fc9d4839f2126a3ede8e78dc99a34a7ab57c568",
+        "error": null,
+        "extractedTextSha256": "98766fb2c8e97da588ce20c17ca8f74cf892575f6221fd8fd0cf7d4bb0abeb01"
+      },
+      "decisions": [
+        {
+          "question": "notes",
+          "tier": 2,
+          "entries": [
+            "Visual Studio Code",
+            "Sublime Text",
+            "TextEdit",
+            "Vim",
+            "Emacs",
+            "Atom",
+            "Gedit",
+            "GNU nano"
+          ],
+          "basis": "These are text editors; the question explicitly includes plain-text note writing."
+        },
+        {
+          "question": "notes",
+          "tier": 4,
+          "entries": [
+            "Kate",
+            "BBEdit",
+            "TextMate",
+            "Geany",
+            "UltraEdit",
+            "TextPad",
+            "TED Notepad",
+            "Komodo Edit",
+            "Pico",
+            "vi",
+            "ed",
+            "JOE",
+            "Leafpad",
+            "Mousepad"
+          ],
+          "basis": "Named plain-text editors qualify under the note-taking boundary even without dedicated notebook UI."
+        },
+        {
+          "question": "code-editors",
+          "tier": 3,
+          "entries": [
+            "TextEdit",
+            "UltraEdit",
+            "TextPad",
+            "Komodo Edit",
+            "Pico",
+            "vi",
+            "ed",
+            "JOE",
+            "Leafpad",
+            "Mousepad"
+          ],
+          "basis": "Plain-text/source editors save text files; rich-text-only applications remain excluded."
+        },
+        {
+          "question": "code-editors",
+          "tier": 5,
+          "entries": [
+            "JOVE",
+            "Epsilon",
+            "TED Notepad",
+            "NEdit",
+            "SciTE",
+            "medit"
+          ],
+          "basis": "Named editor applications, not the Scintilla editing component by itself."
+        }
+      ]
+    },
+    {
+      "url": "https://www.libreoffice.org/",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:32:49.961999+00:00",
+        "finalUrl": "https://www.libreoffice.org/",
+        "responseSha256": "bfe39ef1a65e709abd741fb5f5090ae8a897353098126a7071a7910808f08c6a",
+        "error": null,
+        "extractedTextSha256": "49876a721a80fc9f95efda3528978464ed585bd61a992681ada0b35f51a6ed38"
+      },
+      "decisions": [
+        {
+          "question": "notes",
+          "tier": 2,
+          "entries": [
+            "LibreOffice Writer=LibreOffice"
+          ],
+          "basis": "Official description explicitly includes quick notes and full-length books in Writer."
+        }
+      ]
+    },
+    {
+      "url": "https://www.wps.com/office/writer",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:32:49.962206+00:00",
+        "finalUrl": "https://www.wps.com/office/writer/",
+        "responseSha256": "140eed099fdff602d933e30cacf2fd4dd86d609fe6d008f008dd02304cb80238",
+        "error": null,
+        "extractedTextSha256": "a822e740ba67ea6aa488f690d2e6772ecb221d14cc085fc41482969653b325e4"
+      },
+      "decisions": [
+        {
+          "question": "notes",
+          "tier": 2,
+          "entries": [
+            "WPS Writer=WPS Office"
+          ],
+          "basis": "Official product supports writing, editing and saving documents."
+        }
+      ]
+    },
+    {
+      "url": "https://www.zoho.com/writer",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:32:49.962490+00:00",
+        "finalUrl": "https://www.zoho.com/writer/",
+        "responseSha256": "6df0a3e315b86ec6a5dfefbc8d15508719f1c6cc227c01c0f759ee260e354507",
+        "error": null,
+        "extractedTextSha256": "50f54fb98f50021bc7b4679fdd1554b591b3b5ce0d8202d940cfc83fa3c88f7d"
+      },
+      "decisions": [
+        {
+          "question": "notes",
+          "tier": 3,
+          "entries": [
+            "Zoho Writer"
+          ],
+          "basis": "Cloud and offline word processor supports writing and editing documents."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Comparison_of_raster_graphics_editors",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:03:38.249441+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/Comparison_of_raster_graphics_editors",
+        "responseSha256": "655c1bf16b85c4ca95b9b1f52b7dbde1359ff977281e4e952fd70b4f10b96c2e",
+        "error": null,
+        "extractedTextSha256": "6cf61f66cc999eb185fda172bfd3c5334ff837449a50fe0cf37b88bb15c39291"
+      },
+      "decisions": [
+        {
+          "question": "photo-editing",
+          "tier": 2,
+          "entries": [
+            "Adobe Photoshop Elements=Photoshop Elements",
+            "IrfanView",
+            "iPhoto"
+          ],
+          "basis": "Descriptions identify photo editing, or basic editing in addition to viewing/organizing."
+        },
+        {
+          "question": "photo-editing",
+          "tier": 3,
+          "entries": [
+            "Acorn Image Editor",
+            "Corel PHOTO-PAINT=Photo-Paint",
+            "Adobe Fireworks=Fireworks",
+            "ImageMagick",
+            "GraphicConverter",
+            "Microsoft Office Picture Manager=Picture Manager",
+            "Digital Photo Professional=Canon DPP"
+          ],
+          "basis": "Descriptions establish image editing and raster/photo adjustment features."
+        },
+        {
+          "question": "photo-editing",
+          "tier": 4,
+          "entries": [
+            "PhotoLine",
+            "Artipic",
+            "Bibble",
+            "Chasys Draw IES",
+            "CodedColor",
+            "Fotografix",
+            "GraphicsMagick",
+            "Helicon Filter",
+            "ImageJ",
+            "Iridient Developer",
+            "LazPaint",
+            "LiveQuartz",
+            "Microsoft Photo Editor",
+            "mtPaint",
+            "Phatch",
+            "gThumb",
+            "F-Spot"
+          ],
+          "basis": "Reviewed photo/raster editors and tools with editing functions, including discontinued products."
+        },
+        {
+          "question": "design",
+          "tier": 2,
+          "entries": [
+            "Corel Painter",
+            "Paint.NET"
+          ],
+          "basis": "Raster drawing and graphics creation applications."
+        },
+        {
+          "question": "design",
+          "tier": 3,
+          "entries": [
+            "Adobe Fireworks",
+            "PhotoLine",
+            "Corel PHOTO-PAINT",
+            "Artweaver",
+            "OpenCanvas",
+            "KolourPaint",
+            "GrafX2",
+            "Deluxe Paint",
+            "MacPaint"
+          ],
+          "basis": "Raster drawing programs establish graphics creation; historical apps qualify."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/List_of_video_editing_software",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:03:38.336500+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/List_of_video_editing_software",
+        "responseSha256": "92d8d931e257d3b03aa01cb1b2654e4779278346e304e11bd7c61aa771470236",
+        "error": null,
+        "extractedTextSha256": "ed20f3656253fa870767fed0dfeb0c66c82261f1151d7d2acc8d07fc67d0f677"
+      },
+      "decisions": [
+        {
+          "question": "video-editing",
+          "tier": 2,
+          "entries": [
+            "Adobe After Effects=After Effects",
+            "Adobe Premiere Elements=Premiere Elements",
+            "Corel VideoStudio=VideoStudio",
+            "FFmpeg"
+          ],
+          "basis": "List criterion requires nonlinear editing; entries include compositing and CLI editing tools."
+        },
+        {
+          "question": "video-editing",
+          "tier": 3,
+          "entries": [
+            "YouTube Create",
+            "AVS Video Editor",
+            "VirtualDub",
+            "LiVES",
+            "Kino",
+            "Microsoft Photos Legacy",
+            "Final Cut Express"
+          ],
+          "basis": "Active and discontinued nonlinear video editors."
+        },
+        {
+          "question": "video-editing",
+          "tier": 4,
+          "entries": [
+            "Blackbird",
+            "Kaltura",
+            "Media 100",
+            "Autodesk Smoke",
+            "Avid DS",
+            "Serif MoviePlus=MoviePlus",
+            "ArcSoft ShowBiz=ShowBiz",
+            "LoiLoScope",
+            "Pinnacle VideoSpin=VideoSpin",
+            "muvee Reveal",
+            "ivsEdits",
+            "Video Toaster",
+            "Xpress Pro",
+            "VLMC=VideoLAN Movie Creator"
+          ],
+          "basis": "Listed nonlinear/compositing applications, including historical editors and free software."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Comparison_of_vector_graphics_editors",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:03:38.703880+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/Comparison_of_vector_graphics_editors",
+        "responseSha256": "e15e9b77443cdb0ff1d0ed39b39343ff93de8e60539c3db7e6c825b67b15d659",
+        "error": null,
+        "extractedTextSha256": "bfa39c1bd360cb989bdddf0d01b43736ec74275c9d74ad51463abb10769865a8"
+      },
+      "decisions": [
+        {
+          "question": "design",
+          "tier": 2,
+          "entries": [
+            "Google Drawings",
+            "Microsoft Visio=Visio"
+          ],
+          "basis": "Drawings and Visio are vector graphics editors."
+        },
+        {
+          "question": "design",
+          "tier": 3,
+          "entries": [
+            "Macromedia FreeHand=FreeHand",
+            "OmniGraffle",
+            "DrawPlus",
+            "Dia",
+            "SVG-edit"
+          ],
+          "basis": "Vector drawing and diagramming applications, including historical programs."
+        },
+        {
+          "question": "design",
+          "tier": 4,
+          "entries": [
+            "EazyDraw",
+            "Sodipodi",
+            "Microsoft Expression Design=Expression Design",
+            "VectorStyler",
+            "Xfig",
+            "WinFIG",
+            "Collabora Online Draw",
+            "Edraw Max",
+            "ConceptDraw Diagram=ConceptDraw PRO"
+          ],
+          "basis": "Named vector/diagram creation applications in the comparison table."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Comparison_of_project_management_software",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:03:38.778623+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/Comparison_of_project_management_software",
+        "responseSha256": "3480c00d370e4fd2e26e2dc047c3b329cef0320c328532f57e67554972eff394",
+        "error": null,
+        "extractedTextSha256": "9e4946762b8f1dc36fc9b10a9f0ee7e8746e635ab92a2e65e4858dc389dfd83c"
+      },
+      "decisions": [
+        {
+          "question": "tasks",
+          "tier": 3,
+          "entries": [
+            "Pivotal Tracker",
+            "MantisBT=Mantis",
+            "OmniPlan",
+            "ProjectLibre",
+            "Workfront",
+            "Freedcamp",
+            "LiquidPlanner",
+            "Launchpad"
+          ],
+          "basis": "Issue-tracking and project-management tables cover these planning/tracking tools."
+        },
+        {
+          "question": "tasks",
+          "tier": 4,
+          "entries": [
+            "Calligra Plan",
+            "OpenProj",
+            "Open Workbench",
+            "LibrePlan",
+            "dotProject",
+            "TaskJuggler",
+            "Tuleap",
+            "Assembla",
+            "Axosoft",
+            "FogBugz",
+            "Clarizen",
+            "Scoro",
+            "RationalPlan",
+            "ProjectManager.com",
+            "Projectplace",
+            "ProjeQtOr",
+            "Genius Project",
+            "Copper Project",
+            "Feng Office"
+          ],
+          "basis": "Named project-management software and scheduling/issue-tracking feature rows."
+        }
+      ]
+    },
+    {
+      "url": "https://www.bugzilla.org/about/",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:11:47.561681+00:00",
+        "finalUrl": "https://www.bugzilla.org/about/",
+        "responseSha256": "751d031b6ac6d366b110431cfb1d75d6d7fd67e5e7bad2b60206a676bd32e830",
+        "error": null,
+        "extractedTextSha256": "d382526be0f632325d19938b1b5292456126ddb5ae3fae3274a7b7b5b6237889"
+      },
+      "decisions": [
+        {
+          "question": "tasks",
+          "tier": 3,
+          "entries": [
+            "Bugzilla"
+          ],
+          "basis": "Official page describes tracking bugs, code changes and developer workflows."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Comparison_of_integrated_development_environments",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:03:38.951986+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/Comparison_of_integrated_development_environments",
+        "responseSha256": "2ee735fcfaea08cb3bf5825603c7ba688291800d79d69ac4d1e6c2687e79edfb",
+        "error": null,
+        "extractedTextSha256": "eaa7c37700f9a9dda642e1bcdd65cb0627a412c760948ead7ce8c197af3e9900"
+      },
+      "decisions": [
+        {
+          "question": "code-editors",
+          "tier": 2,
+          "entries": [
+            "BlueJ",
+            "Dev-C++",
+            "Spyder",
+            "Qt Creator",
+            "Adobe Dreamweaver=Dreamweaver"
+          ],
+          "basis": "Language-specific IDE tables identify applications for writing source code."
+        },
+        {
+          "question": "code-editors",
+          "tier": 3,
+          "entries": [
+            "Komodo IDE",
+            "Embarcadero Delphi=Delphi IDE",
+            "Lazarus",
+            "CodeWarrior",
+            "CodeGear C++Builder=C++Builder",
+            "SharpDevelop",
+            "MonoDevelop"
+          ],
+          "basis": "IDE table entries; Delphi IDE is kept distinct from the Delphi programming-language entity."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/List_of_programming_languages",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:03:38.952195+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/List_of_programming_languages",
+        "responseSha256": "8f2c52334000f71fa67cdf1cb1a584a47a8df1ae74edefb5e4adf42ea37dca5b",
+        "error": null,
+        "extractedTextSha256": "185e88aba11d182bbef5ff928f8f5c97e302077847a2764d0691c95da0253148"
+      },
+      "decisions": [
+        {
+          "question": "languages",
+          "tier": 2,
+          "entries": [
+            "BASIC",
+            "Assembly=Assembly Language=ASM",
+            "Delphi",
+            "Logo",
+            "Solidity",
+            "GDScript",
+            "Lisp"
+          ],
+          "basis": "Executable programming languages in the index, including families and game/domain-specific languages."
+        },
+        {
+          "question": "languages",
+          "tier": 3,
+          "entries": [
+            "ABAP",
+            "ActionScript",
+            "AppleScript",
+            "AutoHotkey",
+            "AutoIt",
+            "AWK",
+            "CoffeeScript",
+            "Cython",
+            "Elm",
+            "Haxe",
+            "LabVIEW",
+            "Luau",
+            "Processing",
+            "SAS",
+            "Stata",
+            "Wolfram Language",
+            "Google Apps Script",
+            "Game Maker Language=GML"
+          ],
+          "basis": "Language entries including enterprise, statistical, automation and game scripting; executable DSLs qualify."
+        },
+        {
+          "question": "languages",
+          "tier": 4,
+          "entries": [
+            "Apex",
+            "ALGOL",
+            "Eiffel",
+            "Emacs Lisp",
+            "Fantom",
+            "Hack",
+            "Idris",
+            "Lean",
+            "Modula-2",
+            "Object Pascal",
+            "Oberon",
+            "Octave=GNU Octave",
+            "PL/SQL",
+            "PureScript",
+            "Q#=Q Sharp",
+            "REXX",
+            "ReScript",
+            "Scilab",
+            "Simula",
+            "Squirrel",
+            "Standard ML=SML",
+            "V=Vlang",
+            "WebAssembly=Wasm",
+            "XQuery",
+            "XSLT",
+            "Z shell=Zsh",
+            "Fish",
+            "Vim script=Vimscript",
+            "Mojo",
+            "Verse"
+          ],
+          "basis": "Reviewed executable language entries; XSLT/XQuery qualify as transformation/query languages rather than XML markup itself."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/List_of_relational_database_management_systems",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:05:53.940861+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/List_of_relational_database_management_systems",
+        "responseSha256": "50a3196520354ec09063730e81da87ef59f02a61edb56db367146fa5e4db4842",
+        "error": null,
+        "extractedTextSha256": "c53195172b3008d6f37200d9974c8589c3663a946cf32a6fd00a524c3f674ec7"
+      },
+      "decisions": [
+        {
+          "question": "databases",
+          "tier": 2,
+          "entries": [
+            "SAP HANA",
+            "Teradata",
+            "IBM Informix=Informix"
+          ],
+          "basis": "Relational DBMS list names these systems."
+        },
+        {
+          "question": "databases",
+          "tier": 3,
+          "entries": [
+            "H2",
+            "HSQLDB",
+            "Apache Derby=Derby=Java DB",
+            "Ingres",
+            "Vertica",
+            "SingleStore=MemSQL",
+            "SAP Adaptive Server Enterprise=Sybase ASE=Adaptive Server Enterprise",
+            "SAP SQL Anywhere=SQL Anywhere",
+            "Amazon Aurora=Aurora",
+            "Greenplum",
+            "Netezza"
+          ],
+          "basis": "Named relational/analytical database products; not query languages or database clients."
+        },
+        {
+          "question": "databases",
+          "tier": 4,
+          "entries": [
+            "InterBase",
+            "MonetDB",
+            "Mimer SQL",
+            "CUBRID",
+            "Altibase",
+            "VoltDB",
+            "OpenEdge",
+            "MaxDB",
+            "Empress Embedded Database",
+            "TimesTen",
+            "SQLBase",
+            "R:Base",
+            "dBase",
+            "FoxPro"
+          ],
+          "basis": "Reviewed named database-management systems, including historical desktop/embedded systems."
+        }
+      ]
+    },
+    {
+      "url": "https://www.namecheap.com/hosting/shared/",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:32:49.962778+00:00",
+        "finalUrl": null,
+        "responseSha256": null,
+        "error": "HTTP Error 403: Forbidden",
+        "extractedTextSha256": null
+      },
+      "decisions": [
+        {
+          "question": "website-hosting",
+          "tier": 2,
+          "entries": [
+            "Namecheap"
+          ],
+          "basis": "Official shared-hosting product includes hosting websites, cPanel and a website builder."
+        }
+      ]
+    },
+    {
+      "url": "https://www.a2hosting.com/",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:05:57.758645+00:00",
+        "finalUrl": "https://hosting.com/",
+        "responseSha256": "485590e81f95e77b6f933a1f54b71152d00640686ee842b1a47b8a04e15ea73d",
+        "error": null,
+        "extractedTextSha256": "3ad29c151d79da63b888e9906bd4697edebacc61ca079048b2547eaa37b2a6db"
+      },
+      "decisions": [
+        {
+          "question": "website-hosting",
+          "tier": 3,
+          "entries": [
+            "hosting.com=A2 Hosting"
+          ],
+          "basis": "Former A2 Hosting site redirects to hosting.com and offers web hosting."
+        }
+      ]
+    },
+    {
+      "url": "https://www.hostpapa.com/",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:12:38.820027+00:00",
+        "finalUrl": "https://www.hostpapa.com/",
+        "responseSha256": "3342a3548539e6e0142374c17c46030e2b86ae7d35c907a6ab9e4d99a655dac3",
+        "error": null,
+        "extractedTextSha256": "4d2688944c48a02e3ff1dd731b43ca609b542a9e589839154118102daff565bc"
+      },
+      "decisions": [
+        {
+          "question": "website-hosting",
+          "tier": 3,
+          "entries": [
+            "HostPapa"
+          ],
+          "basis": "Official product catalogue offers cPanel web hosting and managed WordPress hosting."
+        }
+      ]
+    },
+    {
+      "url": "https://www.inmotionhosting.com/",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:12:38.820673+00:00",
+        "finalUrl": "https://www.inmotionhosting.com/",
+        "responseSha256": "0aa2dc5f7749d1161282dd4585f6b2e7675b78abec2ef615baaa8c4f113279c0",
+        "error": null,
+        "extractedTextSha256": "6200c934bd1ef8269a2667f4b9fbad33991cad7ee328982d0dbe6a3534a44128"
+      },
+      "decisions": [
+        {
+          "question": "website-hosting",
+          "tier": 3,
+          "entries": [
+            "InMotion Hosting"
+          ],
+          "basis": "Official site offers shared, WordPress and VPS web hosting."
+        }
+      ]
+    },
+    {
+      "url": "https://www.strikingly.com/",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:12:38.821496+00:00",
+        "finalUrl": "https://www.strikingly.com/",
+        "responseSha256": "066de6e9fa22b4fdc4ff2b1f0abcb078c553f9cbef5a4cf97db86e51015d47d3",
+        "error": null,
+        "extractedTextSha256": "8a35cc11cfe73408306296bb0a2e5f994ab51c6845f0ed6bd2aeeda7983c8815"
+      },
+      "decisions": [
+        {
+          "question": "website-hosting",
+          "tier": 3,
+          "entries": [
+            "Strikingly"
+          ],
+          "basis": "Hosted website builder with automatically served HTTPS websites."
+        }
+      ]
+    },
+    {
+      "url": "https://www.webnode.com/",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:12:38.821825+00:00",
+        "finalUrl": "https://www.webnode.com/",
+        "responseSha256": "8f0e4e396bb5094dfd07f0389be5ef70365279b85bd4d4145314d36495fc0a65",
+        "error": null,
+        "extractedTextSha256": "8abc23547dcf7d29f06609ecc5b7eeb212de0ff241ba2e94928c808a02b0531b"
+      },
+      "decisions": [
+        {
+          "question": "website-hosting",
+          "tier": 3,
+          "entries": [
+            "Webnode"
+          ],
+          "basis": "Hosted website builder publishes customer websites with its free and paid plans."
+        }
+      ]
+    },
+    {
+      "url": "https://www.jimdo.com/",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:12:39.519633+00:00",
+        "finalUrl": "https://www.jimdo.com/",
+        "responseSha256": "953c3c5356775e4d28bf25cde47353916c8122a75f9af1c9570a676b83db6991",
+        "error": null,
+        "extractedTextSha256": "d6730b5771cf3fa2e8c507abeea95f5f7e56db60919e54b336526ddfc16c8448"
+      },
+      "decisions": [
+        {
+          "question": "website-hosting",
+          "tier": 3,
+          "entries": [
+            "Jimdo"
+          ],
+          "basis": "Website builder brings business websites online."
+        }
+      ]
+    },
+    {
+      "url": "https://www.notion.com/product/sites",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:12:39.665622+00:00",
+        "finalUrl": "https://www.notion.com/product/sites",
+        "responseSha256": "e19060205c7fd76529b82e2447ae972c9798d3d160d1744629c72613f84b5e9d",
+        "error": null,
+        "extractedTextSha256": "93968680e14f65fcc2b835d2e95fe0d1c9ab283e705db901b39936b6de00ff3a"
+      },
+      "decisions": [
+        {
+          "question": "website-hosting",
+          "tier": 2,
+          "entries": [
+            "Notion"
+          ],
+          "basis": "Notion Sites publishes pages live as websites."
+        }
+      ]
+    },
+    {
+      "url": "https://www.apnacollege.in/",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:05:57.637623+00:00",
+        "finalUrl": "https://www.apnacollege.in/",
+        "responseSha256": "bb91308b288cf7eae97bf02e95fe5648bbf054b4872d3cae0d826ce912b355de",
+        "error": null,
+        "extractedTextSha256": "261ff6a85d56136816f5d024063eec7036703cb7198414380f775e6d636dd1dc"
+      },
+      "decisions": [
+        {
+          "question": "learn-coding",
+          "tier": 2,
+          "entries": [
+            "Apna College"
+          ],
+          "basis": "Official courses teach Java/C++, DSA and web development."
+        }
+      ]
+    },
+    {
+      "url": "https://www.codewithharry.com/tutorial/python",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:05:57.122521+00:00",
+        "finalUrl": "https://www.codewithharry.com/tutorial/python",
+        "responseSha256": "f1d3cb004057b8e4da231f9287a09e96e76d7532bc6a2ad40c2263a14169d890",
+        "error": null,
+        "extractedTextSha256": "b9fcd85521a629af31c4e3a63032f59005087ab7519fb7077873a1364a4f6f34"
+      },
+      "decisions": [
+        {
+          "question": "learn-coding",
+          "tier": 2,
+          "entries": [
+            "CodeWithHarry"
+          ],
+          "basis": "Published Python programming tutorial with syntax, variables and installation lessons."
+        }
+      ]
+    },
+    {
+      "url": "https://programminghub.io/courses",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:05:57.075872+00:00",
+        "finalUrl": "https://programminghub.io/courses",
+        "responseSha256": "ce1a61a25b41ec41b24d6a7a8cb5ffa50215bc1b4f9e01c146fbba59e47abfe1",
+        "error": null,
+        "extractedTextSha256": "08cb33c11bb9618c968ae5e3fd622fa05b252b5f8fee2dbe484bc2f147d3b360"
+      },
+      "decisions": [
+        {
+          "question": "learn-coding",
+          "tier": 3,
+          "entries": [
+            "Programming Hub"
+          ],
+          "basis": "Course catalogue includes Python, Java, JavaScript and programming exercises."
+        }
+      ]
+    },
+    {
+      "url": "https://www.scaler.com/topics/",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:12:40.657359+00:00",
+        "finalUrl": "https://www.scaler.com/topics/",
+        "responseSha256": "aa3e9a7b3dd754543b6061c94784eb254646577540c10d265bbd068e22ae7bb8",
+        "error": null,
+        "extractedTextSha256": "2de406c5b55ecd59575ba3dcad77189f15aeaf732c87ca718f92949224c51f98"
+      },
+      "decisions": [
+        {
+          "question": "learn-coding",
+          "tier": 3,
+          "entries": [
+            "Scaler Topics=Scaler"
+          ],
+          "basis": "Free programming tutorials and courses in the official Topics catalogue."
+        }
+      ]
+    },
+    {
+      "url": "https://progate.com/",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:12:41.448078+00:00",
+        "finalUrl": "https://progate.com/",
+        "responseSha256": "877b5411522651b478de22b19e5167cf0b22086979514a8d37f8235879e168f9",
+        "error": null,
+        "extractedTextSha256": "08e2bec98ca38273f496b728234302032a872db9b69f6528f3a78c2cbc83e4b9"
+      },
+      "decisions": [
+        {
+          "question": "learn-coding",
+          "tier": 3,
+          "entries": [
+            "Progate"
+          ],
+          "basis": "Japanese learning catalogue teaches Python from variables and loops through practical projects."
+        }
+      ]
+    },
+    {
+      "url": "https://docs.python.org/3/tutorial/",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:12:41.507391+00:00",
+        "finalUrl": "https://docs.python.org/3/tutorial/",
+        "responseSha256": "14996d22bfb967f12eda611af4bb0e12d5d73c1b759816bbe7b1ba2c4bbd7b1c",
+        "error": null,
+        "extractedTextSha256": "7d15e6279820b5b141fcc3d42ea3a1409f8edcdbefdfb8e7a0b71fd58539d93c"
+      },
+      "decisions": [
+        {
+          "question": "learn-coding",
+          "tier": 3,
+          "entries": [
+            "Python Documentation=docs.python.org=Python Docs"
+          ],
+          "basis": "Official Python Tutorial teaches concepts and language features with examples."
+        }
+      ]
+    },
+    {
+      "url": "https://javascript.info/",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:12:41.671342+00:00",
+        "finalUrl": "https://javascript.info/",
+        "responseSha256": "e910451010c3919057cb8dd737590eba7d1ad5a88e998b3e178676504765c82a",
+        "error": null,
+        "extractedTextSha256": "3b2186085061ff425b314d0cd262d257e96046e295b63fd303c7590570a8bc0f"
+      },
+      "decisions": [
+        {
+          "question": "learn-coding",
+          "tier": 3,
+          "entries": [
+            "JavaScript.info=The Modern JavaScript Tutorial"
+          ],
+          "basis": "Full JavaScript language and browser-programming tutorial."
+        }
+      ]
+    },
+    {
+      "url": "https://doc.rust-lang.org/book/",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:12:41.979490+00:00",
+        "finalUrl": "https://doc.rust-lang.org/book/",
+        "responseSha256": "ce071fa7d8c010a30b957f79eab9ccbb49b16442134e23727bde1112a97b9c29",
+        "error": null,
+        "extractedTextSha256": "3e7008f0d370fd60a91781dd816f82cea9736e5a4f685ba8aa45ab5bfa93dbfa"
+      },
+      "decisions": [
+        {
+          "question": "learn-coding",
+          "tier": 4,
+          "entries": [
+            "The Rust Book=The Rust Programming Language=doc.rust-lang.org"
+          ],
+          "basis": "Official online programming book teaches Rust with installation and examples."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/List_of_mobile_phone_brands_by_country",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:03:39.751594+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/List_of_mobile_phone_brands_by_country",
+        "responseSha256": "0b8c6d6c72e557a59ac8eacf531a41b498eae498e16bdfb53c08bfeb336101db",
+        "error": null,
+        "extractedTextSha256": "1b98c7215fd28a69b6eeaa7412653743725624b4969b7d7537a8c39b3b525085"
+      },
+      "decisions": [
+        {
+          "question": "phone-brands",
+          "tier": 3,
+          "entries": [
+            "Nubia",
+            "Redmagic",
+            "CMF",
+            "Acer",
+            "Haier",
+            "Gigaset",
+            "Toshiba",
+            "HP=Hewlett-Packard"
+          ],
+          "basis": "Country-indexed phone-brand list identifies current/former phone brands."
+        },
+        {
+          "question": "phone-brands",
+          "tier": 4,
+          "entries": [
+            "Walton",
+            "Symphony",
+            "Cubot",
+            "Umidigi",
+            "Archos",
+            "Crosscall",
+            "SHIFT",
+            "Cherry Mobile",
+            "MyPhone",
+            "Starmobile",
+            "Mobicel",
+            "Positivo",
+            "Multilaser",
+            "Lanix",
+            "Allview",
+            "Casper",
+            "General Mobile",
+            "LeEco=LeTV",
+            "ZUK",
+            "Smartisan",
+            "Meitu",
+            "InFocus",
+            "Obi Worldphone",
+            "Wileyfox",
+            "BQ",
+            "Celkon",
+            "Intex"
+          ],
+          "basis": "Reviewed current/former phone brand entries by country."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/JioPhone",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:16:53.064974+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/JioPhone",
+        "responseSha256": "547e312c47b7db7eb3ca93936c7107b8eb5c2ef723e2012a5f44c23ff507b8e7",
+        "error": null,
+        "extractedTextSha256": "7f5d0bbf6cd3c926708d6734d5236e9fa709c17643dbb15abdc97c2a066f512e"
+      },
+      "decisions": [
+        {
+          "question": "phone-brands",
+          "tier": 2,
+          "entries": [
+            "Jio"
+          ],
+          "basis": "Jio marketed the released JioPhone feature phone from August 2017."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/IBall_(company)",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:11:47.508772+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/IBall_(company)",
+        "responseSha256": "432dc64ff113068dd2922f70b15da5e73fc73297d6e9f407e9acf6dfb342acb0",
+        "error": null,
+        "extractedTextSha256": "d2f5522c2630827c7b7558217b70fb5cb16949bef88509182ea5879cc21af192"
+      },
+      "decisions": [
+        {
+          "question": "phone-brands",
+          "tier": 4,
+          "entries": [
+            "Iball"
+          ],
+          "basis": "Company history describes entry into mobile phones and its Andi smartphone range."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Google_Pixelbook",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:11:42.640287+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/Google_Pixelbook",
+        "responseSha256": "bf8cef73d5cac6a55172415be28d3ae56d3b822fb6c03777a1f9f87a4cdfc51b",
+        "error": null,
+        "extractedTextSha256": "a9e5bcfa54f40ed8cbde0c503632e448affaee57c12ac9f5d8aebae33be339ef"
+      },
+      "decisions": [
+        {
+          "question": "computer-brands",
+          "tier": 3,
+          "entries": [
+            "Google"
+          ],
+          "basis": "Google's Pixelbook is a released Chromebook laptop."
+        }
+      ]
+    },
+    {
+      "url": "https://www.benq.com/id-id/support/downloads-faq/products/notebook/joybook-c42/video.html",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:32:50.461867+00:00",
+        "finalUrl": "https://www.benq.com/id-id/support/downloads-faq/products/notebook/joybook-c42/video.html",
+        "responseSha256": "e59434002e390bda96986e1e7fcc19105890f75c1ed88467cff425337fe1857c",
+        "error": null,
+        "extractedTextSha256": "71f3ff63a7b14a07f1e5c12376a808fd88fcbb5ad51c071f000509da965d84e7"
+      },
+      "decisions": [
+        {
+          "question": "computer-brands",
+          "tier": 3,
+          "entries": [
+            "BenQ"
+          ],
+          "basis": "Official support catalogue identifies the Joybook C42 notebook."
+        }
+      ]
+    },
+    {
+      "url": "https://waltondigitech.com/laptop",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:32:51.293130+00:00",
+        "finalUrl": "https://waltondigitech.com/laptop",
+        "responseSha256": "284a7954a58bb9cb2dda345863cf94fc5081952cbd85adc62ad9201df9a5fb77",
+        "error": null,
+        "extractedTextSha256": "70e6622d8862b74f697bfad317e01f237e275f732a07413a009758672ebc578a"
+      },
+      "decisions": [
+        {
+          "question": "computer-brands",
+          "tier": 3,
+          "entries": [
+            "Walton"
+          ],
+          "basis": "Official catalogue sells Prelude, Passion, Tamarind and Waxjambu laptops."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Dynabook",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:11:42.639159+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/Dynabook",
+        "responseSha256": "796587c2919ba404856123c49975113c1646cae4aa09147e76fd3e09305e8d51",
+        "error": null,
+        "extractedTextSha256": "b99304d35e90460e63b5a75c40d47fda70401d77d911203dea1885a9418bd5ad"
+      },
+      "decisions": [
+        {
+          "question": "computer-brands",
+          "tier": 3,
+          "entries": [
+            "Dynabook"
+          ],
+          "basis": "Company produces personal computers including former Toshiba laptop lines."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/NZXT",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:11:42.640974+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/NZXT",
+        "responseSha256": "f442a5e542daf365752068f2b87de65430538b1f138a6c6fa0a057d6c5a79ab2",
+        "error": null,
+        "extractedTextSha256": "1734d334c17611ec894f229eebf2b4f0573f1541ea1cdad6727d8c4f93080777"
+      },
+      "decisions": [
+        {
+          "question": "computer-brands",
+          "tier": 3,
+          "entries": [
+            "NZXT"
+          ],
+          "basis": "BLD service supplies assembled gaming PCs in addition to components."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Digital_Storm",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:11:42.641343+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/Digital_Storm",
+        "responseSha256": "386d2704cc7195e430eb36f15d386a08c7563644dce4a817cb5d4134030080dd",
+        "error": null,
+        "extractedTextSha256": "7c2d82934857d3c14dad6130528dc1ec3a4bf36c7448fa8a2ac7f572dad68995"
+      },
+      "decisions": [
+        {
+          "question": "computer-brands",
+          "tier": 3,
+          "entries": [
+            "Digital Storm"
+          ],
+          "basis": "Manufacturer sells gaming desktop and laptop computers."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Puget_Systems",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:11:42.641618+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/Puget_Systems",
+        "responseSha256": "fe5b3221101d2056d8d6ce5cdf1188d80b044bc7fe949f7429b06439965897a1",
+        "error": null,
+        "extractedTextSha256": "591377417274b390c8579f43c3463291e2e55de3ec58d0d77a51da063606c520"
+      },
+      "decisions": [
+        {
+          "question": "computer-brands",
+          "tier": 3,
+          "entries": [
+            "Puget Systems"
+          ],
+          "basis": "Company builds desktop workstations and custom computers."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Shuttle_Inc.",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:11:43.205300+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/Shuttle_Inc.",
+        "responseSha256": "9e172071c9c3b508ffab4531673c944aec8d212382c153ca26eb64d5a32fcfef",
+        "error": null,
+        "extractedTextSha256": "ffdfe7ce8a087922ce85fcab7fbee690107f4d057ace7320b3d64900f95c4430"
+      },
+      "decisions": [
+        {
+          "question": "computer-brands",
+          "tier": 3,
+          "entries": [
+            "Shuttle"
+          ],
+          "basis": "Manufacturer produces small-form-factor PCs."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Zotac",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:11:43.309987+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/Zotac",
+        "responseSha256": "2b71eed9e40133fcfad1643ac0599e4a9dbc4e8e07c9941e5f5364a75d2b2e38",
+        "error": null,
+        "extractedTextSha256": "e01029fb1b26735681ad390695921e627f5d0003553b43cdfbc550b311541d6d"
+      },
+      "decisions": [
+        {
+          "question": "computer-brands",
+          "tier": 3,
+          "entries": [
+            "Zotac"
+          ],
+          "basis": "ZBOX mini-PC line is a personal computer product, beyond the company's graphics cards."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Hasee",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:11:43.438034+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/Hasee",
+        "responseSha256": "62bf9122181f44482d3310faae7df04c820a31ab1f9d323f2e07f8fe04bd02e6",
+        "error": null,
+        "extractedTextSha256": "1aa0a8b75bee4ca1d8e3a8dcd4458b74a1704eac5364601efa15b10ecfa7e999"
+      },
+      "decisions": [
+        {
+          "question": "computer-brands",
+          "tier": 3,
+          "entries": [
+            "Hasee"
+          ],
+          "basis": "Chinese manufacturer sells desktop and notebook computers."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Positivo_Tecnologia",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:11:43.567603+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/Positivo_Tecnologia",
+        "responseSha256": "acfc33cc715e8bacf2f859c7f4d9e6a13829fbd50da374747ebdf87c6e69fc21",
+        "error": null,
+        "extractedTextSha256": "5f406daea477f9b12893ac146e13e41a8be48a45cd5759e4e37c06b433d45984"
+      },
+      "decisions": [
+        {
+          "question": "computer-brands",
+          "tier": 3,
+          "entries": [
+            "Positivo"
+          ],
+          "basis": "Brazilian manufacturer produces personal computers and notebooks."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Eurocom_Corporation",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:11:43.795692+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/Eurocom_Corporation",
+        "responseSha256": "09e6eae85d53a6992706f7b7aba95067e6d728390303c563fbb7db6319162f7b",
+        "error": null,
+        "extractedTextSha256": "159267783e6bed48bb19d9238b0b3429b73573cd59c98a346ba26edaa1b4c341"
+      },
+      "decisions": [
+        {
+          "question": "computer-brands",
+          "tier": 4,
+          "entries": [
+            "Eurocom"
+          ],
+          "basis": "Canadian company produces desktop-replacement notebooks."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Velocity_Micro",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:11:43.805616+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/Velocity_Micro",
+        "responseSha256": "56b491ae1495b38a1cbc9ce57c1a946db4a68952675a4832186fdcc6cd6bdccd",
+        "error": null,
+        "extractedTextSha256": "f01e3b04167025e712e80d1e6bf8b33ad1342e2ed4e2f3b929e51bd888f6b18a"
+      },
+      "decisions": [
+        {
+          "question": "computer-brands",
+          "tier": 4,
+          "entries": [
+            "Velocity Micro"
+          ],
+          "basis": "Custom desktop and laptop computer manufacturer."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Mesh_Computers",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:11:44.081595+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/Mesh_Computers",
+        "responseSha256": "478f2e62d519a00466cdab7d48ff75b6e5123beb38d6c464701040f64be9bdf2",
+        "error": null,
+        "extractedTextSha256": "66fc15fb0b3554ed72d96c30652610671b0ccc00e826cef3fd9f4be57c9441ff"
+      },
+      "decisions": [
+        {
+          "question": "computer-brands",
+          "tier": 4,
+          "entries": [
+            "Mesh Computers"
+          ],
+          "basis": "British manufacturer sells personal computers."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Viglen",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:11:44.224184+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/Viglen",
+        "responseSha256": "cf9ae0766209670a1e449c3077b542b8b09ace5a0878b98c18d376980509fa17",
+        "error": null,
+        "extractedTextSha256": "32b12dfeeac3809b5d4497e1d5e14ae947910ea699b952b08fe30c8619856ead"
+      },
+      "decisions": [
+        {
+          "question": "computer-brands",
+          "tier": 4,
+          "entries": [
+            "Viglen"
+          ],
+          "basis": "British manufacturer of desktop computers and servers; desktops establish eligibility."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Zoostorm",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:11:44.291238+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/Zoostorm",
+        "responseSha256": "291d7825e9b0457566aa5068859997017032c07fd325503d58467e2d4e7bfd60",
+        "error": null,
+        "extractedTextSha256": "2c5206f5d9022648f17d7e7d75720590293281a4bdc37fb912baa99d9e9d1350"
+      },
+      "decisions": [
+        {
+          "question": "computer-brands",
+          "tier": 4,
+          "entries": [
+            "Zoostorm"
+          ],
+          "basis": "Brand sells desktop PCs and laptops."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Mouse_Computer",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:11:44.503023+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/Mouse_Computer",
+        "responseSha256": "0aa73a6353f627ddbf20306405ef753bc732f3f09e64cfa25b771220ee61f9bf",
+        "error": null,
+        "extractedTextSha256": "d5b080ea15336fa91475a88dd698586dd6e08815388f2e16dbf33442c5c7bc05"
+      },
+      "decisions": [
+        {
+          "question": "computer-brands",
+          "tier": 4,
+          "entries": [
+            "Mouse Computer"
+          ],
+          "basis": "Japanese company manufactures desktop and laptop computers."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Itautec",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:11:44.517678+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/Itautec",
+        "responseSha256": "c7f47207e8195b83f98b5668781e8477fee641266e06a3fa4e4070f88f9c8613",
+        "error": null,
+        "extractedTextSha256": "cac7b526ff36ce41c5dc8404a98cf9dd4f958ca987beb3f3c9966af06cf1ce8a"
+      },
+      "decisions": [
+        {
+          "question": "computer-brands",
+          "tier": 4,
+          "entries": [
+            "Itautec"
+          ],
+          "basis": "Brazilian company historically manufactured personal computers and notebooks."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Lanix",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:11:44.693803+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/Lanix",
+        "responseSha256": "4c89ae946e4abb725b3c883c680759c8022e5df4bd72d0d2c31e22cc96cdf190",
+        "error": null,
+        "extractedTextSha256": "0e3fb7e7c5c9dcf92b1e057410129092009d3c02cb1589b744167ef82da26966"
+      },
+      "decisions": [
+        {
+          "question": "computer-brands",
+          "tier": 4,
+          "entries": [
+            "Lanix"
+          ],
+          "basis": "Mexican company manufactures desktop and laptop computers."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Olidata",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:11:44.887536+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/Olidata",
+        "responseSha256": "61ffdb81eb1b73fc3543b32072b361223ac71e18659b8a4145d4201bfffbe2ab",
+        "error": null,
+        "extractedTextSha256": "ed8d1c4e08b592cfdd43f9ef1cd2c43f5059ef4e76e57958f545dd4d1c286374"
+      },
+      "decisions": [
+        {
+          "question": "computer-brands",
+          "tier": 4,
+          "entries": [
+            "Olidata"
+          ],
+          "basis": "Italian computer manufacturer supplied personal computers and laptops."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/RM_plc",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:11:45.208274+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/RM_plc",
+        "responseSha256": "b9275dc226e407f6c657a62de29d5d5e1571f8521eb96060aa86e8a5a2639bdb",
+        "error": null,
+        "extractedTextSha256": "971b72654c29ab10384c5c9678c5680137c0bbf94d424e0d2a4a90f1461ed705"
+      },
+      "decisions": [
+        {
+          "question": "computer-brands",
+          "tier": 4,
+          "entries": [
+            "Research Machines=RM"
+          ],
+          "basis": "History records desktop production from 1978 to 2014, including the RM Nimbus."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/AST_Research",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:11:45.264482+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/AST_Research",
+        "responseSha256": "45097aaabb54133e8f2ce17f4901d7774e0bea8f385743ae82be900853304473",
+        "error": null,
+        "extractedTextSha256": "e2552ff849d1cb1b6d8fdd0ccd786a99ca810191edb979c15efdbcdffe0edc28"
+      },
+      "decisions": [
+        {
+          "question": "computer-brands",
+          "tier": 4,
+          "entries": [
+            "AST Research=AST"
+          ],
+          "basis": "Historical personal computer manufacturer, later AST Computer."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Averatec",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:11:45.449381+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/Averatec",
+        "responseSha256": "32f4dbe5322fdd6b604c1584794170d0a9e5b96c2dd96e77f32dc4f01337e15b",
+        "error": null,
+        "extractedTextSha256": "46186df4ed62642a5e05ba88a48bb512802f0cc0cc146b96527afaa20fe9638c"
+      },
+      "decisions": [
+        {
+          "question": "computer-brands",
+          "tier": 4,
+          "entries": [
+            "Averatec"
+          ],
+          "basis": "Brand produced notebook computers."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Everex",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:11:45.449622+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/Everex",
+        "responseSha256": "98cb92d82a30681181580f514a7048db5319edde77b1cc4bde6c72461336e4b8",
+        "error": null,
+        "extractedTextSha256": "881ac7d60c2197ff2c03d078d3af6b5ab68e7ea12a02dbe2596c9f9ba97150c8"
+      },
+      "decisions": [
+        {
+          "question": "computer-brands",
+          "tier": 4,
+          "entries": [
+            "Everex"
+          ],
+          "basis": "Historical desktop and notebook computer manufacturer."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/TriGem",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:11:45.622257+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/TriGem",
+        "responseSha256": "dc2ec75ce517fa9478e5e2d299fe3e9a2bcd9d44de2a9bf52b0930b34fd66e54",
+        "error": null,
+        "extractedTextSha256": "5d9a6b0b392ccd0215259f2b00cbe1f4c40baef723039796ad5412ead019f0cf"
+      },
+      "decisions": [
+        {
+          "question": "computer-brands",
+          "tier": 4,
+          "entries": [
+            "TriGem"
+          ],
+          "basis": "South Korean personal computer manufacturer."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Zenith_Data_Systems",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:11:45.721848+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/Zenith_Data_Systems",
+        "responseSha256": "c77fa8813287de1954c8fee7392d1cdbe828a5ffb1fc1a86a75acb95a4efa430",
+        "error": null,
+        "extractedTextSha256": "380ba137767c198b182e7828b69bb0a3cf5ca51d4d163df68441d22da4258134"
+      },
+      "decisions": [
+        {
+          "question": "computer-brands",
+          "tier": 4,
+          "entries": [
+            "Zenith Data Systems=ZDS"
+          ],
+          "basis": "Sold desktop and portable personal computers."
+        }
+      ]
+    },
+    {
+      "url": "https://www.chuwi.com/",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:11:45.776443+00:00",
+        "finalUrl": "https://www.chuwi.com/",
+        "responseSha256": "70f43bd22dc556eef35f686c09c92e2b97a01c0f2ca3a15523557381fce2f62c",
+        "error": null,
+        "extractedTextSha256": "0c5c90bbba9132cbad40d12232ce4e5f27121f7850c8b2b60424655d66820490"
+      },
+      "decisions": [
+        {
+          "question": "computer-brands",
+          "tier": 3,
+          "entries": [
+            "Chuwi"
+          ],
+          "basis": "Official catalogue sells laptops and mini PCs."
+        }
+      ]
+    },
+    {
+      "url": "https://www.minisforum.com/",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:11:45.892961+00:00",
+        "finalUrl": "https://www.minisforum.com/",
+        "responseSha256": "9c89cb5239317313e45d97bcea5aa5a432118a09773c8121367fb7481b848579",
+        "error": null,
+        "extractedTextSha256": "a3182f7673ba43dc153284d15e9e5ed99c2b5aafedb3748059ba3e1a96f9bac6"
+      },
+      "decisions": [
+        {
+          "question": "computer-brands",
+          "tier": 4,
+          "entries": [
+            "Minisforum"
+          ],
+          "basis": "Official catalogue offers desktop mini-PC product lines."
+        }
+      ]
+    },
+    {
+      "url": "https://www.bee-link.com/",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:11:46.468249+00:00",
+        "finalUrl": "https://www.bee-link.com/",
+        "responseSha256": "b7214666e677d12072e64ca1f7e370bf9222c2a3fb571c8212ea7e194f19df6b",
+        "error": null,
+        "extractedTextSha256": "84f0c85c6d95bcc6161419f15f702fc30baec2fb847d2a82ccfd85ed54858608"
+      },
+      "decisions": [
+        {
+          "question": "computer-brands",
+          "tier": 4,
+          "entries": [
+            "Beelink"
+          ],
+          "basis": "Official catalogue sells Windows/Linux-capable desktop mini PCs."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Raspberry_Pi_400",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:16:53.065442+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/Raspberry_Pi_400",
+        "responseSha256": "b8f71a6cb049e9a3ef29b62e6f588e8281c0288539d7627fd09ec9913530869c",
+        "error": null,
+        "extractedTextSha256": "29cbce3654b610071aa9b14e88b1e4df30474827b6b30ab4057cd77b1865b11c"
+      },
+      "decisions": [
+        {
+          "question": "computer-brands",
+          "tier": 3,
+          "entries": [
+            "Raspberry Pi"
+          ],
+          "basis": "Pi 400 section describes the integrated keyboard personal computer; bare boards are not the reason for eligibility."
+        }
+      ]
+    },
+    {
+      "url": "https://www.gonoise.com/collections/wireless-earbuds",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:32:51.411681+00:00",
+        "finalUrl": null,
+        "responseSha256": null,
+        "error": "HTTP Error 429: Too Many Requests",
+        "extractedTextSha256": null
+      },
+      "decisions": [
+        {
+          "question": "headphones",
+          "tier": 2,
+          "entries": [
+            "Noise"
+          ],
+          "basis": "Official wireless earbuds catalogue describes the brand's released earbuds."
+        }
+      ]
+    },
+    {
+      "url": "https://www.oppo.com/in/accessories/",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:05:55.659612+00:00",
+        "finalUrl": "https://www.oppo.com/in/accessories/",
+        "responseSha256": "15335fff3ed1de536a8080cf395b3d691e7e67531ed47b7489f889b019f5021f",
+        "error": null,
+        "extractedTextSha256": "54b434baac5a3ed45ce2ec9773fade5fee3a91f9132971bbebb36da2731cc64d"
+      },
+      "decisions": [
+        {
+          "question": "headphones",
+          "tier": 3,
+          "entries": [
+            "Oppo"
+          ],
+          "basis": "Official catalogue lists Enco earbuds and MH136 wired earphones."
+        }
+      ]
+    },
+    {
+      "url": "https://www.boult.in/",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:11:48.516244+00:00",
+        "finalUrl": "https://goboult.co.in/",
+        "responseSha256": "3d1f12a2513f95a82d4627e8025b37dace189acb1983af47893fbb550215ad28",
+        "error": null,
+        "extractedTextSha256": "7a04405ae3e7011197de980c1695402b6cf817e6e0302277673c1400bafbf71d"
+      },
+      "decisions": [
+        {
+          "question": "headphones",
+          "tier": 2,
+          "entries": [
+            "Boult=GOBOULT=Boult Audio"
+          ],
+          "basis": "Official brand site sells wireless earbuds and now uses GOBOULT branding."
+        }
+      ]
+    },
+    {
+      "url": "https://www.koss.com/",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:11:50.302750+00:00",
+        "finalUrl": "https://koss.com/",
+        "responseSha256": "284a0b7265406edaf6788373ed237c6d769f5411d1f52da7b3ebe922b2648dae",
+        "error": null,
+        "extractedTextSha256": "2abf4d072dfe652c4bf041b781151cefb468070e2978c15023083c485385dd09"
+      },
+      "decisions": [
+        {
+          "question": "headphones",
+          "tier": 3,
+          "entries": [
+            "Koss"
+          ],
+          "basis": "Official catalogue includes Porta Pro and wired/USB-C headphones."
+        }
+      ]
+    },
+    {
+      "url": "https://www.honor.com/global/audio/",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:11:51.141768+00:00",
+        "finalUrl": "https://www.honor.com/global/audio/",
+        "responseSha256": "594271caa3f2aa24387c5960428cd20e40ccb5751c4dbb893f0e94bb14d8143e",
+        "error": null,
+        "extractedTextSha256": "410cdba7fda1fd267fb6637e07fb70cdb5d27e107f3406f5e8866020026bc63e"
+      },
+      "decisions": [
+        {
+          "question": "headphones",
+          "tier": 3,
+          "entries": [
+            "Honor"
+          ],
+          "basis": "Official audio catalogue sells wireless earbuds and earphones."
+        }
+      ]
+    },
+    {
+      "url": "https://consumer.huawei.com/en/headphones/",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:11:51.279548+00:00",
+        "finalUrl": "https://consumer.huawei.com/en/audio/",
+        "responseSha256": "4f00cdba82327819da197cb5b61d368fc7cd4292f9e6fd8b87ce1621dfea0eda",
+        "error": null,
+        "extractedTextSha256": "223a1d31701839ff3902847d74b8ebd09e7c8fa9a7c3cac46dbef22f06421e12"
+      },
+      "decisions": [
+        {
+          "question": "headphones",
+          "tier": 3,
+          "entries": [
+            "Huawei"
+          ],
+          "basis": "Official headphones catalogue includes FreeBuds earbuds."
+        }
+      ]
+    },
+    {
+      "url": "https://www.mi.com/global/product/redmi-buds-6/",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:12:45.545100+00:00",
+        "finalUrl": "https://www.mi.com/global/product/redmi-buds-6/",
+        "responseSha256": "d29d97ba13dffb0cdf9625eaf22bcf0ee6a3269bd0b1adcd92e69c5c9004b04a",
+        "error": null,
+        "extractedTextSha256": "b69d5b6c4010da6d1b03dc6c93c1ae203617cff83675b7eb7735e2f5d174f0d1"
+      },
+      "decisions": [
+        {
+          "question": "headphones",
+          "tier": 3,
+          "entries": [
+            "Redmi"
+          ],
+          "basis": "Official Redmi Buds 6 product establishes the Redmi sub-brand's earbuds."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/List_of_digital_camera_brands",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:03:39.924728+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/List_of_digital_camera_brands",
+        "responseSha256": "8a5d96afce4f30ad92a9b3468502da0dc5c7db1048d3d7d85aada94cc11ecdd3",
+        "error": null,
+        "extractedTextSha256": "8573fd76b1e8404068562fb4736884eee6676c38c60d1a70dda3340f77fd10c3"
+      },
+      "decisions": [
+        {
+          "question": "cameras",
+          "tier": 3,
+          "entries": [
+            "Akaso",
+            "HP",
+            "BenQ",
+            "Lytro",
+            "Minox",
+            "GE=General Electric",
+            "AgfaPhoto"
+          ],
+          "basis": "Rows identify compact/action/light-field cameras sold under these brands, including licensed brands."
+        },
+        {
+          "question": "cameras",
+          "tier": 4,
+          "entries": [
+            "Kinefinity",
+            "Z CAM",
+            "Kron Technologies",
+            "Paper Shoot=PaperShoot",
+            "Seagull",
+            "Vageeswari",
+            "Aigo",
+            "Bell & Howell",
+            "Medion",
+            "Traveler",
+            "Tevion",
+            "Thomson",
+            "ISAW"
+          ],
+          "basis": "Rows identify standalone cinema, compact, action and field cameras rather than phone cameras."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Handheld_game_console",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:03:40.203213+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/Handheld_game_console",
+        "responseSha256": "094f8d95987edc0d94954f374a3d40ca427d1014a4bd894ca10e05febab1b0f1",
+        "error": null,
+        "extractedTextSha256": "296f1b3cade40d93fc2597a3609eca02b3e01d876ab4475b152b32925f34ed89"
+      },
+      "decisions": [
+        {
+          "question": "consoles",
+          "tier": 3,
+          "entries": [
+            "Nintendo DSi=DSi",
+            "Nintendo DS Lite=DS Lite",
+            "Nintendo 2DS=2DS",
+            "New Nintendo 3DS=New 3DS",
+            "New Nintendo 2DS XL=New 2DS XL",
+            "Game Boy Pocket",
+            "Game Boy Advance SP=GBA SP",
+            "Game Boy Micro",
+            "Game & Watch",
+            "Neo Geo Pocket Color=NGPC"
+          ],
+          "basis": "Released handhelds and hardware variants described in the historical sections."
+        },
+        {
+          "question": "consoles",
+          "tier": 4,
+          "entries": [
+            "Evercade",
+            "Analogue Pocket",
+            "GP2X",
+            "GP2X Wiz",
+            "Caanoo",
+            "Pandora Console=OpenPandora",
+            "TurboExpress",
+            "Watara Supervision=Supervision",
+            "Microvision"
+          ],
+          "basis": "Released portable consoles; Pandora console identity is distinct from the music service."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/List_of_home_video_game_consoles",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:03:40.103257+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/List_of_home_video_game_consoles",
+        "responseSha256": "64ec9e4660839b46eb941a0601f741434157c649f15bc6b0f845cbf3b662fbd7",
+        "error": null,
+        "extractedTextSha256": "025e1b2fe58fe4f8185116dfe645c558bc2b6a1727daa1d4f9759a8ae5df4436"
+      },
+      "decisions": [
+        {
+          "question": "consoles",
+          "tier": 4,
+          "entries": [
+            "Sega SG-1000=SG-1000",
+            "Atari XEGS",
+            "Amstrad GX4000=GX4000",
+            "Commodore 64 Games System=C64GS",
+            "Commodore CDTV=CDTV",
+            "Amiga CD32=CD32",
+            "FM Towns Marty",
+            "Neo Geo CD",
+            "PC-FX",
+            "Bally Astrocade=Astrocade",
+            "RCA Studio II",
+            "Magnavox Odyssey 2=Odyssey 2",
+            "Cassette Vision",
+            "Super Cassette Vision",
+            "VTech CreatiVision=CreatiVision",
+            "Emerson Arcadia 2001=Arcadia 2001",
+            "SuperGrafx"
+          ],
+          "basis": "Released-systems table, not the cancelled-systems section; add-on-only devices omitted."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Asus_ROG_Ally",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:16:55.323235+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/Asus_ROG_Ally",
+        "responseSha256": "b13721cc18e08adcd6461326f3768746ed5150d61198738274ee01f4f8e6a0a6",
+        "error": null,
+        "extractedTextSha256": "368023273bfac5eb9cc751f26a7d1058cabee90890e0840813a47c1c20ba389f"
+      },
+      "decisions": [
+        {
+          "question": "consoles",
+          "tier": 2,
+          "entries": [
+            "Asus ROG Ally=ROG Ally"
+          ],
+          "basis": "Released dedicated handheld gaming PC; qualifies for the same reason as Steam Deck."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Lenovo_Legion_Go",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:16:55.607655+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/Lenovo_Legion_Go",
+        "responseSha256": "8b7f408785364f4889c65ce33b14643d0a1cba85ea651b64306f028c15bf688f",
+        "error": null,
+        "extractedTextSha256": "66c742c7f6d5864ee6303923941525d7ab449d1cf4d0cced36ce0c5daf23d69f"
+      },
+      "decisions": [
+        {
+          "question": "consoles",
+          "tier": 3,
+          "entries": [
+            "Lenovo Legion Go=Legion Go"
+          ],
+          "basis": "Dedicated handheld gaming computer released in October 2023."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/MSI_Claw_A1M",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:16:55.908775+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/MSI_Claw_A1M",
+        "responseSha256": "a566c9fd8b88e20d566310900c25037d856e636df8198a8d655e12e109c6ea4e",
+        "error": null,
+        "extractedTextSha256": "eec5b11866bfe74de8879d436ad85713c1e80b33b611242d71ce1a16231734db"
+      },
+      "decisions": [
+        {
+          "question": "consoles",
+          "tier": 3,
+          "entries": [
+            "MSI Claw A1M=MSI Claw"
+          ],
+          "basis": "Dedicated gaming handheld released in March 2024."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/GPD_Win",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:16:56.412044+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/GPD_Win",
+        "responseSha256": "3bc22ca8bc1fd23aff13e46fc31e6c98bc050ac8697e79a68640ac4b5ff885c6",
+        "error": null,
+        "extractedTextSha256": "0360241408cbf411d562be492732eff4dfa17375be75536d678cd83f2762dcd3"
+      },
+      "decisions": [
+        {
+          "question": "consoles",
+          "tier": 4,
+          "entries": [
+            "GPD Win"
+          ],
+          "basis": "Dedicated handheld gaming computer shipped in October 2016."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/List_of_operating_systems",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:03:40.318124+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/List_of_operating_systems",
+        "responseSha256": "d26797049cbdfb191a0acadaf857b11c028e072d9f3b122087f3c03cf906e895",
+        "error": null,
+        "extractedTextSha256": "7eb71e12c65b98c00875dbb8494b1bb247caaa6c4b36e4d7d375d57d83d94f5b"
+      },
+      "decisions": [
+        {
+          "question": "operating-systems",
+          "tier": 0,
+          "entries": [
+            "Windows 11",
+            "Windows 10",
+            "Windows 7",
+            "Windows XP"
+          ],
+          "basis": "Microsoft Windows named releases explicitly qualify, not only the family name."
+        },
+        {
+          "question": "operating-systems",
+          "tier": 2,
+          "entries": [
+            "Windows 8",
+            "Windows 8.1",
+            "Windows Vista",
+            "Windows 95",
+            "Windows 98",
+            "Windows 2000",
+            "Windows NT",
+            "Windows ME",
+            "Windows 3.1",
+            "Palm OS",
+            "KaiOS",
+            "SteamOS",
+            "LineageOS",
+            "GrapheneOS"
+          ],
+          "basis": "Named Windows releases and phone/computer operating-system entries."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/List_of_Linux_distributions",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:05:53.941713+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/List_of_Linux_distributions",
+        "responseSha256": "acf480d3b2ea203ef0410a7c67deccf4c64c50afe27491f50d3634e0e0eea83b",
+        "error": null,
+        "extractedTextSha256": "969b950b75a58912b6bdeafc393cd7585ec3ad060353a040bb850ebdf67d5ec1"
+      },
+      "decisions": [
+        {
+          "question": "operating-systems",
+          "tier": 3,
+          "entries": [
+            "CalyxOS",
+            "Remix OS",
+            "Android-x86",
+            "Raspberry Pi OS=Raspbian",
+            "Kubuntu",
+            "Lubuntu",
+            "Xubuntu",
+            "Ubuntu MATE",
+            "MX Linux",
+            "Puppy Linux",
+            "Deepin",
+            "Parrot OS=Parrot Linux",
+            "Rocky Linux",
+            "AlmaLinux",
+            "EndeavourOS",
+            "Garuda Linux"
+          ],
+          "basis": "Reviewed desktop and Android-derived Linux distribution entries."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Bada",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:16:53.064741+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/Bada",
+        "responseSha256": "aef010714d31a7f989cac1e48a04877d4fa3706e965b2c92f657400d141d4620",
+        "error": null,
+        "extractedTextSha256": "26499a500e1338f4f635bb0d9f7cfd4af26a30646335c055133885c15aaba5d4"
+      },
+      "decisions": [
+        {
+          "question": "operating-systems",
+          "tier": 3,
+          "entries": [
+            "Bada"
+          ],
+          "basis": "Samsung mobile operating system released on Wave smartphones."
+        }
+      ]
+    },
+    {
+      "url": "https://www.krafton.com/en/studios/pubg/",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:32:51.486896+00:00",
+        "finalUrl": null,
+        "responseSha256": null,
+        "error": "HTTP Error 403: Forbidden",
+        "extractedTextSha256": null
+      },
+      "decisions": [
+        {
+          "question": "game-makers",
+          "tier": 2,
+          "entries": [
+            "Krafton",
+            "PUBG Studios=PUBG Corporation"
+          ],
+          "basis": "Official page labels PUBG Studios developer/publisher and names released PUBG games within Krafton."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/HoYoverse",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:16:55.159188+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/HoYoverse",
+        "responseSha256": "9701f7ed90e9222f5e3303d5c28f615e1782c5f0cbb82f934cfea10412542da1",
+        "error": null,
+        "extractedTextSha256": "b06abba4762f507ada93c7be874aa17f12de17650ae08ff4489cd8c2998b8678"
+      },
+      "decisions": [
+        {
+          "question": "game-makers",
+          "tier": 2,
+          "entries": [
+            "HoYoverse=Cognosphere",
+            "miHoYo"
+          ],
+          "basis": "Company history identifies miHoYo as game developer and its HoYoverse/Cognosphere international publishing division."
+        }
+      ]
+    },
+    {
+      "url": "https://www.miniclip.com/games",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:05:55.333015+00:00",
+        "finalUrl": "https://www.miniclip.com/games",
+        "responseSha256": "af39e6c148656f579b6557024eaa790bb7ac839d4fef2cb91f788ca8b9aae5fb",
+        "error": null,
+        "extractedTextSha256": "fb4f40fb033acb0582a53a39eb03b3d5b0309c62c619732de4f79b2617a519f9"
+      },
+      "decisions": [
+        {
+          "question": "game-makers",
+          "tier": 2,
+          "entries": [
+            "Miniclip"
+          ],
+          "basis": "Official catalogue identifies Miniclip franchises including 8 Ball Pool and Agar.io."
+        }
+      ]
+    },
+    {
+      "url": "https://www.garena.sg/",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:12:45.734554+00:00",
+        "finalUrl": "https://www.garena.sg/",
+        "responseSha256": "42e07ed951997894bf07949f4fb361eba6aced1e710ad2e42a9f349ef13b7542",
+        "error": null,
+        "extractedTextSha256": "7e432c801cd20238d728b01d48a37adb87a2dcbdd1ada7bcfbe4384efbba9394"
+      },
+      "decisions": [
+        {
+          "question": "game-makers",
+          "tier": 2,
+          "entries": [
+            "Garena"
+          ],
+          "basis": "Official developer/publisher page lists Free Fire and regional game publishing."
+        }
+      ]
+    },
+    {
+      "url": "https://www.supergaming.com/",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:12:46.290717+00:00",
+        "finalUrl": "https://www.supergaming.com/",
+        "responseSha256": "96bfe54665bd1415b092aaacc90128c19f8c963b0877c389c32d2952a3e3c900",
+        "error": null,
+        "extractedTextSha256": "35f35ea5371745f6ea04dc61d3620f6b5355c31b3e9badc5da98b065e2fd0299"
+      },
+      "decisions": [
+        {
+          "question": "game-makers",
+          "tier": 3,
+          "entries": [
+            "SuperGaming"
+          ],
+          "basis": "Official catalogue includes Indus, MaskGun and Silly Royale."
+        }
+      ]
+    },
+    {
+      "url": "https://www.king.com/",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:12:46.518317+00:00",
+        "finalUrl": "https://www.king.com/",
+        "responseSha256": "d48872aa4ddb1393a9a83fbd5146914d7e638c03a1c6b633367e0872e13ffb8a",
+        "error": null,
+        "extractedTextSha256": "79c2eff30efc200800db13df478da9e9e5863c58d5524f775f679b381323f77c"
+      },
+      "decisions": [
+        {
+          "question": "game-makers",
+          "tier": 2,
+          "entries": [
+            "King"
+          ],
+          "basis": "Official catalogue publishes Candy Crush games."
+        }
+      ]
+    },
+    {
+      "url": "https://www.halfbrick.com/",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:12:47.330699+00:00",
+        "finalUrl": "https://www.halfbrick.com/",
+        "responseSha256": "7dc937783ed944ccb3b42831aedca0d2c5459640cb84996cd1869deb405706f6",
+        "error": null,
+        "extractedTextSha256": "1a7459913e00c5e91638b170123a3a9ad724b8062568334e86ba3c2d5f257f00"
+      },
+      "decisions": [
+        {
+          "question": "game-makers",
+          "tier": 3,
+          "entries": [
+            "Halfbrick Studios=Halfbrick"
+          ],
+          "basis": "Official studio catalogue includes Fruit Ninja and Jetpack Joyride."
+        }
+      ]
+    },
+    {
+      "url": "https://www.imangistudios.com/",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:12:48.310196+00:00",
+        "finalUrl": "https://imangistudios.com/",
+        "responseSha256": "b58846e22c6bc4ae9dde1368fa6cb6516600e3f65eb92d00f08a320d338d2f74",
+        "error": null,
+        "extractedTextSha256": "9913c937779809144c93618659c8502812bf1b276db035845ab6abbe0ab2830f"
+      },
+      "decisions": [
+        {
+          "question": "game-makers",
+          "tier": 3,
+          "entries": [
+            "Imangi Studios=Imangi"
+          ],
+          "basis": "Official studio history identifies it as developer of Temple Run."
+        }
+      ]
+    },
+    {
+      "url": "https://www.nekki.com/",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:12:48.494379+00:00",
+        "finalUrl": "https://nekki.com/",
+        "responseSha256": "8d0a04b86654253685206af18a2b3f279b13c95d0a330bf66fc368127a91474c",
+        "error": null,
+        "extractedTextSha256": "48f796ea43d6fcd5dc1017a09dfced9ecce0b3c9e06da1e871fbe910259c976f"
+      },
+      "decisions": [
+        {
+          "question": "game-makers",
+          "tier": 3,
+          "entries": [
+            "Nekki"
+          ],
+          "basis": "Official company catalogue lists Shadow Fight and Vector."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Niantic_(company)",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:32:53.216471+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/Niantic_(company)",
+        "responseSha256": "59653a511e44e8edd0daeb6f7c41274875fac56c494d01ae2876ee804b932865",
+        "error": null,
+        "extractedTextSha256": "de1bca6d9adae56429ba7fad29850feef04a4ce13bdf0f508d202a30ab2ef6e7"
+      },
+      "decisions": [
+        {
+          "question": "game-makers",
+          "tier": 2,
+          "entries": [
+            "Niantic"
+          ],
+          "basis": "Company history identifies the developer of Ingress, Pokemon GO, Pikmin Bloom and Monster Hunter Now."
+        }
+      ]
+    },
+    {
+      "url": "https://www.zeptolab.com/",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:12:47.181645+00:00",
+        "finalUrl": "https://www.zeptolab.com/",
+        "responseSha256": "3433e58aea57cf048ed562b26efd9b59a14e5493ea49c2350adc879724bb66fe",
+        "error": null,
+        "extractedTextSha256": "54258a46f9bf3b4cecd0beb1b391a077c8185dc7e35db3e5821d9dd3e0ff5db7"
+      },
+      "decisions": [
+        {
+          "question": "game-makers",
+          "tier": 3,
+          "entries": [
+            "ZeptoLab"
+          ],
+          "basis": "Official catalogue publishes Cut the Rope games and Bullet Echo."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/List_of_video_game_publishers",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:03:40.443599+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/List_of_video_game_publishers",
+        "responseSha256": "324c35498c33115a5f7a293e6795708c387135380e476e3b33849b648acaceec",
+        "error": null,
+        "extractedTextSha256": "b8e643972498f9e4c806a771c401556eb5a824f1b02d0df9ac6e6b0a12555782"
+      },
+      "decisions": [
+        {
+          "question": "game-makers",
+          "tier": 2,
+          "entries": [
+            "NetEase",
+            "Nexon",
+            "NCsoft",
+            "Zynga",
+            "Gameloft",
+            "Rovio Entertainment=Rovio",
+            "Atari",
+            "SNK",
+            "THQ",
+            "THQ Nordic",
+            "LucasArts",
+            "Telltale Games=Telltale",
+            "Koei Tecmo=Tecmo Koei"
+          ],
+          "basis": "Publisher rows identify released game catalogues and historical publisher activity."
+        },
+        {
+          "question": "game-makers",
+          "tier": 3,
+          "entries": [
+            "Acclaim Entertainment=Acclaim",
+            "Midway Games=Midway",
+            "Sierra Entertainment=Sierra=Sierra On-Line",
+            "Interplay Entertainment=Interplay",
+            "Eidos Interactive=Eidos",
+            "Codemasters",
+            "505 Games",
+            "Focus Entertainment=Focus Home Interactive",
+            "Nacon",
+            "Kalypso Media",
+            "Daedalic Entertainment",
+            "Level-5",
+            "GungHo Online Entertainment=GungHo",
+            "D3 Publisher",
+            "Hudson Soft",
+            "Data East",
+            "Taito",
+            "Sunsoft",
+            "Koei",
+            "Tecmo",
+            "Enix",
+            "Square",
+            "Infogrames",
+            "Ocean Software=Ocean",
+            "MicroProse",
+            "Apogee Software=Apogee",
+            "3D Realms"
+          ],
+          "basis": "Named publisher entries and game examples; defunct companies and former identities are explicitly allowed."
+        }
+      ]
+    },
+    {
+      "url": "https://www.jiomart.com/",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:05:55.738111+00:00",
+        "finalUrl": "https://www.jiomart.com/",
+        "responseSha256": "8db7b901f7fe5b97be228c11c446a69de05f04bd3c4bf4545a6103009677fee3",
+        "error": null,
+        "extractedTextSha256": "307068ff07aaec1c5108a802469a22256b5a961e0027e237e1f61307027b977f"
+      },
+      "decisions": [
+        {
+          "question": "shopping",
+          "tier": 1,
+          "entries": [
+            "JioMart"
+          ],
+          "basis": "Official shopping site offers groceries, mobiles, electronics and appliances with ordering."
+        }
+      ]
+    },
+    {
+      "url": "https://www.daraz.pk/",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:05:56.624194+00:00",
+        "finalUrl": "https://www.daraz.pk/",
+        "responseSha256": "54f04e0dd9e9a543fc414d9ffb6b43b83a553f42d4b9b8fa0166add65417d0ae",
+        "error": null,
+        "extractedTextSha256": "11339e161e974442e964209cef1b1788e75304c0f9ebbed494a30a3b39f1c41d"
+      },
+      "decisions": [
+        {
+          "question": "shopping",
+          "tier": 2,
+          "entries": [
+            "Daraz"
+          ],
+          "basis": "Official site sells physical products in Pakistan and describes its South Asian marketplace network."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Blinkit",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:16:56.651855+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/Blinkit",
+        "responseSha256": "4044c740c0f841c872f610c1575399f03d2a47bc2c5818010e92d0e25760dfb0",
+        "error": null,
+        "extractedTextSha256": "0f2ffb89575f9176cc8c12bca553d0630c91008ba7476c40b878ed0ab6b030b8"
+      },
+      "decisions": [
+        {
+          "question": "shopping",
+          "tier": 1,
+          "entries": [
+            "Blinkit=Grofers"
+          ],
+          "basis": "Company history records online grocery ordering and express physical-goods delivery."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/BigBasket",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:16:56.686183+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/BigBasket",
+        "responseSha256": "67e67d5bd73eb8059254ece904a2e717510340a58c5306459df9b658eeb07570",
+        "error": null,
+        "extractedTextSha256": "44797d9e1d82bab482c6069cb74b50056edb52be01dfd4690fba0b03384f1f92"
+      },
+      "decisions": [
+        {
+          "question": "shopping",
+          "tier": 2,
+          "entries": [
+            "BigBasket"
+          ],
+          "basis": "Indian online grocer processes grocery orders across Indian cities."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Zepto_(company)",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:16:56.731521+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/Zepto_(company)",
+        "responseSha256": "e54515bda654bad3a10ad22fbfe6b7285643149500d16c2d7f69ec514df22260",
+        "error": null,
+        "extractedTextSha256": "b66a6169e48f1e4e982f9087e2f72ac799199bab6291512171d77d8defb7fad4"
+      },
+      "decisions": [
+        {
+          "question": "shopping",
+          "tier": 1,
+          "entries": [
+            "Zepto"
+          ],
+          "basis": "Quick-commerce company offers grocery ordering and delivery through its app."
+        }
+      ]
+    },
+    {
+      "url": "https://www.apple.com/mx/store",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:32:51.666730+00:00",
+        "finalUrl": "https://www.apple.com/mx/store",
+        "responseSha256": "fd2ae37583894998c1ee9bccd5097a690f8400f10dad79f8f2269deb8a952134",
+        "error": null,
+        "extractedTextSha256": "d4395b496d322102c5e283ca2693e998640260c9e5f8a576eb6be83399228d57"
+      },
+      "decisions": [
+        {
+          "question": "shopping",
+          "tier": 1,
+          "entries": [
+            "Apple"
+          ],
+          "basis": "Official online store sells Apple hardware with ordering, payment and delivery options."
+        }
+      ]
+    },
+    {
+      "url": "https://www.nike.com/w/shoes-y7ok",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:32:51.748011+00:00",
+        "finalUrl": "https://www.nike.com/w/shoes-y7ok",
+        "responseSha256": "b8ab030885712c19e6e63a6abb6769a83936778f1029cf5fcabad0de7cb58871",
+        "error": null,
+        "extractedTextSha256": "7ad48602efd17d2c156d5537e1adb3f5a2f7eae64f1a70d9e04482ac1e6c5453"
+      },
+      "decisions": [
+        {
+          "question": "shopping",
+          "tier": 2,
+          "entries": [
+            "Nike=Nike.com"
+          ],
+          "basis": "Official online shoe catalogue offers physical goods for sale."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/List_of_online_marketplaces",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:03:40.494970+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/List_of_online_marketplaces",
+        "responseSha256": "8a439f09faa6b1dd2c8bc50cf7eb312e4ba78414407d87032ba397fd2fcf6a8c",
+        "error": null,
+        "extractedTextSha256": "ef2c4ddd5939d14e9a3b1db020c305b4fddf286bf25ca8a71b5fff5576c3cbf1"
+      },
+      "decisions": [
+        {
+          "question": "shopping",
+          "tier": 3,
+          "entries": [
+            "Wish",
+            "Gumtree",
+            "Kijiji",
+            "Shpock",
+            "Momo.com",
+            "PakWheels",
+            "Hum Mart"
+          ],
+          "basis": "Only physical-goods marketplace/classified entries selected; service-only marketplaces such as Upwork excluded."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/BKash",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:16:57.211966+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/BKash",
+        "responseSha256": "94453b612440fa0807c761251005afeb641c6b020eb1f565fc706f2222b6dbd1",
+        "error": null,
+        "extractedTextSha256": "17ddc7a9f266c0410a46db252190a88ef2b0600ae997ac60e575ddbc9ac35138"
+      },
+      "decisions": [
+        {
+          "question": "payments",
+          "tier": 2,
+          "entries": [
+            "bKash"
+          ],
+          "basis": "Bangladeshi mobile financial service supports money transfers and payments."
+        }
+      ]
+    },
+    {
+      "url": "https://www.mercadopago.com/",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:12:43.832250+00:00",
+        "finalUrl": "https://www.mercadopago.com.ar/",
+        "responseSha256": "72eacaf689dd7f2c42aa0d02da9bb41880bef0cfa8f4f107c6508ea1973ca632",
+        "error": null,
+        "extractedTextSha256": "3c4d24633bf6ce24e63ad96977bd2e0c06ca23aa141831ea82092df296c8e59c"
+      },
+      "decisions": [
+        {
+          "question": "payments",
+          "tier": 2,
+          "entries": [
+            "Mercado Pago"
+          ],
+          "basis": "Official service offers online payments, QR payments and money transfers."
+        }
+      ]
+    },
+    {
+      "url": "https://zalopay.vn/",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:12:45.169814+00:00",
+        "finalUrl": "https://zalopay.vn/",
+        "responseSha256": "c52b7ccda4cfa7fcc4d5e856650c908538ce90d09c9ad651d53727694e470471",
+        "error": null,
+        "extractedTextSha256": "ea23350e17c1b6bfee241f1b2bfee8d8fef8fc3f4e6617ca6a7ddd06d159cc8c"
+      },
+      "decisions": [
+        {
+          "question": "payments",
+          "tier": 3,
+          "entries": [
+            "ZaloPay"
+          ],
+          "basis": "Official Vietnamese service offers transfers, bill payment and online shopping payments."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/List_of_online_payment_service_providers",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:03:40.771491+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/List_of_online_payment_service_providers",
+        "responseSha256": "37160e264e49e9ce139af2dc040c9e75258d11c79b1cb9025e33f8fbac2c82b3",
+        "error": null,
+        "extractedTextSha256": "5f041f5d007f0b2310b3c2f51c3a8c223f236f8af3c4c0db0691d0bf30398c5e"
+      },
+      "decisions": [
+        {
+          "question": "payments",
+          "tier": 3,
+          "entries": [
+            "Nagad",
+            "Easypaisa",
+            "JazzCash",
+            "MobiKwik",
+            "PayZapp",
+            "PayPay",
+            "TrueMoney",
+            "PagSeguro",
+            "Neteller",
+            "Authorize.Net",
+            "Dwolla",
+            "Shop Pay",
+            "BPAY",
+            "WebMoney",
+            "BitPay"
+          ],
+          "basis": "Provider table lists mobile wallets, online gateways and transfer services; card networks filtered out."
+        },
+        {
+          "question": "payments",
+          "tier": 4,
+          "entries": [
+            "2C2P",
+            "CyberSource",
+            "eWAY",
+            "Elavon",
+            "HitPay",
+            "PayMe",
+            "OFX",
+            "Opayo",
+            "Paymentwall",
+            "TransferMate",
+            "Trustly",
+            "Viva Wallet",
+            "WePay",
+            "Xsolla",
+            "Ziina",
+            "Qiwi",
+            "DigiCash",
+            "Ukash",
+            "Realex Payments",
+            "Red Dot Payment"
+          ],
+          "basis": "Named online payment/transfer providers; historical offerings qualify as in the existing bank."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Comparison_of_satellite_navigation_software",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:03:41.036943+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/Comparison_of_satellite_navigation_software",
+        "responseSha256": "1ee119719e18258ea70fe8dcebf4d51a4f81d8495f3e0619676b4cb5c05a6d21",
+        "error": null,
+        "extractedTextSha256": "9591c4f896e1a72544f55634cd1f455d2c743f5458a35159d37ad86c49905b60"
+      },
+      "decisions": [
+        {
+          "question": "maps",
+          "tier": 3,
+          "entries": [
+            "Petal Maps",
+            "Windows Maps",
+            "BlackBerry Maps",
+            "iGO",
+            "Karta GPS",
+            "MapFactor",
+            "Navigon",
+            "Ovi Maps=Nokia Maps"
+          ],
+          "basis": "Navigation application rows document maps/routing capabilities; historical services allowed."
+        },
+        {
+          "question": "maps",
+          "tier": 4,
+          "entries": [
+            "Trip4YouMaps"
+          ],
+          "basis": "Named route/map application in the navigation comparison."
+        }
+      ]
+    },
+    {
+      "url": "https://www.pathao.com/",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:06:02.077172+00:00",
+        "finalUrl": "https://www.pathao.com/",
+        "responseSha256": "cdd682312fa2401299aac21dc55c9e0a9c4ffccd13c3c8205815254a535a1985",
+        "error": null,
+        "extractedTextSha256": "549726ada2eccba07db9960cb83778552659ac2bae51907d2e61425fc1f46aef"
+      },
+      "decisions": [
+        {
+          "question": "ride-hailing",
+          "tier": 3,
+          "entries": [
+            "Pathao"
+          ],
+          "basis": "Official service page offers Bike and Car rides in Bangladesh."
+        }
+      ]
+    },
+    {
+      "url": "https://pickme.lk/services/ride",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:32:51.847743+00:00",
+        "finalUrl": "https://pickme.lk/services/ride/",
+        "responseSha256": "454a4a4482096923f0eff2c7922b514f2ded9ded2a79fbe08f767813f3bbd6df",
+        "error": null,
+        "extractedTextSha256": "09f9e7081d2ff2e63c0f685a1a4a6c5e4244322723f40a00a812cf431c3e91ec"
+      },
+      "decisions": [
+        {
+          "question": "ride-hailing",
+          "tier": 3,
+          "entries": [
+            "PickMe"
+          ],
+          "basis": "Official Sri Lankan ride service documents app booking and vehicle selection."
+        }
+      ]
+    },
+    {
+      "url": "https://yassir.com/ride-hailing",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:32:52.092948+00:00",
+        "finalUrl": "https://yassir.com/ride-hailing/",
+        "responseSha256": "e560adbb2662597e86fd0c4c633220ce5d71c96aef50b86502c90fdc08265a1f",
+        "error": null,
+        "extractedTextSha256": "f1323bf51433e691f04729bb1b381906779b4dc8e409c93d66eb65bf295ae6ce"
+      },
+      "decisions": [
+        {
+          "question": "ride-hailing",
+          "tier": 3,
+          "entries": [
+            "Yassir"
+          ],
+          "basis": "Official service offers app-booked car rides with multiple service classes."
+        }
+      ]
+    },
+    {
+      "url": "https://www.bbc.com/news/articles/c62znepddq4o",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:32:52.284519+00:00",
+        "finalUrl": "https://www.bbc.com/news/articles/c62znepddq4o",
+        "responseSha256": "3fc1e0f050ea5e9b35b2836e086b0c58b0596b0ba48b58880de875ca69219d54",
+        "error": null,
+        "extractedTextSha256": "291e2b90bfdfb0e33ee80142970fed931b8cf9c1f1639ed67047058535a87b3c"
+      },
+      "decisions": [
+        {
+          "question": "ride-hailing",
+          "tier": 3,
+          "entries": [
+            "BluSmart"
+          ],
+          "basis": "BBC describes the former Indian electric ride-hailing service and its suspension of bookings; historical services qualify."
+        }
+      ]
+    },
+    {
+      "url": "https://apps.apple.com/us/app/obhai/id1301252711",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:32:52.867721+00:00",
+        "finalUrl": null,
+        "responseSha256": null,
+        "error": "HTTP Error 429: Too Many Requests",
+        "extractedTextSha256": null
+      },
+      "decisions": [
+        {
+          "question": "ride-hailing",
+          "tier": 4,
+          "entries": [
+            "OBHAI"
+          ],
+          "basis": "Developer's app listing offers CNG auto-rickshaw and car ride booking."
+        }
+      ]
+    },
+    {
+      "url": "https://docs.gpt4all.io/gpt4all_desktop/chats.html",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:16:54.698742+00:00",
+        "finalUrl": "https://docs.gpt4all.io/gpt4all_desktop/chats.html",
+        "responseSha256": "e8074cb3c499b28b12b8586245d4e341b4fd14a672bf08cd0e669769cad9aafa",
+        "error": null,
+        "extractedTextSha256": "e7ca6c352814ccdc30435d6967d1f5d26aac60003ad3dfbac858dbbbd6652d22"
+      },
+      "decisions": [
+        {
+          "question": "ai-chat",
+          "tier": 3,
+          "entries": [
+            "GPT4All"
+          ],
+          "basis": "Official documentation describes desktop chats with locally running language models."
+        }
+      ]
+    },
+    {
+      "url": "https://support.google.com/notebooklm/answer/16179559?hl=en",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:16:54.698997+00:00",
+        "finalUrl": "https://support.google.com/gemininotebook/answer/16179559?hl=en",
+        "responseSha256": "05faaa12ce4c56481f3ef28323479677f75fb4a634804f6be63f7d6afefb4ecb",
+        "error": null,
+        "extractedTextSha256": "6710b897e277d0df07dbbfc38ad61f9a3b73feddacad943ef84d5d8fe22874d6"
+      },
+      "decisions": [
+        {
+          "question": "ai-chat",
+          "tier": 2,
+          "entries": [
+            "NotebookLM=Google NotebookLM=Gemini Notebook"
+          ],
+          "basis": "Official NotebookLM help URL resolves to Gemini Notebook chat documentation, describing source-grounded conversational chat."
+        }
+      ]
+    },
+    {
+      "url": "https://openai.com/index/introducing-4o-image-generation/",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:06:00.273674+00:00",
+        "finalUrl": "https://openai.com/index/introducing-4o-image-generation/",
+        "responseSha256": "85fb0c80d9b8a1e00fe35a254c858f0695baa1790d6550f3e3ac99947181e53f",
+        "error": null,
+        "extractedTextSha256": "0695451d7f7ebbf48ebc1fdfe6900dbe4e6942eebd472762def947818e1fd22e"
+      },
+      "decisions": [
+        {
+          "question": "ai-images",
+          "tier": 1,
+          "entries": [
+            "GPT-4o Image Generation=4o Image Generation"
+          ],
+          "basis": "Official announcement describes native GPT-4o image generation."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Text-to-image_model",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:03:41.528793+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/Text-to-image_model",
+        "responseSha256": "23284370100c8ab33d50556aa8f0f822b56c228d4fc847b8667041eda8d8e18e",
+        "error": null,
+        "extractedTextSha256": "e84deb2b5ce4c1f2630277cdb4069329ec219f0962fb88c5912fb5a4e7230682"
+      },
+      "decisions": [
+        {
+          "question": "ai-images",
+          "tier": 2,
+          "entries": [
+            "GPT Image 1=gpt-image-1"
+          ],
+          "basis": "Table names OpenAI's GPT Image 1 image-generation model."
+        },
+        {
+          "question": "ai-images",
+          "tier": 2,
+          "entries": [
+            "DALL-E 2",
+            "DALL-E 3",
+            "Stable Diffusion 3=SD3",
+            "Stable Diffusion 3.5=SD3.5"
+          ],
+          "basis": "Named image-model versions in the article/table; versions qualify as models under this boundary."
+        },
+        {
+          "question": "ai-images",
+          "tier": 4,
+          "entries": [
+            "HiDream"
+          ],
+          "basis": "Table identifies released text-to-image model HiDream, April 2025, by HiDream-AI."
+        }
+      ]
+    },
+    {
+      "url": "https://stability.ai/blog/stable-diffusion-sdxl-1-announcement",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:32:53.625178+00:00",
+        "finalUrl": "https://stability.ai/news-updates/stable-diffusion-sdxl-1-announcement",
+        "responseSha256": "e0fde06e38a8bde82a16bebe1c1386b8c9fae674f5e65036fe84cfe20567143d",
+        "error": null,
+        "extractedTextSha256": "0fbfe27e68b1614f779c2ec3ab72a42acc5f23d48f9d327dad2d59634fe0dec7"
+      },
+      "decisions": [
+        {
+          "question": "ai-images",
+          "tier": 2,
+          "entries": [
+            "Stable Diffusion XL=SDXL"
+          ],
+          "basis": "Official SDXL 1.0 release announces downloadable text-to-image generation model weights."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/List_of_password_managers",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:03:41.795296+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/List_of_password_managers",
+        "responseSha256": "563e8d43a5aa583b7e10fd19fc9bcfa573a6c3d5d921b06b596be192bb269703",
+        "error": null,
+        "extractedTextSha256": "575018251fe29c6d0cd5c4873123a54f1cd6aa3b883729a9ad7d2240fcd313db"
+      },
+      "decisions": [
+        {
+          "question": "passwords",
+          "tier": 3,
+          "entries": [
+            "Firefox Lockwise=Lockwise",
+            "KeePassX",
+            "Microsoft Autofill",
+            "Myki"
+          ],
+          "basis": "Named stored-password managers, including deprecated products."
+        },
+        {
+          "question": "passwords",
+          "tier": 5,
+          "entries": [
+            "Meldium",
+            "Mitro",
+            "oneID"
+          ],
+          "basis": "Historical password-manager rows; past apps now explicitly allowed in wording."
+        }
+      ]
+    },
+    {
+      "url": "https://www.barebones.com/products/yojimbo/tour-encryption.html",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:32:49.961035+00:00",
+        "finalUrl": "https://www.barebones.com/products/yojimbo/tour-encryption.html",
+        "responseSha256": "ac7364345bf3aa4c0c460d25073498abe7b14b1a4be9ff09ff9f253171de5aab",
+        "error": null,
+        "extractedTextSha256": "5f7b463d21c98efdb9231d828abf0753013eec5f5dc38cd50b329b01ed6e71bd"
+      },
+      "decisions": [
+        {
+          "question": "passwords",
+          "tier": 3,
+          "entries": [
+            "Yojimbo"
+          ],
+          "basis": "Official tour documents dedicated Password items, encrypted by default and unlocked for viewing with a master password."
+        }
+      ]
+    },
+    {
+      "url": "https://support.apple.com/guide/keychain-access/if-you-need-to-update-your-keychain-password-kyca2429/mac",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:32:53.746665+00:00",
+        "finalUrl": "https://support.apple.com/guide/keychain-access/if-you-need-to-update-your-keychain-password-kyca2429/mac",
+        "responseSha256": "eaa1755560383dae310b7bca617e7266d1d44796e5464d38910c8d1a7bfa0223",
+        "error": null,
+        "extractedTextSha256": "dc9cf033812bcdbd3110a4dee39885ba442e9de56e0a39278b76c2e9f67645cd"
+      },
+      "decisions": [
+        {
+          "question": "passwords",
+          "tier": 3,
+          "entries": [
+            "Keychain Access"
+          ],
+          "basis": "Official instructions describe passwords saved in the keychain and managing them through Keychain Access."
+        }
+      ]
+    },
+    {
+      "url": "https://help.vivaldi.com/desktop/privacy/password-management/",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:11:48.516026+00:00",
+        "finalUrl": "https://help.vivaldi.com/desktop/privacy/password-management/",
+        "responseSha256": "efd2b4564bfc5701da78049da15c7be42db9dfcae42418589ffa41def9838487",
+        "error": null,
+        "extractedTextSha256": "7cae02575213f4e20fc281b505afa66ab268c318472efc7ad96d80cbb5a8ff1c"
+      },
+      "decisions": [
+        {
+          "question": "passwords",
+          "tier": 3,
+          "entries": [
+            "Vivaldi"
+          ],
+          "basis": "Official browser help documents saving and managing account passwords."
+        }
+      ]
+    },
+    {
+      "url": "https://www.pcmatic.com/",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:06:00.879206+00:00",
+        "finalUrl": "https://www.pcmatic.com/",
+        "responseSha256": "356809df35120f9407ae2a299931f1ce299ed1a92c7a7a65fe163e794f753506",
+        "error": null,
+        "extractedTextSha256": "61d78121f9fa5eea905ed0f95b73d0bac820a34ff9f20e977971faaa41de2d24"
+      },
+      "decisions": [
+        {
+          "question": "antivirus",
+          "tier": 3,
+          "entries": [
+            "PC Matic"
+          ],
+          "basis": "Official product describes antivirus, malware protection and application allowlisting."
+        }
+      ]
+    },
+    {
+      "url": "https://www.totaldefense.com/",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:06:01.450888+00:00",
+        "finalUrl": "https://www.totaldefense.com/",
+        "responseSha256": "d69ea0dd7e03a34abe3e325ff4a503be3b2b698cdee98d216672df58b32fd3a9",
+        "error": null,
+        "extractedTextSha256": "77daa3f1eaf24057abb54365aebecc6a1e42ca9b036ffbc053e58c0da808ff1a"
+      },
+      "decisions": [
+        {
+          "question": "antivirus",
+          "tier": 4,
+          "entries": [
+            "Total Defense"
+          ],
+          "basis": "Official Essential Anti-Virus and Internet Security products protect against malware."
+        }
+      ]
+    },
+    {
+      "url": "https://www.zonealarm.com/software/free-antivirus",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:11:47.998310+00:00",
+        "finalUrl": "https://www.zonealarm.com/software/free-antivirus",
+        "responseSha256": "2d085ed8194d3ee939e6fe925ffd49a2956e3b0a7615bbbe8667fff46afa0c81",
+        "error": null,
+        "extractedTextSha256": "c8ca31dd4c748d4d110fb96f804b701e37578fcdb96be50b845e363ea74888d6"
+      },
+      "decisions": [
+        {
+          "question": "antivirus",
+          "tier": 3,
+          "entries": [
+            "ZoneAlarm Free Antivirus=ZoneAlarm Antivirus=ZoneAlarm"
+          ],
+          "basis": "Official product provides antivirus and anti-spyware protection."
+        }
+      ]
+    },
+    {
+      "url": "https://www.av-test.org/en/antivirus/home-windows/manufacturer/bullguard/",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:11:48.232369+00:00",
+        "finalUrl": "https://www.av-test.org/en/antivirus/home-windows/manufacturer/bullguard/",
+        "responseSha256": "5277e292786c88e472150a56f03e1cf36d96340a677b0b8a56a21f1b3022b675",
+        "error": null,
+        "extractedTextSha256": "8a95acd1a6afb19ff1c1fa43cf2172964abab84ba6aa0da0b09737c1e0318afa"
+      },
+      "decisions": [
+        {
+          "question": "antivirus",
+          "tier": 4,
+          "entries": [
+            "BullGuard"
+          ],
+          "basis": "Independent AV-TEST records tests of BullGuard Internet Security."
+        }
+      ]
+    },
+    {
+      "url": "https://privadovpn.com/",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:06:01.682350+00:00",
+        "finalUrl": "https://privadovpn.com/",
+        "responseSha256": "412c2dce4b848543163579ec3d22c8ab47628ef803cf5ba6f8ce6171296fc407",
+        "error": null,
+        "extractedTextSha256": "1cf10e5fe1b89981580069b3939d57562a45f1ab6d9da6b897d1c4d664766fea"
+      },
+      "decisions": [
+        {
+          "question": "vpn",
+          "tier": 3,
+          "entries": [
+            "PrivadoVPN"
+          ],
+          "basis": "Official product offers VPN servers and encrypted connections."
+        }
+      ]
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Comparison_of_virtual_private_network_services",
+      "retrieval": {
+        "retrievedAt": "2026-12-04T19:03:42.035719+00:00",
+        "finalUrl": "https://en.wikipedia.org/wiki/Comparison_of_virtual_private_network_services",
+        "responseSha256": "3793bd733703cb301751e752cf1db618b5cc47f527cf622c4cff9fa34b3eb32b",
+        "error": null,
+        "extractedTextSha256": "961d92c22184af280a5189b081e60356822805ef658340a0a41b6ce4d085cc1e"
+      },
+      "decisions": [
+        {
+          "question": "vpn",
+          "tier": 4,
+          "entries": [
+            "NymVPN",
+            "Amnezia VPN",
+            "SaferVPN"
+          ],
+          "basis": "Named VPN service entries and protocol/service features, including past services."
+        }
+      ]
+    }
+  ]
+}

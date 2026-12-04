@@ -1,4 +1,5 @@
 import type { QuestionDefinition } from "./types";
+import { applyCoverageReview } from "./coverage-review";
 
 // Snapshot 2026-12: published eligibility and editorial rarity are immutable.
 // Semicolons separate entities; = separates explicitly reviewed alternate names.
@@ -260,7 +261,7 @@ export const originalQuestionDefinitions: QuestionDefinition[] = [
 ];
 
 // Corrections are new published versions; saved v1 dives keep their snapshots.
-export const questionDefinitions: QuestionDefinition[] = originalQuestionDefinitions.map((question) => {
+export const correctedQuestionDefinitions: QuestionDefinition[] = originalQuestionDefinitions.map((question) => {
   if (question.id === "game-makers") {
     const tiers = question.tiers;
     return {
@@ -281,3 +282,5 @@ export const questionDefinitions: QuestionDefinition[] = originalQuestionDefinit
   }
   return question;
 });
+
+export const questionDefinitions = applyCoverageReview(correctedQuestionDefinitions);

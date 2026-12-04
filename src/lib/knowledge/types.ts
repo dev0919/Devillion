@@ -1,6 +1,12 @@
 import type { CategoryId } from "../prompts/types";
 
 export type EntityKind = "software" | "service" | "brand" | "device" | "language";
+export type EligibilityEvidence = {
+  source: string;
+  /** Source section/product and the fact establishing eligibility; not a quotation. */
+  basis: string;
+  reviewedAt: string;
+};
 export type QuestionDefinition = {
   id: string;
   version?: string;
@@ -14,6 +20,8 @@ export type QuestionDefinition = {
   tiers: readonly [string, string, string, string, string, string];
   /** Related input -> eligible entity. Always requires confirmation. */
   clarifications?: Readonly<Record<string, string>>;
+  /** Individually addressable evidence. Absence means legacy/unreviewed, not verified. */
+  evidence?: Readonly<Record<string, readonly EligibilityEvidence[]>>;
 };
 
 export type TechEntity = {
@@ -29,4 +37,5 @@ export type EligibilityEdge = {
   relation: "qualifies-for";
   tier: number;
   sources: readonly string[];
+  evidence: readonly EligibilityEvidence[];
 };

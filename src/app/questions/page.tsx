@@ -23,6 +23,10 @@ export default function QuestionsPage() {
           Techillion currently has {PROMPTS.length} active questions. {DAILY_PROMPTS.length} are eligible for the daily dive;
           specialist and taxonomy-heavy prompts stay available for future packs and archive play.
         </p>
+        <p className="mt-3 text-sm text-muted">
+          Answer lists are curated and versioned, and may still miss valid answers. Counts describe the current bank;
+          a daily quiz or saved dive already opened uses its published version.
+        </p>
       </div>
 
       <div className="mb-10 grid gap-3 sm:grid-cols-4">
@@ -62,7 +66,8 @@ export default function QuestionsPage() {
                         </div>
                          <h3 className="mt-2 font-semibold leading-snug">{prompt.text}</h3>
                          <p className="mt-2 text-xs text-muted">{prompt.answers.length} accepted answers{prompt.cluster ? ` · ${prompt.cluster}` : ""}</p>
-                         {prompt.boundary && <p className="mt-2 text-xs text-muted">{prompt.boundary}</p>}
+                          {prompt.boundary && <p className="mt-2 text-xs text-muted">{prompt.boundary}</p>}
+                          {prompt.knowledgeVersion && <p className="mt-2 mono text-xs text-muted">Answer bank {prompt.knowledgeVersion}</p>}
                         {availability === "pack-only" && <p className="mt-2 text-xs text-muted">{promptPackReason(prompt)}</p>}
                       </div>
                     </article>

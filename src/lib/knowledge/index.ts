@@ -1,6 +1,6 @@
 import "server-only";
 import type { Prompt } from "../prompts/types";
-import { originalQuestionDefinitions, questionDefinitions } from "./questions";
+import { correctedQuestionDefinitions, originalQuestionDefinitions, questionDefinitions } from "./questions";
 import { identityKey } from "./normalize";
 import type { EligibilityEdge, QuestionDefinition, TechEntity } from "./types";
 
@@ -23,7 +23,9 @@ for (const question of definitions) {
       entity.aliases = [...new Set([...entity.aliases, ...aliases])];
       if (!entity.kinds.includes(question.kind)) entity.kinds.push(question.kind);
       entities.set(id, entity);
-      edges.push({ entityId: id, questionId: question.id, relation: "qualifies-for", tier, sources: question.sources });
+      const evidence = question.evidence?.[id] ?? [];
+      edges.push({ entityId: id, questionId: question.id, relation: "qualifies-for", tier,
+        sources: evidence.length ? [...new Set(evidence.map((item) => item.source))] : question.sources, evidence });
     }
   });
 }
@@ -70,7 +72,12 @@ const current = compile(questionDefinitions);
 export const TECH_ENTITIES: readonly TechEntity[] = current.entities;
 export const ELIGIBILITY_EDGES: readonly EligibilityEdge[] = current.edges;
 export const broadPrompts = current.prompts;
-export const historicalBroadPrompts = compile(originalQuestionDefinitions).prompts
+// Compile each entire published registry separately: its shared aliases were also
+// part of the snapshot. Compiling old and new definitions together mutates history.
+export const historicalBroadPrompts = [...new Map([
+  ...compile(originalQuestionDefinitions).prompts,
+  ...compile(correctedQuestionDefinitions).prompts,
+].map((prompt) => [prompt.id, prompt])).values()]
   .filter((prompt) => !broadPrompts.some((current) => current.id === prompt.id));
 const knownNames = new Set(TECH_ENTITIES.flatMap((entity) => [entity.name, ...entity.aliases].map(identityKey)));
 export function isKnownEntityName(input: string): boolean { return knownNames.has(identityKey(input)); }

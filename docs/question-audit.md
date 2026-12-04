@@ -1,7 +1,17 @@
 # Techillion question audit
 
-Updated 2026-12-04. The shipped content model now contains 35 broad Daily questions,
+Updated 2026-12-05. The content model contains 35 broad Daily questions,
 214 legacy pack-only questions, and preserved historical versions.
+
+## December 5 coverage expansion
+
+See [the all-35-question review](coverage-review-2026-12-05.md) for sources,
+per-question counts, boundary decisions, deferred candidates and limitations.
+The v3 bank adds 759 eligibility relationships and removes one, reaching 2,385
+relationships across 2,245 entities. All 37 published v1/v2 snapshots are preserved.
+New relationships have individual evidence records; 1,625 inherited relationships
+remain without individual re-verification. Already-published daily sets retain
+their original bank. The earlier release figures below are historical.
 
 ## December broad-question release
 

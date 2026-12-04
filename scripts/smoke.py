@@ -52,6 +52,7 @@ RARE = {
     "Name an AI assistant or app you can chat with.": "ELIZA",
     "Name an AI tool or model that can generate images.": "Kandinsky",
     "Name an app that can save and manage your passwords.": "pass",
+    "Name an app people have used to save and manage passwords.": "pass",
     "Name an antivirus or anti-malware product.": "K7 Total Security",
     "Name a VPN service.": "CactusVPN",
     "You need to send a request to an API. Name a tool you could use.": "Hurl",
