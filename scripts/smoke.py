@@ -39,6 +39,7 @@ RARE = {
     "Name a website or app where people learn to code.": "Boot.dev",
     "Name a brand that has sold mobile phones.": "Jolla",
     "Name a brand that has sold personal computers.": "Acorn",
+    "Name a brand that has sold desktop or laptop computers.": "Acorn",
     "Name a brand that has sold headphones or earphones.": "Meze Audio",
     "Name a brand that has sold standalone cameras.": "Alpa",
     "Name a video game console, past or present.": "Vectrex",

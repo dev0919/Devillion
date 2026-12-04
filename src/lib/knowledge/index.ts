@@ -1,16 +1,17 @@
 import "server-only";
 import type { Prompt } from "../prompts/types";
-import { questionDefinitions } from "./questions";
+import { originalQuestionDefinitions, questionDefinitions } from "./questions";
 import { identityKey } from "./normalize";
-import type { EligibilityEdge, TechEntity } from "./types";
+import type { EligibilityEdge, QuestionDefinition, TechEntity } from "./types";
 
 export const KNOWLEDGE_VERSION = "2026-12-v1";
+function compile(definitions: QuestionDefinition[]) {
 const entities = new Map<string, TechEntity>();
 const edges: EligibilityEdge[] = [];
 
 // First collect identities globally. Only explicit canonical identity creates a
 // node; similar names, manufacturers and products never merge automatically.
-for (const question of questionDefinitions) {
+for (const question of definitions) {
   const seen = new Set<string>();
   question.tiers.forEach((band, tier) => {
     for (const entry of band.split(";")) {
@@ -27,14 +28,10 @@ for (const question of questionDefinitions) {
   });
 }
 
-export const TECH_ENTITIES: readonly TechEntity[] = [...entities.values()];
-export const ELIGIBILITY_EDGES: readonly EligibilityEdge[] = edges;
-const knownNames = new Set(TECH_ENTITIES.flatMap((entity) => [entity.name, ...entity.aliases].map(identityKey)));
-export function isKnownEntityName(input: string): boolean { return knownNames.has(identityKey(input)); }
 
 // Immutable deployment snapshot. Adding an alias or eligibility edge requires
 // a new version before publishing; old question definitions remain available.
-export const broadPrompts: Prompt[] = questionDefinitions.map((question) => {
+const prompts: Prompt[] = definitions.map((question) => {
   const answers = edges.filter((edge) => edge.questionId === question.id).map((edge) => {
     const entity = entities.get(edge.entityId)!;
     return { entityId: entity.id, value: entity.name, aliases: [...entity.aliases], tier: edge.tier };
@@ -54,15 +51,26 @@ export const broadPrompts: Prompt[] = questionDefinitions.map((question) => {
     return [identityKey(input), answer.value];
   }));
   return {
-    id: `everyday-${question.id}-${KNOWLEDGE_VERSION}`,
+    id: `everyday-${question.id}-${question.version ?? KNOWLEDGE_VERSION}`,
     category: question.category,
     cluster: question.cluster,
     text: question.text,
     boundary: question.boundary,
-    knowledgeVersion: KNOWLEDGE_VERSION,
+    knowledgeVersion: question.version ?? KNOWLEDGE_VERSION,
     reference: answers.find((answer) => answer.tier === 5)!.value,
     researchSources: question.sources,
     corrections,
     answers,
   };
 });
+return { entities: [...entities.values()], edges, prompts };
+}
+
+const current = compile(questionDefinitions);
+export const TECH_ENTITIES: readonly TechEntity[] = current.entities;
+export const ELIGIBILITY_EDGES: readonly EligibilityEdge[] = current.edges;
+export const broadPrompts = current.prompts;
+export const historicalBroadPrompts = compile(originalQuestionDefinitions).prompts
+  .filter((prompt) => !broadPrompts.some((current) => current.id === prompt.id));
+const knownNames = new Set(TECH_ENTITIES.flatMap((entity) => [entity.name, ...entity.aliases].map(identityKey)));
+export function isKnownEntityName(input: string): boolean { return knownNames.has(identityKey(input)); }

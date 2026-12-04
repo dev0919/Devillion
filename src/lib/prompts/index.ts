@@ -16,7 +16,7 @@ import { programmingBank } from "./sets/programming";
 import { securityBank } from "./sets/security";
 import { startupBank } from "./sets/startups";
 import { expandAuditedPrompt } from "./answer-expansions";
-import { broadPrompts } from "../knowledge";
+import { broadPrompts, historicalBroadPrompts } from "../knowledge";
 
 export { CATEGORIES, type CategoryId, type Prompt, type AnswerSpec } from "./types";
 
@@ -296,6 +296,7 @@ export function promptPackReason(prompt: Prompt): string | null {
 // Saved dives and archives retain their original prompt IDs and answer sets.
 const allPrompts: Prompt[] = [
   ...PROMPTS,
+  ...historicalBroadPrompts,
   ...culture.filter((legacyPrompt) => !PROMPTS.some(({ id }) => id === legacyPrompt.id)),
   ...practical,
   ...programming,

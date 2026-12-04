@@ -3,6 +3,7 @@ import type { CategoryId } from "../prompts/types";
 export type EntityKind = "software" | "service" | "brand" | "device" | "language";
 export type QuestionDefinition = {
   id: string;
+  version?: string;
   category: CategoryId;
   cluster: string;
   kind: EntityKind;

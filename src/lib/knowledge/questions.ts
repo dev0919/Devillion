@@ -3,7 +3,7 @@ import type { QuestionDefinition } from "./types";
 // Snapshot 2026-12: published eligibility and editorial rarity are immutable.
 // Semicolons separate entities; = separates explicitly reviewed alternate names.
 // Historical/discontinued products qualify wherever the boundary says so.
-export const questionDefinitions: QuestionDefinition[] = [
+export const originalQuestionDefinitions: QuestionDefinition[] = [
   {
     id: "browsers", category: "internet", cluster: "web", kind: "software",
     text: "Name a web browser, past or present.",
@@ -258,3 +258,26 @@ export const questionDefinitions: QuestionDefinition[] = [
     tiers: ["NordVPN;ExpressVPN;Surfshark;Proton VPN=ProtonVPN", "Mullvad;Private Internet Access=PIA;CyberGhost;TunnelBear;Windscribe", "Hotspot Shield;IPVanish;hide.me;PureVPN;VyprVPN;Astrill;IVPN;Mozilla VPN", "AirVPN;AzireVPN;OVPN;Perfect Privacy;TorGuard;PrivateVPN;StrongVPN;FastestVPN;Norton Secure VPN", "Avast SecureLine VPN=Avast VPN;AVG Secure VPN=AVG VPN;McAfee Safe Connect;Bitdefender VPN;F-Secure Freedome;Kaspersky VPN;TunnelGuru;VPN Unlimited;Speedify", "CactusVPN;Trust.Zone;BolehVPN;ZoogVPN;HideIPVPN;VPN.ac;SlickVPN;LiquidVPN;RiseupVPN;Psiphon"],
   },
 ];
+
+// Corrections are new published versions; saved v1 dives keep their snapshots.
+export const questionDefinitions: QuestionDefinition[] = originalQuestionDefinitions.map((question) => {
+  if (question.id === "game-makers") {
+    const tiers = question.tiers;
+    return {
+      ...question, version: "2026-12-v2",
+      sources: [...question.sources, "https://nazara.com/media-coverage/gaming-firm-nazara-keen-to-launch-high-quality-made-in-india-games-through-its-publishing-vertical"],
+      tiers: [tiers[0], tiers[1], tiers[2], tiers[3], `${tiers[4]};Nazara Technologies=Nazara=Nazara Publishing`, tiers[5]],
+    };
+  }
+  if (question.id === "computer-brands") {
+    const tiers = question.tiers;
+    return {
+      ...question, version: "2026-12-v2",
+      text: "Name a brand that has sold desktop or laptop computers.",
+      sources: [...question.sources, "https://www.realme.com/in/realme-book"],
+      tiers: [tiers[0], tiers[1], tiers[2], `${tiers[3]};Realme`, tiers[4], tiers[5]],
+      clarifications: { ...question.clarifications, "realme book": "Realme" },
+    };
+  }
+  return question;
+});

@@ -184,8 +184,8 @@ keeps all players on the same round.
 ## Content
 
 The inventory contains 249 active prompts: **35 broad Daily questions** and 214 legacy pack-only
-questions. Daily questions have **33–62 eligible answers each** (1,625 eligibility edges across
-1,538 shared entities), explicit category boundaries, aliases, and six editorial rarity bands.
+questions. Daily questions have **33–63 eligible answers each** (1,627 eligibility edges across
+1,539 shared entities), explicit category boundaries, aliases, and six editorial rarity bands.
 Older definitions stay available to saved games. `/questions` exposes categories, answer counts,
 topic clusters, and Daily eligibility without publishing the answer lists.
 

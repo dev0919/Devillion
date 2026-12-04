@@ -182,6 +182,11 @@ try {
     assert.ok(prompt.answers.filter((answer) => answer.tier <= 1).length >= 5, `${prompt.id}: needs familiar entry points`);
   }
   const everyday = (slug) => getPrompt(`everyday-${slug}-2026-12-v1`);
+  assert.equal(scoreAnswer(everyday("notes"), "Evernote").matched, true);
+  assert.equal(scoreAnswer(getPrompt("everyday-game-makers-2026-12-v2"), "Nazara Technologies").matched, true);
+  assert.equal(scoreAnswer(getPrompt("everyday-computer-brands-2026-12-v2"), "Realme").matched, true);
+  assert.equal(scoreAnswer(everyday("game-makers"), "Nazara Technologies").matched, false, "published v1 snapshot is preserved");
+  assert.equal(scoreAnswer(everyday("computer-brands"), "Realme").matched, false, "published v1 snapshot is preserved");
   for (const [slug, input, target] of [
     ["code-editors", "Vusial Studio Code", "Visual Studio Code"],
     ["phone-brands", "Samsnug", "Samsung"],

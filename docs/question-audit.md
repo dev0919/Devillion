@@ -5,6 +5,11 @@ Updated 2026-12-04. The shipped content model now contains 35 broad Daily questi
 
 ## December broad-question release
 
+December 4 correction: game-makers v2 adds Nazara Technologies (including Nazara and
+Nazara Publishing); computer-brands v2 adds Realme, verified against realme Book, and
+explicitly asks for desktop or laptop brands. Original v1 snapshots remain available for
+saved dives. Current coverage is 1,627 eligibility edges across 1,539 shared entities.
+
 - Daily questions cover everyday apps, devices, games, shopping, payments, maps, AI, and security.
 - Each has 33–62 accepted entities, averaging 46: 1,625 eligibility edges and 1,538 shared entities.
 - Canonical identities and explicit aliases are shared; eligibility and six editorial rarity tiers

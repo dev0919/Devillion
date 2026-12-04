@@ -242,12 +242,12 @@ everyday-databases-2026-12-v1|Postgres=PostgreSQL;MSSQL=Microsoft SQL Server;Red
 everyday-website-hosting-2026-12-v1|AWS=Amazon Web Services;GCP=Google Cloud;Azure=Microsoft Azure;Neocities;DigitalOcean|Google Chrome;NGINX;HTML
 everyday-learn-coding-2026-12-v1|YouTube;MDN=MDN Web Docs;SQLBolt;LeetCode;Exercism|Netflix;Python;Harvard
 everyday-phone-brands-2026-12-v1|Apple;Samsung;Mi=Xiaomi;RIM=BlackBerry;Unihertz;Micromax|iPhone;Galaxy;Pixel;MacBook;Nintendo
-everyday-computer-brands-2026-12-v1|HP;Hewlett Packard=HP;International Business Machines=IBM;Lenovo;Acorn|MacBook;ThinkPad;Surface;Intel
+everyday-computer-brands-2026-12-v2|HP;Hewlett Packard=HP;International Business Machines=IBM;Lenovo;Acorn;realme=Realme|MacBook;ThinkPad;Surface;Intel;Oppo;Vivo
 everyday-headphones-2026-12-v1|Apple;boat=boAt;B&W=Bowers & Wilkins;B&O=Bang & Olufsen;Truthear|AirPods;Spotify;Canon
 everyday-cameras-2026-12-v1|Fuji=Fujifilm;Canon;RED=RED Digital Cinema;Blackmagic=Blackmagic Design;Voigtländer=Voigtlander|iPhone;Apple;Nintendo
 everyday-consoles-2026-12-v1|PS5=PlayStation 5;Switch=Nintendo Switch;Super Nintendo=SNES;Nintendo Entertainment System=NES;GameCube;Xbox;Playdate|Nintendo;Sony;Atari;Sega;Switchboard
 everyday-operating-systems-2026-12-v1|Windows=Microsoft Windows;Mac OS X=macOS;Android;RHEL=Red Hat Enterprise Linux;OS/2;NixOS|Chrome;Microsoft;Linux Foundation
-everyday-game-makers-2026-12-v1|Nintendo;EA=Electronic Arts;Rockstar=Rockstar Games;Valve;Team Cherry;Finji|Mario;PS5;Minecraft
+everyday-game-makers-2026-12-v2|Nintendo;EA=Electronic Arts;Rockstar=Rockstar Games;Valve;Team Cherry;Finji;Nazara Technologies;Nazara=Nazara Technologies;Nazara Publishing=Nazara Technologies|Mario;PS5;Minecraft
 everyday-shopping-2026-12-v1|Amazon;Flipkart;Myntra;Reverb;Allegro;Discogs|Steam;App Store;Google Play
 everyday-payments-2026-12-v1|GPay=Google Pay;PayPal;BHIM;M-Pesa;TransferWise=Wise;dLocal|Visa;Bitcoin;Mastercard
 everyday-maps-2026-12-v1|Google Maps;Waze;OSM=OpenStreetMap;HERE Maps=HERE WeGo;BRouter;Mapy.cz=Mapy.com|Google;Booking.com;Compass
