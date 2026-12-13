@@ -242,3 +242,9 @@ missing-answer reports.
 
 `scripts/validate-bank.py`, `scripts/test-autocorrect.mjs`, and the smoke answer key check published
 references and answer matching.
+
+## Contributing and license
+
+The project source code is available under the [MIT License](LICENSE). Fonts and other third-party materials retain their own terms.
+
+See the [contribution guide](CONTRIBUTING.md) for proposing questions, improving answer coverage or changing the research workflow.
