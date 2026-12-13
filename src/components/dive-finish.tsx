@@ -125,7 +125,7 @@ export function DiveFinish({
                     {round.answer && round.answer !== "No answer" && <><strong>{round.answer}</strong><span aria-hidden="true"> · </span></>}
                     <span>{roundOutcome(round)}</span>
                   </p>
-                  <p className="dive-finish-round-answer">Answer: <strong>{round.reference}</strong></p>
+                  <p className="dive-finish-round-answer">Example answer · <strong>{round.reference}</strong></p>
                  {!round.matched && round.answer && round.answer !== "No answer" ? (
                    <button type="button" className="dive-finish-report" onClick={() => void onReportAnswer(round)}>
                      Report a valid answer
@@ -139,9 +139,10 @@ export function DiveFinish({
         </section>
 
         {daily && summary.day && <NextDaily day={summary.day} onReady={onNextDaily} />}
-        {daily && !isGuest && (
+        {daily && (
           <div className="dive-finish-secondary">
-            <Link href="/friends">Friends</Link>
+            {isGuest ? <Link href="/leaderboard">Leaderboard</Link> : <Link href="/friends">Friends</Link>}
+            <Link href="/rules">How to play</Link>
           </div>
         )}
       </section>

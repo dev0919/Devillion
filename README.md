@@ -1,17 +1,48 @@
 # Techillion
 
-**One in a techillion.** A daily game about apps, devices, games, AI, and everyday technology with seven prompts a day,
-twenty-five seconds each, and the obvious answer scores nothing.
+**Seven questions. Twenty-five seconds each. How deep does your tech knowledge go?**
 
-Built with Next.js 16 (App Router), React 19, Tailwind 4, and managed Postgres on Neon.
-Local development can use SQLite through Node's built-in `node:sqlite` driver.
+Think of a company that built a rival to ChatGPT. You probably have one in mind already. Now imagine a friend just gave the same answer. What would you say next?
+
+That second answer is the idea behind Techillion. Everyone plays the same daily set and types one answer per round. A familiar answer can be correct and still earn zero points. A less obvious one can earn up to 25.
+
+[Run the game](#getting-started) · [Explore the research](scripts/discovery/README.md) · [Read the design decisions](docs/cto-design-review.md)
+
+## What we're trying to build
+
+We want a daily tech game where a casual player can get started in seconds and an enthusiast still has a reason to think. The best rounds leave you wondering how you forgot an answer you knew.
+
+The harder engineering problem is keeping the questions good over time. A dataset can give us hundreds of eligible answers to a question nobody wants to play. A popular discussion can be fun precisely because there is no objectively right answer. We're building a way to find ideas in real conversations, test them with people and turn only the ones we can judge fairly into scored rounds.
+
+## How a question gets into the game
+
+1. **Find a hook.** Look for discussions where people volunteer different answers. The [first study](docs/discovery/threads.csv) covers 100 Hacker News and Reddit threads and 3,982 sampled replies. We manually coded [176 replies](docs/discovery/mentions.csv). These communities lean toward programmers and gamers.
+2. **Write the rule.** Decide what players should name and what counts. For example, a game based on a movie and a movie adapted from a game are different questions. A shared title can hide the difference.
+3. **Check the answers.** Review source links, aliases and edge cases. A mention in a thread is a lead. An editor checks whether it fits the rule.
+4. **Test the wording.** Give players 25 seconds without showing examples. Can they think of two answers in ten seconds? Do they want another round? These are questions we're testing.
+5. **Publish a version.** Scored rounds use server-side answer lists and fixed point tiers. New versions preserve the old definitions so earlier results can still be replayed. No live AI model decides whether an answer counts.
+
+**Current status.** The game is playable. Rarity tiers are editorial estimates. The research desk and draft reviews are local experiments. Approving a wording test does not put a question on the daily leaderboard.
+
+## Explore the question workshop
+
+After installing dependencies, run any of these commands from the repository root. The review tools bind to the local machine. Keep them private because they expose draft answers and review data.
+
+| Command | What opens |
+| --- | --- |
+| `npm run pitch` | [50 mixed drafts](http://127.0.0.1:3391/) to keep, revise or pass |
+| `npm run pitch:tech` | [20 AI and computing drafts](http://127.0.0.1:3395/) with eight possible answers per question |
+| `npm run discover` | Fetch discussion samples with Python 3 and curl. Requires network access. |
+| `npm run discovery` | [Research desk](http://127.0.0.1:3394/) for reviewing mentions and evidence after collection |
+| `npm run editorial` | [Pilot dashboard](http://127.0.0.1:3386/) with blind tests, reported misses and calendar forecasts |
+
+To browse the original study offline, open [the downloaded report](docs/discovery/index.html) in a browser. To run new experiments, see the [discovery guide](scripts/discovery/README.md) and [pilot guide](docs/editorial-pilot.md). Local votes, player history and participant feedback stay out of Git.
 
 ## How it plays
 
-- Everyone gets the same seven prompts each day (UTC), drawn deterministically and persisted in
-  `daily_sets`. Five-day cycles cover the 35-question bank, with seven distinct topic clusters
-  and at least four categories per day. Selection is independent of server request history;
-  questions can recur across cycle boundaries.
+- Everyone gets the same seven prompts per UTC day. The scheduler checks published dates,
+  avoids repeating a question family within 28 days and aims for seven topic clusters across
+  at least four categories. The first published set is saved in `daily_sets`.
 - Each prompt has 25 seconds, enforced by the server from the moment the prompt is served.
   There is a 2.5 second network grace window; empty or late answers score zero.
 - Answers are matched against a curated alias list per prompt and land on a tier:
@@ -51,6 +82,9 @@ Local development can use SQLite through Node's built-in `node:sqlite` driver.
 
 ## Getting started
 
+The game uses Next.js 16, React 19 and TypeScript. Use Node.js 24 or 26 and npm.
+SQLite works locally without a database service. Hosted installations can use Postgres.
+
 ```bash
 npm install
 npm run dev
@@ -58,9 +92,6 @@ npm run dev
 
 Open <http://localhost:3000>. The SQLite database is created automatically at
 `data/devillion.db` (gitignored; the filename is retained for upgrade compatibility). Sign up, then play today's dive.
-
-Requirements: a Node version with `node:sqlite` support (tested on Node 26.11.1; Node 22.5+ has
-the module behind its experimental flag history, so a current Node 24/26 release is recommended).
 
 ### Environment
 
@@ -183,9 +214,8 @@ keeps all players on the same round.
 
 ## Content
 
-The inventory contains 249 active prompts: **35 broad Daily questions** and 214 legacy pack-only
-questions. Daily questions have **33–63 eligible answers each** (1,627 eligibility edges across
-1,539 shared entities), explicit category boundaries, aliases, and six editorial rarity bands.
+The current inventory contains **438 active prompts**, including **217 eligible for Daily**.
+The remaining 221 sit outside the daily rotation. Review drafts are tracked separately.
 Older definitions stay available to saved games. `/questions` exposes categories, answer counts,
 topic clusters, and Daily eligibility without publishing the answer lists.
 

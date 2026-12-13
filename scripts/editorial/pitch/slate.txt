@@ -1,0 +1,57 @@
+Business|Rivalry|Who’s taken a shot at dethroning Google Search?|A company that launched a general web search engine or search assistant as an alternative. Check launch statements. Exclude site search.
+Gaming|Crossover|Who’s gone from a movie screen to the Fortnite island?|A named movie character with an official playable outfit. Check the outfit catalogue. No fan skins.
+Hardware|Recognition|Which gadgets had a physical click wheel?|A device model with a clickable circular navigation wheel. Confirm with manuals. Test whether the answer pool extends beyond iPods.
+Internet|Time travel|Which websites could you visit before Google existed?|A public website live before Google’s incorporation on 4 September 1998. Require dated archive or launch evidence.
+Engineering|Under the hood|What programming languages has NASA used to fly spacecraft?|A language used for onboard flight software on a named mission. Exclude ground-only software.
+Pop culture|Spotting|What real tech brands can you spot in a Marvel Studios movie?|A legible logo or unambiguous real product in a released feature. Record film and timestamp.
+Origins|Backstory|Which companies got their start in a garage?|Document actual early business work in a garage. A mailing address or a founder’s later photo there is insufficient.
+
+Hardware|Graveyard|What did Apple stop making?|A discontinued Apple hardware line or model. Check the last sale or discontinuation announcement. Accept line names only when the whole line ended.
+Internet|Hidden features|What could you type into Google to make the results page do a trick?|A search phrase with a documented built-in effect or interactive surprise, past or present. Exclude third-party clones.
+Business|People|Where did former PayPal employees go on to become founders?|A company cofounded after documented employment at PayPal. Exclude investments and advisory roles.
+Gaming|Adaptation|Which video games made the jump to live-action TV?|A game or franchise credited as the basis of a released live-action series. Check screen credits.
+Engineering|Breakage|What services went down when one cloud provider had an outage?|A named service whose operator attributed downtime to a cloud provider incident. Require a dated postmortem.
+Origins|Reinvention|Who was selling something else entirely before getting into tech?|A company with a documented first commercial product outside computing and electronics. Define qualifying pivots before release.
+Pop culture|Music|Which artists have performed inside a video game?|A billed artist with an official in-game concert or performance. Soundtrack credits alone do not count.
+
+Internet|Nostalgia|Where could you build a personal homepage before Facebook launched?|A hosted personal-site builder available before February 2004. Check period documentation.
+Engineering|Lineage|Which programming languages borrow their names from people?|A language whose creators credit a real person as the namesake. Include first names and surnames.
+Gaming|Geography|Which real cities can you drive through in a racing game?|A real city identified by name in a released game’s track or map. Exclude fictional stand-ins.
+Business|Near misses|Which companies turned down a takeover bid?|A documented acquisition offer rejected by the target. Rumours and regulatory blocks alone do not count.
+Pop culture|Recognition|Which tech brands put an animal in their logo?|A named tech brand with an official current or historic animal logo. Exclude unrelated mascots.
+Origins|Inside job|What started as a tool for employees and ended up a product anyone could use?|A publicly released product documented as an internal tool first. Exclude ordinary employee beta tests.
+Hardware|Odd design|Which phones hid a keyboard under the screen?|A phone model with a physical typing keyboard revealed by sliding or swivelling the display. Check manuals.
+
+Gaming|Comeback|Which games came back as full remakes?|An original title rebuilt and released as a remake. Require publisher confirmation. Exclude ports and remasters.
+Origins|People|Which tech companies had a teenage founder?|At least one founder under 20 on the documented founding date. Verify dates and founder role.
+Internet|Graveyard|What did Google launch and later shut down?|A Google-launched public product or service whose standalone operation ended. Exclude acquired services and simple renames.
+Hardware|Time travel|What could you plug into a Game Boy besides a game cartridge?|A named hardware accessory designed for the original Game Boy or its successors. Check platform compatibility.
+Business|Money|Who’s crossed a trillion dollars in market value?|A publicly traded company worth US$1 trillion at a daily close. Check historical market cap. Exclude private valuations.
+Engineering|Under the hood|What software helps run Wikipedia behind the scenes?|A named software project documented in Wikimedia’s production infrastructure. Exclude personal editor tools.
+Pop culture|Cameo|Who’s played themselves on Silicon Valley or The Big Bang Theory?|A real person credited as themselves on either TV series. Verify episode credits.
+
+Origins|Geography|Which tech companies started in a university lab?|A company spun out of a named university research project. Being founded by students alone is insufficient.
+Pop culture|Crossover|Which fictional characters have had their own branded phone?|A character featured on an officially licensed phone edition. Exclude cases and downloadable wallpapers.
+Engineering|Open source|What software did a company build in-house and later open-source?|A project developed in-house and later released with an open-source licence.
+Internet|Firsts|Where could you post videos before YouTube arrived?|A site that let users upload public video before YouTube’s first upload in April 2005. Verify archived features.
+Hardware|Recognition|Which phones came with a stylus tucked inside?|A model with a built-in stylus silo and supplied pen. Check original specifications.
+Gaming|Rules|Which video games has a country banned from sale?|A title subject to a documented national sales ban, even if later lifted. Exclude voluntary withdrawals.
+Business|Rivalry|What did Microsoft build to compete with a Google product?|A Microsoft-launched product explicitly positioned against a named Google offering. Require launch coverage.
+
+Pop culture|Sound|Whose music could you hear on a Grand Theft Auto radio station?|A credited recording artist on an official in-game radio playlist. Exclude custom player tracks.
+Business|Acquisition|Which startups did Apple buy before launching a related feature?|Require a confirmed deal and reporting linking the acquired technology to a named Apple feature. Timing alone is insufficient.
+Hardware|Unusual use|Which consumer gadgets have astronauts taken into space?|A named retail device or model documented on a crewed flight. Check mission records or crew interviews.
+Origins|Backstory|Which startups were born at a hackathon?|Require a named event and an initial project built there that became the company. Exclude later competition entries.
+Internet|Identity|Which websites have changed their main domain without changing their name?|A documented primary domain move with the same public brand. Exclude redirects used solely for promotions.
+Gaming|Creation|Which standalone games started life as mods?|An independently released title descended directly from a documented mod. Require developer or publisher history.
+Engineering|Lineage|Which operating systems have used the Linux kernel?|A named released OS or distribution with a documented Linux kernel. Count the product once across versions.
+
+Engineering|Everyday inventions|What can your phone do thanks to a satellite signal?|A distinct user-facing capability directly using satellite reception or transmission. Define equivalences for navigation features.
+Hardware|Nostalgia|Which gadgets could play your music before the iPod came along?|A portable music player brand or model sold before October 2001. Accept analogue and digital devices.
+Pop culture|Adaptation|Which movies got their own licensed video game?|A specific film adapted into an official released game. Exclude games that only share a franchise.
+Gaming|Hidden features|What games let you play another video game inside them?|A host game containing a playable version of a separately released game. Exclude generic minigames.
+Origins|Reinvention|Which apps began as a feature inside another app?|A documented embedded feature later released as a standalone app. Require a product history.
+Business|People|Which companies were founded by someone who left OpenAI?|A founder with documented prior employment at OpenAI. Verify chronology and distinguish employees from investors.
+Internet|Recognition|Which websites let you travel back to an older version of a page?|A service with public web snapshots or a built-in page revision viewer. Verify how users access prior versions.
+
+Wildcard|Unexpected connection|Which filmmaking tools have earned an Academy award for science or technology?|A named technology honoured by the Academy’s Scientific and Technical Awards for filmmaking work. Accept the technology or credited product name.

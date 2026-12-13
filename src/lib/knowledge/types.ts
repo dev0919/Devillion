@@ -1,6 +1,6 @@
 import type { CategoryId } from "../prompts/types";
 
-export type EntityKind = "software" | "service" | "brand" | "device" | "language";
+export type EntityKind = "software" | "service" | "brand" | "device" | "language" | "product" | "function" | "game";
 export type EligibilityEvidence = {
   source: string;
   /** Source section/product and the fact establishing eligibility; not a quotation. */
@@ -10,6 +10,7 @@ export type EligibilityEvidence = {
 export type QuestionDefinition = {
   id: string;
   version?: string;
+  match?: "callable";
   category: CategoryId;
   cluster: string;
   kind: EntityKind;

@@ -18,17 +18,17 @@ function load(file) {
   }, { filename: file });
   return loaded.exports;
 }
-const { broadPrompts, historicalBroadPrompts, ELIGIBILITY_EDGES } = load(path.resolve("src/lib/knowledge/index.ts"));
+const { historicalBroadPrompts, ELIGIBILITY_EDGES } = load(path.resolve("src/lib/knowledge/index.ts"));
 const { EXPANSION_REVIEW, EXPANSION_DEFERRED } = load(path.resolve("src/lib/knowledge/expansion.ts"));
 const { EXPANSION_EVIDENCE } = load(path.resolve("src/lib/knowledge/expansion-evidence.ts"));
-const { DAILY_PROMPTS, PROMPTS } = load(path.resolve("src/lib/prompts/index.ts"));
+const { DAILY_PROMPTS, PROMPTS, getPrompt } = load(path.resolve("src/lib/prompts/index.ts"));
 const { scheduledPromptIds } = load(path.resolve("src/lib/daily-schedule.ts"));
 const { scoreAnswer, suggestAnswer } = load(path.resolve("src/lib/scoring.ts"));
-const prompts = broadPrompts.filter((p) => p.id.includes("-expansion-"));
+const prompts = historicalBroadPrompts.filter((p) => p.id.includes("-expansion-"));
 assert.equal(prompts.length, 35);
-assert.equal(DAILY_PROMPTS.length, 70);
-assert.equal(PROMPTS.length, 284);
-const published = [...broadPrompts.filter((p) => !p.id.includes("-expansion-")), ...historicalBroadPrompts]
+assert.equal(DAILY_PROMPTS.length, 217);
+assert.equal(PROMPTS.length, 438);
+const published = historicalBroadPrompts.filter((p) => !p.id.includes("-expansion-"))
   .sort((a, b) => a.id.localeCompare(b.id));
 assert.equal(published.length, 72);
 assert.equal(createHash("sha256").update(JSON.stringify(published)).digest("hex"),
@@ -70,24 +70,47 @@ for (const [slug, raw, expected] of [
   assert.equal(scoreAnswer(p, raw).matched, false);
   assert.equal(suggestAnswer(p, raw), expected);
 }
-// Ten-day aligned cycles: each question exactly once, diverse days, reproducible.
-for (let cycle = 2060; cycle < 2100; cycle++) {
+const catalogs = DAILY_PROMPTS.filter((p) => p.id.startsWith("month-"));
+const { retiredCharts } = load(path.resolve("src/lib/prompts/month.ts"));
+assert.equal(retiredCharts.length, 40);
+for (const chart of retiredCharts) {
+  assert.equal(getPrompt(chart.id), chart, "saved dives retain chart snapshots");
+  assert.ok(!PROMPTS.includes(chart));
+}
+assert.ok(!PROMPTS.some(p => /free iPhone.*chart/i.test(p.text)));
+for (const [slug, guess] of [
+  ["robot", "R2D2"], ["viral", "rickroll"], ["ghost", "Google Plus"],
+  ["auth", "Firebase"], ["ollama", "deepseek-r1"], ["emoji", ":smile:"],
+  ["unicorns", "Razorpay"], ["parcel", "Delhivery"], ["draft", "Grammarly"],
+]) {
+  assert.ok(scoreAnswer(getPrompt(`month-${slug}-v1`), guess).matched, guess);
+}
+assert.equal(catalogs.length, 126);
+assert.equal(new Set(DAILY_PROMPTS.map((p) => p.text)).size, 217);
+for (const p of catalogs) {
+  assert.ok(p.text.length <= 70 && p.boundary && p.researchSources.every((url) => url.startsWith("https://")), p.id);
+  assert.equal(new Set(p.answers.map((a) => a.tier)).size, 6, p.id);
+  assert.ok(p.answers.some((a) => a.value === p.reference && a.tier === 5), p.id);
+}
+// Thirty-one-day windows crossing cycle boundaries: each question exactly once, diverse days, reproducible.
+for (let cycle = 1880; cycle < 1920; cycle++) {
   const seen = new Set();
-  for (let offset = 0; offset < 10; offset++) {
-    const day = new Date((cycle * 10 + offset) * 86400000).toISOString().slice(0, 10);
+  for (let offset = 0; offset < 31; offset++) {
+    const day = new Date((cycle * 31 + offset + (cycle % 31)) * 86400000).toISOString().slice(0, 10);
     const ids = scheduledPromptIds(day, DAILY_PROMPTS);
     assert.deepEqual(ids, scheduledPromptIds(day, DAILY_PROMPTS));
     const selected = ids.map((id) => DAILY_PROMPTS.find((p) => p.id === id));
     assert.equal(ids.length, 7);
+    assert.ok(selected.filter(p => p.cluster === "playground").length <= 1);
     assert.equal(new Set(selected.map((p) => p.cluster)).size, 7);
     assert.ok(new Set(selected.map((p) => p.category)).size >= 4);
     for (const id of ids) { assert.ok(!seen.has(id), `${day}: repeated ${id}`); seen.add(id); }
   }
-  assert.equal(seen.size, 70);
+  assert.equal(seen.size, 217);
 }
 console.log(JSON.stringify({ newQuestions: prompts.length, daily: DAILY_PROMPTS.length,
   newRelationships: prompts.reduce((n, p) => n + p.answers.length, 0),
-  preservedSnapshots: published.length, scheduleDays: 400 }, null, 2));
+  preservedSnapshots: published.length, scheduleDays: 1240 }, null, 2));
 
 if (process.argv.includes("--inventory")) {
   for (const prompt of prompts) {

@@ -32,7 +32,7 @@ export default async function LeaderboardPage({ searchParams }: { searchParams: 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <span className="mono text-xs tracking-[0.2em] text-muted uppercase">
-            {isToday ? "Today's board" : "Archive board"}
+            {isToday ? "Daily beta · estimated tiers" : "Archive board"}
           </span>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
             {isToday ? `Dive #${diveNumber(day)}` : day}
@@ -45,16 +45,16 @@ export default async function LeaderboardPage({ searchParams }: { searchParams: 
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex rounded-lg border border-line bg-white/[0.02] p-1">
+          <div className="flex border border-line bg-abyss-900 p-1">
             <Link
               href={tabHref("global")}
-              className={`rounded-md px-3 py-1.5 text-xs ${scope === "global" ? "bg-mint text-abyss" : "text-muted hover:text-ink"}`}
+              className={`px-3 py-1.5 text-sm ${scope === "global" ? "bg-sand text-abyss font-semibold" : "text-muted hover:text-ink"}`}
             >
               Global
             </Link>
             <Link
               href={tabHref("friends")}
-              className={`rounded-md px-3 py-1.5 text-xs ${scope === "friends" ? "bg-mint text-abyss" : "text-muted hover:text-ink"}`}
+              className={`px-3 py-1.5 text-sm ${scope === "friends" ? "bg-sand text-abyss font-semibold" : "text-muted hover:text-ink"}`}
             >
               Friends
             </Link>

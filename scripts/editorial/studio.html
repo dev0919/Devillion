@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <link rel="icon" href="data:," /><title>Techillion · Field tests</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #081524;
+      color: #e6f1ff;
+      font: 16px/1.55 system-ui;
+      margin: 0;
+    }
+    main {
+      width: min(1120px, 94%);
+      margin: 4vh auto;
+    }
+    header,
+    nav,
+    .row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    header {
+      justify-content: space-between;
+      border-bottom: 1px solid #284158;
+      padding-bottom: 20px;
+    }
+    b,
+    small,
+    a {
+      color: #64e4da;
+    }
+    small {
+      letter-spacing: 0.1em;
+      font: 13px monospace;
+    }
+    h1,
+    h2 {
+      line-height: 1.19;
+      letter-spacing: -0.035em;
+    }
+    h1 {
+      font-size: clamp(30px, 4vw, 48px);
+      margin: 12px 0;
+    }
+    p {
+      color: #b5ccdf;
+    }
+    button,
+    input,
+    textarea,
+    select,
+    .cta {
+      background: #142b41;
+      border: 1px solid #30506e;
+      border-radius: 8px;
+      padding: 11px;
+      color: inherit;
+      font: inherit;
+    }
+    button,
+    .cta {
+      cursor: pointer;
+      text-decoration: none;
+    }
+    button:hover,
+    button.active,
+    .cta {
+      background: #62e6d4;
+      color: #092131;
+    }
+    input:not([type="checkbox"]),
+    textarea,
+    select {
+      width: 100%;
+      margin: 6px 0 12px;
+    }
+    section,
+    article {
+      background: #0e2033;
+      border: 1px solid #243d55;
+      border-radius: 14px;
+      padding: 20px;
+      margin: 16px 0;
+      overflow-wrap: anywhere;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(240px, 31%) 1fr;
+      gap: 22px;
+    }
+    aside button {
+      width: 100%;
+      text-align: left;
+      margin: 4px 0;
+      font-size: 14px;
+    }
+    summary {
+      cursor: pointer;
+      margin: 12px 0;
+      color: #8ae5e3;
+    }
+    table {
+      width: 100%;
+      text-align: left;
+      border-collapse: collapse;
+    }
+    td,
+    th {
+      border-bottom: 1px solid #294359;
+      padding: 9px;
+      overflow-wrap: anywhere;
+    }
+    #test {
+      max-width: 660px;
+      margin: 10vh auto;
+    }
+    progress {
+      width: 100%;
+      accent-color: #64e4da;
+    }
+    .muted {
+      color: #f4c483;
+    }
+    @media (max-width: 740px) {
+      .grid {
+        display: block;
+      }
+      aside {
+        max-height: 200px;
+        overflow: auto;
+      }
+      section {
+        padding: 13px;
+      }
+      td {
+        padding: 4px;
+        font-size: 13px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <b>TECHILLION / FIELD TESTS</b>
+      <nav></nav>
+    </header>
+    <div id="view">Loading…</div>
+  </main>
+  <script>
+    const view = document.querySelector("#view"),
+      nav = document.querySelector("nav");
+    const esc = (v) =>
+      String(v ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    async function api(path, data = {}) {
+      const r = await fetch("/" + path, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      const x = await r.json();
+      if (!r.ok) throw Error(x.error);
+      return x;
+    }
+    window.onunhandledrejection = (e) => alert(e.reason.message);
+    let id,
+      data,
+      index = 0;
+    function test(html) {
+      view.innerHTML = '<section id="test">' + html + "</section>";
+    }
+    async function start() {
+      id = (
+        await api("play", {
+          action: "start",
+          candidates: location.search === "?preview",
+        })
+      ).id;
+      await question();
+    }
+    async function question() {
+      const q = await api("play", { id, action: "question" });
+      test(
+        "<small>ROUND " +
+          (q.round + 1) +
+          " / 7</small><h1>" +
+          esc(q.text) +
+          "</h1><p>" +
+          esc(q.boundary) +
+          '</p><progress max="25000" value="25000"></progress><div id="time"></div><form><input required maxlength="100" placeholder="One answer at a time" aria-label="Answer" autocomplete="off"><button class="cta">Save guess ↵</button></form><p id="saved"></p><button id="next">Done guessing</button>',
+      );
+      const end = performance.now() + q.remaining,
+        form = view.querySelector("form"),
+        field = form.querySelector("input");
+      field.focus();
+      let pending = Promise.resolve(),
+        finished = false;
+      form.onsubmit = (e) => {
+        e.preventDefault();
+        const raw = field.value.trim();
+        if (!raw) return;
+        field.value = "";
+        field.focus();
+        pending = api("play", {
+          id,
+          round: q.round,
+          action: "guess",
+          raw,
+        }).then((x) => {
+          if (x.saved && !finished)
+            document.querySelector("#saved").textContent += raw + " · ";
+        });
+      };
+      const timer = setInterval(() => {
+        const left = Math.max(0, end - performance.now());
+        view.querySelector("progress").value = left;
+        document.querySelector("#time").textContent =
+          Math.ceil(left / 1000) + " seconds left";
+        if (!left) finish();
+      }, 100);
+      document.querySelector("#next").onclick = finish;
+      async function finish() {
+        if (finished) return;
+        finished = true;
+        clearInterval(timer);
+        field.disabled = true;
+        await pending;
+        test(
+          '<small>UNTIMED</small><h2>What counted as a valid answer?</h2><form><textarea maxlength="400" required placeholder="Describe the rule in your own words"></textarea><label><input type="checkbox"> I’d play another question like this</label><p><button class="cta">Continue</button></p></form>',
+        );
+        view.querySelector("form").onsubmit = async (e) => {
+          e.preventDefault();
+          view.querySelector("button").disabled = true;
+          const result = await api("play", {
+            id,
+            action: "finish",
+            round: q.round,
+            rule: view.querySelector("textarea").value,
+            again: view.querySelector("input").checked,
+          });
+          if (result.done)
+            test(
+              "<h1>All seven saved.</h1><p>Thanks for helping us test these questions.</p>",
+            );
+          else await question();
+        };
+      }
+    }
+    async function studio() {
+      data = await api("dashboard");
+      nav.innerHTML =
+        '<button onclick="review()">Review</button><button onclick="calendar()">Calendar</button><button onclick="queue()">Misses</button><a class="cta" target="_blank" rel="noopener" href="/pilot">Start blind test ↗</a><a href="/pilot?preview" target="_blank" rel="noopener">Preview all 7 ↗</a>';
+      review();
+    }
+    function review() {
+      const { items } = data,
+        ready = items.filter((i) => !i.check.reasons.length).length;
+      view.innerHTML =
+        "<h1>Question review</h1><p>7 candidates · 7 controls · " +
+        ready +
+        ' cleared for ranked consideration</p><div class="grid"><aside><input placeholder="Find a question" aria-label="Filter" oninput="filterList(this.value)">' +
+        items
+          .map(
+            ({ p }, i) =>
+              '<button class="' +
+              (i === index ? "active" : "") +
+              '" onclick="index=' +
+              i +
+              '; review()">' +
+              (i < 7 ? "CANDIDATE" : "CONTROL") +
+              " " +
+              ((i % 7) + 1) +
+              "<br>" +
+              esc(p.text) +
+              "</button>",
+          )
+          .join("") +
+        '</aside><div id="detail"></div></div>';
+      const { p, check: c, records, reason, review: r } = items[index];
+      const labels = {
+        sources: "Eligibility evidence checked",
+        tiers: "Scoring rationale and second reviewer",
+        misses: "Verified misses and resolutions",
+        awards: "False award checks",
+        independent: "Confirm independent first exposures",
+        reviewer: "Editor",
+      };
+      document.querySelector("#detail").innerHTML =
+        "<section><small>" +
+        esc(p.id) +
+        "</small><h2>" +
+        esc(p.text) +
+        "</h2><p>" +
+        esc(p.boundary) +
+        "</p><b>" +
+        c.observed +
+        " sessions · " +
+        c.understood +
+        " understood · " +
+        c.quick +
+        " fast pairs · " +
+        records.filter((o) => o.again).length +
+        ' would replay</b><p class="muted">' +
+        esc(c.reasons.join(" / ") || "Cleared") +
+        "</p><details><summary>" +
+        p.answers.length +
+        " answers and sources</summary>" +
+        p.researchSources
+          .filter((u) => u.startsWith("https://"))
+          .map(
+            (u, i) =>
+              '<a rel="noreferrer" target="_blank" href="' +
+              esc(u) +
+              '">Source ' +
+              (i + 1) +
+              "</a> ",
+          )
+          .join("") +
+        "<p>" +
+        esc(
+          reason
+            ? "Estimated deep cut · " + p.reference + " · " + reason
+            : "Legacy estimates require tier review",
+        ) +
+        "</p><table><tr><th>Answer</th><th>Aliases</th><th>Tier</th></tr>" +
+        p.answers
+          .map(
+            (a) =>
+              "<tr><td>" +
+              esc(a.value) +
+              "</td><td>" +
+              esc(a.aliases.join(", ")) +
+              "</td><td>" +
+              a.tier +
+              "</td></tr>",
+          )
+          .join("") +
+        "</table></details><form>" +
+        records
+          .map(
+            (o, i) =>
+              "<article>" +
+              esc(o.rule) +
+              "<p>" +
+              o.guesses
+                .map(
+                  (g) =>
+                    esc(g.raw) +
+                    " " +
+                    (g.ms / 1000).toFixed(1) +
+                    "s " +
+                    (g.matched ? "✓" : "?"),
+                )
+                .join(" · ") +
+              '</p><label><input type="checkbox" name="' +
+              o.session +
+              '" ' +
+              (r.rules?.[o.session] ? "checked" : "") +
+              "> Understood rule</label></article>",
+          )
+          .join("") +
+        Object.entries(labels)
+          .map(
+            ([k, v]) =>
+              "<label>" +
+              v +
+              '<input name="' +
+              k +
+              '" value="' +
+              esc(r[k]) +
+              '"></label>',
+          )
+          .join("") +
+        '<label><input type="checkbox" name="clear" ' +
+        (r.hash === c.hash &&
+        r.sessions === c.sessions &&
+        r.issues === c.issues &&
+        r.blocked === false
+          ? "checked"
+          : "") +
+        '> All known issues resolved</label><p><button class="cta">Save review</button></p></form></section>' +
+        (ready
+          ? '<button onclick="publish()">Export cleared editions locally</button>'
+          : "");
+      view.querySelector("form").onsubmit = async (e) => {
+        e.preventDefault();
+        const f = new FormData(e.target);
+        await api("review", {
+          ...c,
+          id: p.id,
+          ...Object.fromEntries(Object.keys(labels).map((k) => [k, f.get(k)])),
+          rules: Object.fromEntries(
+            records.map((o) => [o.session, f.has(o.session)]),
+          ),
+          blocked: !f.has("clear"),
+        });
+        await studio();
+      };
+    }
+    async function publish() {
+      alert((await api("publish")).path);
+    }
+    function filterList(v) {
+      view
+        .querySelectorAll("aside button")
+        .forEach(
+          (b) =>
+            (b.hidden = !b.textContent.toLowerCase().includes(v.toLowerCase())),
+        );
+    }
+    function calendar() {
+      view.innerHTML =
+        "<h1>Next 31 days</h1><p>UTC · Daily beta · Forecasts can change until the first play.</p>" +
+        data.calendar
+          .map(
+            (d) =>
+              "<section><small>" +
+              d.day +
+              " · " +
+              (d.fixed ? "PINNED" : "FORECAST") +
+              "</small><ol>" +
+              d.ids.map((id) => "<li>" + esc(id) + "</li>").join("") +
+              "</ol></section>",
+          )
+          .join("");
+    }
+    function queue() {
+      view.innerHTML =
+        "<h1>Review misses</h1><p>" +
+        (data.localDb
+          ? "Local SQLite · grouped by normalized guess"
+          : "No local database") +
+        "</p><table><tr><th>Question</th><th>Guess</th><th>Misses</th><th>Reports</th></tr>" +
+        data.queue
+          .map(
+            (r) =>
+              "<tr><td>" +
+              esc(r.prompt_id) +
+              "</td><td>" +
+              esc(r.normalized_answer) +
+              "</td><td>" +
+              r.misses +
+              "</td><td>" +
+              r.reports +
+              "</td></tr>",
+          )
+          .join("") +
+        "</table>";
+    }
+    if (location.pathname === "/pilot")
+      test(
+        "<small>" +
+          (location.search === "?preview"
+            ? "PREVIEW · EXCLUDED FROM REVIEW"
+            : "BLIND TEST · ABOUT 4 MINUTES") +
+          '</small><h1>How many come to mind?</h1><p>Try to give two different answers in the first ten seconds. Keep going for up to 25 seconds. We’ll ask you to describe the rule after each question.</p><p>Your guesses, timing and feedback stay on this computer. Leave out personal details. There’s no leaderboard.</p><button class="cta" onclick="start()">Begin seven rounds</button>',
+      );
+    else studio();
+  </script>
+</html>

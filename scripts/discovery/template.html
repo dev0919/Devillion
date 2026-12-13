@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Techillion · What people actually answer</title><link rel="icon" href="data:,">
+<style>
+body{font:16px/1.55 system-ui;background:#f6f4ed;color:#172e31;max-width:1080px;margin:auto;padding:4vw}h1,h2,h3{letter-spacing:-.04em;line-height:1.1}h1{font-size:clamp(40px,6vw,74px);margin:.45em 0}h2{font-size:32px;margin:40px 0 16px}p{max-width:78ch}a{color:#006965}small,header{font:600 13px monospace;text-transform:uppercase;letter-spacing:.06em;color:#08645b}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}article,details{background:white;border:1px solid #ccd5d1;border-radius:12px;padding:18px;margin:10px 0}h3{font-size:24px}summary{cursor:pointer;font-weight:600}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:9px 4px;border-bottom:1px solid #ccd5d1}input,select{padding:10px;border:1px solid #94aaa1;border-radius:6px;font:inherit;max-width:100%}nav{display:flex;gap:8px;flex-wrap:wrap}#list a{margin-right:6px}#list{overflow-wrap:anywhere}.pill{display:inline-block;background:#e3f3ec;margin:3px;padding:4px 9px;border-radius:6px}strong{color:#9f411d}
+</style>
+<header>Techillion / Discovery study 01 · 13 December 2026</header>
+<h1>What people actually answer</h1>
+<p>100 discussions · 48,239 reported comments · 3,982 sampled replies · 176 manually coded replies. <a href="#sources">Explore the threads ↓</a></p>
+<h2>Keep the direction of the question</h2>
+<div class="grid"><article><small>01 / First test · mainstream</small><h3>Which video game took you inside a specific movie?</h3>
+<p>In <a href="https://www.reddit.com/r/gaming/comments/1cjxiay/the_best_movie_tiein_game_ever_made/">r/gaming</a>, 40 sampled replies yielded 27 distinct first-mentioned labels. GoldenEye 007 led with five, followed by Spider-Man 2 with four. A single sequence can carry an entire game.</p>
+<p>Accept a released game explicitly adapting a particular film or scene. Check <a href="https://www.007.com/goldeneye-007-coming-to-nintendo-switch-online-xbox-gamepass/">GoldenEye</a> and <a href="https://store.steampowered.com/app/808910">Episode I Racer</a>. Shared universes alone are insufficient. Resolve ambiguous answers like “Spider-Man” before scoring.</p>
+<p><strong>20 of 40</strong> normalized game labels matched the existing film list. Overlapping titles can conceal a direction mismatch. Compare film-first and game-first wording with different players.</p></article>
+<article><small>02 / Specialist comparison</small><h3>Which game lets you download and change its source code?</h3>
+<p>In <a href="https://news.ycombinator.com/item?id=31590724">Ask HN</a>, 37 of 40 replies yielded a first mention. There were 34 different labels. NetHack, 0 A.D. and OpenTTD each appeared twice. Several commenters promoted their own work.</p>
+<p>Require an open-source licence for the playable game code. Exclude engine-only releases. The art can have separate terms. <a href="https://play0ad.com/game-info/project-overview/">0 A.D.</a> is a starting point for verification.</p>
+<p><strong>High variety, uncertain accessibility.</strong> Keep this in a specialist test. A dozen plausible names among programmers says little about a casual player’s first ten seconds.</p></article></div>
+<h2>Which structures drew short replies?</h2>
+<p>Each cell gives the share of replies with at most 12 word tokens, the fraction and the thread count. Short replies are a proxy for answer shape. They do not measure speed, validity or enjoyment.</p>
+<table><tr><th>Editorial grouping</th><th>Ask HN</th><th>Reddit</th></tr>TABLE_ROWS</table>
+<p>Prompts about bringing something back drew short replies on both sites. But people also miss old versions of products that still exist. Ask about discontinued models or closed services explicitly. In a <a href="https://news.ycombinator.com/item?id=18225760">discontinued-product thread</a> even an older Gmail interface surfaced. A nostalgic answer can fail a shutdown rule.</p>
+<p>Several replay threads ask for a game worth hundreds of hours. The <a href="https://www.reddit.com/r/gaming/comments/18t559n/whats_a_game_that_will_suck_me_in_for_thousands/">sample</a> yielded 11 distinct labels in 12 replies. Hold it. Enjoyment depends on the person, and a leaderboard cannot settle that dispute.</p>
+<details><summary>Method, exclusions and limits</summary>
+<p>Purposive discovery sample collected via <a href="https://hn.algolia.com/api">Algolia HN</a> and <a href="https://github.com/ArthurHeitmann/arctic_shift">Arctic Shift</a>. The HN search targeted tech titles, screened for 200+ comments, then selected list-like prompts. Reddit web search targeted gaming, older technology, discontinued products and the early web. Threads needed 150+ reported comments. Three Reddit candidates lacked usable archive responses. The resulting 78 HN and 22 Reddit threads are heavily skewed toward developers and gamers. No X sample. No low-engagement comparison group.</p>
+<p>Use top-level replies, removing the poster, duplicate authors within each thread, AutoModerator and obvious deletion markers. HN uses the item tree. Reddit uses up to the first 100 archived comments in chronological order before filtering. Shuffle each pool with Python seed 20261213 and take up to 40. The source totals include nested comments. Points and dates are platform metadata at retrieval and may change. Authors may recur across threads.</p>
+<p>For all threads, count lowercase ASCII word tokens with numbers and trailing + or #. Very short strings have one to five tokens and no HTTP link. Distinct strings can include jokes, disagreements and spelling variants. A trial catalog lookup produced obvious false positives and was discarded.</p>
+<p>Ten purposefully selected threads have manual labels. Two have 40 replies each and eight have 12 each. Extract one salient early named item per reply, including negative examples, mentions in links and references to others’ suggestions. Normalize obvious shorthand. Leave unclear cases blank. Labels are single-reviewer interpretations, sometimes at franchise level. They are not verified eligible answers or popularity estimates. The film check used scoreAnswer on normalized labels against month-adapted-v1. No raw comment bodies or usernames are included. Comment links can disappear.</p>
+<p>Test = a bounded rule worth trying, Reframe = useful idea with an eligibility or audience issue, Hold = preference, excessive specialism or weak fit. These are editorial decisions. All 100 source prompts were screened. Only the ten marked threads received detailed mention coding. The two proposed rounds are unranked research concepts.</p></details>
+<h2 id="sources">Source explorer</h2>
+<p>Each row opens the sample links and any coded labels. The numbers beside labels show first mentions. Download <a href="threads.csv">thread data</a> or <a href="mentions.csv">coded mentions</a>.</p>
+<nav><input id="q" placeholder="Find a topic or label" aria-label="Search"><select id="site" aria-label="Site"><option value="">Both sources</option><option>HN</option><option>Reddit</option></select><select id="decision" aria-label="Decision"><option value="">All decisions</option><option>Test</option><option>Reframe</option><option>Hold</option></select><select id="group" aria-label="Structure"><option value="">All structures</option></select><label><input type="checkbox" id="coded"> Coded only</label></nav><p id="count"></p><div id="list"></div>
+<script>
+const data=SAMPLE_JSON
+const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+for(const g of new Set(data.map(r=>r.group)))$('group').add(new Option(g,g))
+function render(){
+ const rows=data.filter(r=>['site','decision','group'].every(k=>!$(k).value||r[k]===$(k).value)&&(!$('coded').checked||r.coded.length)&&[r.title,...r.coded.map(x=>x[0])].join(' ').toLowerCase().includes($('q').value.toLowerCase())).sort((a,b)=>b.coded.length-a.coded.length||b.comments-a.comments)
+ $('count').textContent=rows.length+' discussions'
+ $('list').innerHTML=rows.map(r=>{
+ const m=new Map()
+ for(const [a,l] of r.coded)if(a)m.set(a,(m.get(a)||0)+1)
+ return '<details><summary><small>'+r.site+' · '+r.decision+' · '+r.group+' · '+r.comments+' comments</small><br>'+esc(r.title)+'</summary><p><a href="'+esc(r.url)+'">Original discussion ↗</a> '+r.date+' · '+r.points+' points</p><p>'+r.n+' sampled from '+r.available+' eligible replies · '+r.short+' at most 12 tokens · '+r.distinct+' unique very short strings among '+r.brief+'</p>'+[...m].sort((a,b)=>b[1]-a[1]).map(([a,n])=>'<span class="pill">'+esc(a)+' × '+n+'</span>').join('')+'<p>Sample links · '+r.coded.length+' manually coded</p>'+r.links.map((url,i)=>'<a href="'+esc(url)+'">'+(i+1)+' '+(r.coded[i]?esc(r.coded[i][0]||'Unclear'):'')+'</a>').join(' ')+'</details>'
+ }).join('')
+}
+document.querySelector('nav').oninput=render;render()
+</script></html>

@@ -1,0 +1,23 @@
+AI industry|Rivalries|Who’s built a rival to ChatGPT?|Name a company behind a general-purpose AI chat assistant. Its assistant’s name also counts.|Google;Anthropic;Microsoft;Meta;xAI;Perplexity;DeepSeek;Mistral AI
+Everyday AI|Recommendations|Which apps learn your taste as you scroll?|Name an app that uses what you watch or interact with to personalize a feed.|TikTok;Instagram;YouTube;Reddit;Pinterest;X;Facebook;LinkedIn
+CS basics|Queues|Where have you had to wait in a digital queue?|Name something a system can put in a waiting line. The line doesn’t have to be strictly first come, first served.|Concert tickets;Print jobs;File downloads;Customer support calls;Live chat requests;Flight check-in;Cloud gaming sessions;Sneaker drops
+AI tools|Image generation|You’ve got a movie title and no artwork. What AI could draw the poster?|Name a tool or model that can make an image from a written description.|Midjourney;ChatGPT;Adobe Firefly;Stable Diffusion;Google Gemini;Canva;Ideogram;FLUX
+Tech companies|Hardware|Who makes both a phone and a laptop?|Name a brand that has sold both under its own name. Past models count.|Apple;Samsung;Google;Xiaomi;Huawei;Lenovo;Asus;Microsoft
+
+AI tools|Coding|Which AI could turn a rough idea into a working website?|Name a tool that can generate website code or a working page from a prompt.|Lovable;Bolt.new;Replit;v0;Claude;ChatGPT;Cursor;Wix
+CS basics|Graphs|What else could you map like a network of friends?|Name a real network where things are linked in pairs. Places linked by routes count, for example.|Airports and flights;Metro stations;Web pages and links;People in a family tree;Computers on the internet;Road intersections;Power grids;Food webs
+AI industry|Beyond chat|What has OpenAI released besides ChatGPT?|Name a distinct model family, tool or product. Count different versions of one family together.|DALL-E;Sora;Whisper;Codex;GPT;CLIP;Jukebox;MuseNet
+Tech companies|Infrastructure|Which companies run their own cloud platforms for developers?|Name a company that rents out computing power. The cloud platform’s name works too.|Amazon;Microsoft;Google;Oracle;IBM;Alibaba;DigitalOcean;Cloudflare
+Everyday AI|Computer vision|What can your phone camera recognize without you typing a word?|Name something a camera app can identify automatically. A photo alone doesn’t count.|Faces;QR codes;Plants;Dog breeds;Landmarks;Printed text;Barcodes;Car models
+
+Everyday AI|Training data|You’re teaching an AI to spot spam. What clues could it use?|Name one feature of an email or its sender that a spam filter can use.|Sender reputation;Subject line;Suspicious links;Attachment type;Spelling patterns;Spam reports;Sending frequency;Sender authentication
+Tech companies|Acquisitions|What did Google buy instead of building from scratch?|Name a business or product Google acquired. Later name changes are fine.|YouTube;Android;Waze;Nest;DeepMind;Fitbit;DoubleClick;Motorola Mobility
+AI tools|Voice|You forgot to take notes. What could turn the meeting recording into text?|Name a tool or model that can transcribe recorded speech.|Whisper;Otter.ai;Descript;Fireflies.ai;Notta;Rev;Sonix;Trint
+AI industry|On your device|Which AI models can run on a laptop in airplane mode?|Name a model family with an offline version. Assume it’s already installed on a compatible laptop.|Llama;Gemma;Mistral;Qwen;Phi;DeepSeek R1;GPT-OSS;Whisper
+CS basics|Caching|What might your browser save so a page loads faster next time?|Name a kind of file a browser can reuse without downloading it again.|Images;Fonts;Stylesheets;JavaScript files;HTML pages;Videos;Audio files;PDFs
+
+CS basics|Compression|What file formats help squeeze a big file into less space?|Name a format that supports compression. Photos, videos, music and archives all count.|ZIP;JPEG;PNG;MP3;WebP;FLAC;RAR;7z
+AI industry|Chips|Who else designs AI chips besides Nvidia?|Name a company that designs chips for running or training AI. Chips inside phones count.|AMD;Google;Apple;Amazon;Intel;Qualcomm;Microsoft;Huawei
+Tech companies|Open source|What has Google built and shared as open source?|Name a project Google created or helped launch with publicly licensed source code.|Android;Chromium;TensorFlow;Kubernetes;Go;Flutter;Dart;Bazel
+Everyday AI|Predictions|What can an app predict before it happens?|Name a specific outcome an app can forecast using data. A scheduled reminder doesn’t count.|Arrival time;Rainfall;Traffic congestion;Next word;Flight delays;Delivery time;Air quality;Battery life
+AI tools|Video|Which AI could turn a single photo into a video?|Name a tool or model that generates motion from a still image. Slideshows don’t count.|Runway;Pika;Kling;Luma Dream Machine;Google Veo;Adobe Firefly;Sora;Hailuo AI

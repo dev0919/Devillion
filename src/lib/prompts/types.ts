@@ -21,7 +21,7 @@ export type Prompt = {
   researchSources?: readonly string[];
   /** Related names that require confirmation before scoring. */
   corrections?: Readonly<Record<string, string>>;
-  match?: "command";
+  match?: "command" | "callable";
   answers: AnswerSpec[];
 };
 

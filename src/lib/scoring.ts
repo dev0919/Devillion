@@ -145,7 +145,42 @@ export type ScoreResult = {
   canonical: string;
 };
 
+// Versioned catalogs accept only explicit, unambiguous normalized spellings.
+const exactIndexes = new WeakMap<Prompt, Map<string, Prompt["answers"][number] | null>>();
+
+function catalogAnswer(prompt: Prompt, raw: string) {
+  let index = exactIndexes.get(prompt);
+  if (!index) {
+    index = new Map();
+    for (const answer of prompt.answers) {
+      for (const name of [answer.value, ...answer.aliases]) {
+        const key = exactVariants(name)[1];
+        if (key) index.set(key, index.has(key) && index.get(key) !== answer ? null : answer);
+      }
+    }
+    exactIndexes.set(prompt, index);
+  }
+  return index.get(exactVariants(raw)[1] ?? "");
+}
+
 export function scoreAnswer(prompt: Prompt, raw: string): ScoreResult {
+  if (prompt.id === "graph-domains-v2" && !/^\.?[a-z]{2}$/i.test(raw.trim())) {
+    return { tier: 0, points: 0, matched: false, canonical: raw.trim() };
+  }
+  // Punctuation is significant here. Normalization would turn the keyword
+  // "import" into __import__ and a method call like "str.upper" into prose.
+  if (prompt.match === "callable") {
+    const name = raw.trim().replace(/\s*\(\s*\)$/, "").toLowerCase();
+    const spec = prompt.answers.find((a) => a.value === name);
+    if (!spec) return { tier: 0, points: 0, matched: false, canonical: raw.trim() };
+    return { tier: spec.tier, points: TIERS[spec.tier]!.points, matched: true, canonical: spec.value };
+  }
+  if (prompt.knowledgeVersion && !prompt.match) {
+    const answer = catalogAnswer(prompt, raw);
+    if (!answer) return { tier: 0, points: 0, matched: false, canonical: raw.trim() };
+    const tier = Math.max(0, Math.min(TIERS.length - 1, Math.trunc(answer.tier)));
+    return { tier, points: TIERS[tier]!.points, matched: true, canonical: answer.value };
+  }
   const matchVariants = prompt.match === "command"
     ? (value: string) => [value.trim().replace(/^:/, "")]
     : prompt.knowledgeVersion ? exactVariants : variants;
@@ -206,7 +241,7 @@ export function scoreAnswer(prompt: Prompt, raw: string): ScoreResult {
 
 /** Suggestions never score a guess: the player must submit the canonical answer. */
 export function suggestAnswer(prompt: Prompt, raw: string): string | null {
-  if (prompt.match === "command" || scoreAnswer(prompt, raw).matched) return null;
+  if (prompt.id === "graph-domains-v2" || prompt.match === "callable" || prompt.match === "command" || scoreAnswer(prompt, raw).matched) return null;
   const guess = normalizeAnswer(raw).replace(/\s+/g, "");
   const curated = prompt.corrections && Object.hasOwn(prompt.corrections, guess)
     ? prompt.corrections[guess]

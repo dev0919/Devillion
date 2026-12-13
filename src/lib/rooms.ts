@@ -165,7 +165,7 @@ export async function submitRoomAnswer(code: string, userId: string, raw: string
     ? { tier: 0, points: 0, matched: false, canonical: cleaned || "No answer" }
     : scoreAnswer(prompt, cleaned);
   if (!timedOut && !scored.matched && elapsed < ROUND_MS) {
-    return { rejected: true, error: "Not in this question’s answer list. Try another — the clock is still running.", suggestion: suggestAnswer(prompt, cleaned) ?? undefined, round: room.round + 1 };
+    return { rejected: true, error: "We couldn’t verify that answer. Try another while the clock is running.", suggestion: suggestAnswer(prompt, cleaned) ?? undefined, round: room.round + 1 };
   }
 
   const inserted = await db()

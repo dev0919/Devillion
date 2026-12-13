@@ -9,11 +9,9 @@ import { AnswerCorrection } from "@/components/answer-correction";
 import { TechIcon } from "@/components/tech-icon";
 import { useGameAudio } from "@/components/use-game-audio";
 import { METERS_PER_POINT, useDiveMotion } from "@/components/use-dive-motion";
-import { depthZone } from "@/lib/depth-zones";
 import {
   CATEGORY_LABELS,
   ROUND_MS,
-  TIERS,
   type DiveSummary,
   type Mode,
   type PlayState,
@@ -22,11 +20,15 @@ import {
   tierInfo,
 } from "@/lib/game-shared";
 
-export function PlayClient({ mode, isGuest: initialGuest = false }: { mode: Mode; isGuest?: boolean }) {
+export function PlayClient({ mode, isGuest: initialGuest = false, initialIntro }: {
+  mode: Mode;
+  isGuest?: boolean;
+  initialIntro?: Extract<PlayState, { status: "intro" }>;
+}) {
   const router = useRouter();
   const audio = useGameAudio();
-  const [state, setState] = useState<PlayState | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [state, setState] = useState<PlayState | null>(initialIntro ?? null);
+  const [loading, setLoading] = useState(!initialIntro);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [answer, setAnswer] = useState("");
@@ -49,6 +51,14 @@ export function PlayClient({ mode, isGuest: initialGuest = false }: { mode: Mode
       playSound("reveal", reveal.tier);
     }
   }, [reveal, descending, playSound]);
+
+  const answerInput = useRef<HTMLInputElement>(null);
+  const activeRound = state?.status === "playing" ? state.prompt.index : null;
+  useEffect(() => {
+    if (activeRound !== null && !entering && !busy && !reveal && window.matchMedia("(pointer: fine)").matches) {
+      answerInput.current?.focus({ preventScroll: true });
+    }
+  }, [activeRound, entering, busy, reveal]);
 
   const deadlineRef = useRef(0);
   const opensRef = useRef(0);
@@ -85,9 +95,13 @@ export function PlayClient({ mode, isGuest: initialGuest = false }: { mode: Mode
     setSuggestion(null);
     try {
       const requestedAt = performance.now();
-      const response = await fetch(`/api/play?mode=${mode}`, { cache: "no-store" });
+      const response = await fetch(`/api/play?mode=${mode}`, {
+        cache: "no-store",
+        signal: AbortSignal.timeout(12000),
+      });
       if (response.status === 401) {
-        router.push(mode === "daily" ? "/" : "/login");
+        if (mode === "daily") setError("Session expired. Try again.");
+        else router.push("/login");
         return;
       }
        const data = (await response.json()) as PlayState & { error?: string; isGuest?: boolean };
@@ -115,8 +129,8 @@ export function PlayClient({ mode, isGuest: initialGuest = false }: { mode: Mode
   }, [mode, router, syncClock]);
 
   useEffect(() => {
-    void refresh();
-  }, [refresh]);
+    if (!initialIntro) void refresh();
+  }, [refresh, initialIntro]);
 
   async function send(raw: string) {
     const current = stateRef.current;
@@ -351,24 +365,29 @@ export function PlayClient({ mode, isGuest: initialGuest = false }: { mode: Mode
     return (
       <GameWorld phase="intro">
         <SoundButton enabled={audio.enabled} onToggle={audio.toggle} />
-        <header className="game-intro-title">
-          <h1>TECHILLION</h1>
-          <p className="game-subtitle">{isDaily ? "THE DAILY TECH DIVE" : "THE UNLIMITED DIVE"}</p>
-          <p className="game-instructions">7 prompts · 25 seconds each<br className="sm:hidden" /> · rarer answers sink deeper</p>
-        </header>
-        <div className="game-intro-controls">
-          {error ? <p className="mb-4 text-coral" role="alert">{error}</p> : null}
-          <button type="button" onClick={() => void start()} disabled={busy} className="btn btn-primary game-descent-button">
-            <span aria-hidden="true">▼</span>
-            {busy ? "Descending…" : "Begin descent"}
-            <span aria-hidden="true">▼</span>
-          </button>
-          <div className="game-intro-meta">
-            <span>{isDaily ? `DIVE #${state.diveNumber}` : "UNLIMITED"}</span>
-            <span>{isDaily ? "ONE DIVE PER DAY" : "NO LIMITS"}</span>
-            {isDaily && <Link href="/rules" className="underline underline-offset-4">Rules</Link>}
-          </div>
+        <div className="game-edition">
+          <PixelIcon name="calendar" />
+          {isDaily ? `Daily dive #${state.diveNumber}` : "Unlimited dive"}
         </div>
+        <section className="game-intro" aria-label="Start a dive">
+          <div className="game-sub" aria-hidden="true"><i /><i /><i /></div>
+          <h1><span className="sr-only">TECHILLION</span></h1>
+          <p className="game-tagline">Rarer answers take you deeper. Tiers are estimates.</p>
+          <p className="game-instructions">
+            <span><PixelIcon name="question" />7 questions</span>
+            <span><PixelIcon name="clock" />25s each</span>
+            <span><PixelIcon name="heart" />{isDaily ? "1 dive a day" : "Unlimited"}</span>
+          </p>
+          {error && <p className="mt-3 text-coral" role="alert">{error}</p>}
+          <button type="button" onClick={() => void start()} disabled={busy} className="btn btn-primary game-descent-button">
+            {busy ? "Descending…" : "Begin descent"}
+            <PixelIcon name="down" />
+          </button>
+          <nav className="game-intro-links" aria-label="Game links">
+            <Link href="/rules"><PixelIcon name="book" />How to play</Link>
+            <Link href="/leaderboard"><PixelIcon name="cup" />Leaderboard</Link>
+          </nav>
+        </section>
       </GameWorld>
     );
   }
@@ -379,9 +398,12 @@ export function PlayClient({ mode, isGuest: initialGuest = false }: { mode: Mode
   const tier = reveal ? tierInfo(reveal.tier) : null;
   const pct = Math.max(0, Math.min(100, (remaining / (ROUND_MS / 1000)) * 100));
   const urgent = remaining <= 5;
+  const startDepth = (score - (reveal?.points ?? 0)) * METERS_PER_POINT;
+  const finalDepth = score * METERS_PER_POINT;
 
   return (
-    <GameWorld phase={reveal ? "reveal" : "playing"} depth={depth}>
+    <GameWorld phase={reveal ? "reveal" : "playing"} depth={depth}
+      descent={descending && reveal ? { start: startDepth, answer: reveal.answer } : undefined}>
       <SoundButton enabled={audio.enabled} onToggle={audio.toggle} />
       <header className="game-hud">
         <div className="game-hud-stat">
@@ -395,7 +417,7 @@ export function PlayClient({ mode, isGuest: initialGuest = false }: { mode: Mode
               return <span key={index} className={index === prompt.index ? "is-current" : ""} style={result ? { backgroundColor: tierInfo(result.tier).color } : undefined} />;
             })}
           </div>
-          <span>PROMPT {prompt.index + 1} OF {prompt.total}</span>
+          <span>ROUND {prompt.index + 1} OF {prompt.total}</span>
         </div>
         <div className="game-hud-stat game-hud-score">
           <span>SCORE</span>
@@ -403,29 +425,22 @@ export function PlayClient({ mode, isGuest: initialGuest = false }: { mode: Mode
         </div>
       </header>
       <div className="game-question-stage">
-        <section className="game-question-panel" aria-labelledby="game-prompt">
+        <section className={descending ? "sr-only" : "game-question-panel"} aria-labelledby="game-prompt">
           {!reveal ? <p className="game-prompt-label">{categoryLabel(prompt.category)}</p> : null}
           <h1 id="game-prompt" className="mono">{prompt.text}</h1>
-          {!reveal && prompt.boundary ? <p className="mx-auto mt-3 max-w-xl text-xs leading-relaxed text-muted">{prompt.boundary}</p> : null}
-          {!reveal ? <p className="game-prompt-hint">▼ rarer answers sink deeper ▼</p> : null}
+          {!reveal && prompt.boundary ? <p className="game-boundary">{prompt.boundary}</p> : null}
         </section>
           {reveal && tier ? (
             <div key={reveal.index} className="game-reveal" data-descending={descending} style={{ "--reveal-color": tier.color } as CSSProperties}>
-              {descending ? <div className="game-descent-status" role="status">
-                <div className="game-answer-scale" aria-label="Answer rarity levels">
-                  <div className="game-answer-scale-track" style={{ transform: `translateY(${-Math.max(0, depth / METERS_PER_POINT - (score - reveal.points)) * 48}px)` }}>
-                    {TIERS.map((level) => <div key={level.id} className="game-answer-scale-level" style={{ top: level.points * 48, color: level.color }}>
-                      <TechIcon level={level.id} /><span>{level.name} <b>· {level.points}</b></span>
-                    </div>)}
-                  </div>
-                </div>
-                <div className="game-descending-answer"><TechIcon level={5} /><p>“{reveal.answer}”</p></div>
-                <span className="sr-only">Descending through {depthZone(depth).name}</span>
-              </div> : <div className="game-reveal-landing" role="status" aria-live="polite">
+              {descending ? <span className="sr-only" role="status">Descending with {reveal.answer}</span> : <div className="game-reveal-landing" role="status" aria-live="polite">
                 <div className="game-reveal-emblem"><TechIcon level={reveal.tier} /></div>
                 <h2>{reveal.timedOut ? "Nothing landed" : tier.name}</h2>
                 <p className="game-reveal-answer"><span className="sr-only">You said: </span>{reveal.answer ? `“${reveal.answer}”` : "—"}</p>
-                {reveal.points > 0 ? <p className="game-reveal-points">+{reveal.points} <span>PTS · sink {reveal.points * METERS_PER_POINT}m</span></p> : null}
+                <p className="game-reveal-points">+{reveal.points} pts <span>· {reveal.points ? `↓ ${(reveal.points * METERS_PER_POINT).toLocaleString("en-US")}m` : "No descent"}</span></p>
+                <p className="game-depth-trip">
+                  <span>{startDepth.toLocaleString("en-US")}m</span> → <strong>{finalDepth.toLocaleString("en-US")}m</strong>
+                  <span>Total depth</span>
+                </p>
                 <p className="game-reveal-blurb">
                   {reveal.timedOut ? "The clock beat you to it."
                      : !reveal.matched ? "No accepted answer this round."
@@ -435,7 +450,7 @@ export function PlayClient({ mode, isGuest: initialGuest = false }: { mode: Mode
               <div className="game-reveal-continue">
                 {error ? <p className="mb-3 text-coral" role="alert">{error}</p> : null}
                 <button type="button" className="btn btn-primary game-descent-button" disabled={busy || descending} onClick={() => void continueAfterReveal()}>
-                  {descending ? "Descending…" : busy ? "Loading…" : reveal.index + 1 >= prompt.total ? "See results" : "Next prompt"} <span aria-hidden="true">▼</span>
+                  {descending ? "Descending…" : busy ? "Loading…" : reveal.index + 1 >= prompt.total ? "See results" : "Next prompt"} <PixelIcon name="down" />
                 </button>
               </div>
             </div>
@@ -456,6 +471,7 @@ export function PlayClient({ mode, isGuest: initialGuest = false }: { mode: Mode
                  </div>
                  <div className="game-input-column">
                  <input
+                  ref={answerInput}
                   id="answer"
                   key={prompt.index}
                   className="input !py-3.5 mono"
@@ -490,8 +506,7 @@ export function PlayClient({ mode, isGuest: initialGuest = false }: { mode: Mode
 
 function SoundButton({ enabled, onToggle }: { enabled: boolean; onToggle: () => void }) {
   return <button type="button" className="game-sound" aria-label={enabled ? "Mute sound effects" : "Enable sound effects"} aria-pressed={enabled} onClick={onToggle}>
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" />{enabled ? <path d="M16 8v8m4-11v14" /> : <path d="m16 9 6 6m0-6-6 6" />}</svg>
-    <span>{enabled ? "SFX ON" : "SFX OFF"}</span>
+    <PixelIcon name={enabled ? "sound" : "muted"} />
   </button>;
 }
 
@@ -503,4 +518,22 @@ function diveNo(day: string | null): number | null {
 
 function categoryLabel(category: string): string {
   return CATEGORY_LABELS[category] ?? category;
+}
+
+const pixelPaths = {
+  calendar: "M3 1h2v2h6V1h2v2h2v12H1V3h2zm0 6v6h10V7zm2 2h2v2H5zm4 0h2v2H9z",
+  question: "M1 1h14v14H1zm4 2v1H4v2h2V5h4v2H8v1H7v2h2V9h2V8h1V4h-1V3zm2 8v2h2v-2z",
+  clock: "M5 0h6v1h2v2h2v2h1v6h-1v2h-2v2h-2v1H5v-1H3v-2H1v-2H0V5h1V3h2V1h2zm0 2v1H3v2H2v6h1v2h2v1h6v-1h2v-2h1V5h-1V3h-2V2zm2 2h2v4h3v2H7z",
+  heart: "M2 2h4v1h1v1h2V3h1V2h4v1h1v1h1v5h-2v2h-2v2h-2v2H6v-2H4v-2H2V9H0V4h1V3h1zM2 4v3h2V5h1V4z",
+  book: "M0 2h6v1h4V2h6v12h-6v1H6v-1H0zm2 2v8h4v1h1V5H6V4zm8 0v1H9v8h1v-1h4V4z",
+  cup: "M3 1h10v2h3v5h-2v1h-3v1H9v3h3v2H4v-2h3v-3H5V9H2V8H0V3h3zM1 4v3h2V4zm12 0v3h2V4zM5 3v3h1V3z",
+  down: "M1 2h3v2h3v2h2V4h3V2h3v3h-3v2H9v2H7V7H4V5H1zm0 6h3v2h3v2h2v-2h3V8h3v3h-3v2H9v2H7v-2H4v-2H1z",
+  sound: "M0 6h3V4h2V2h2v12H5v-2H3v-2H0zm9-1h2v6H9zm3-3h2v2h2v8h-2v2h-2v-2h2V4h-2z",
+  muted: "M0 6h3V4h2V2h2v12H5v-2H3v-2H0zm9-1h2v2h3V5h2v2h-2v2h2v2h-2V9h-3v2H9V9h2V7H9z",
+};
+
+function PixelIcon({ name }: { name: keyof typeof pixelPaths }) {
+  return <svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor" shapeRendering="crispEdges">
+    <path fillRule="evenodd" d={pixelPaths[name]} />
+  </svg>;
 }

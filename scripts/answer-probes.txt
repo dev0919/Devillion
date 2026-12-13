@@ -1,39 +1,39 @@
 # Independent player guesses. Rows contain a prompt ID, accepted guesses, and rejected guesses.
-everyday-spreadsheets-2026-12-expansion-v1|Excel;Numbers;Gnumeric;Lotus 123;EtherCalc|CSV;PostgreSQL
-everyday-presentations-2026-12-expansion-v1|PowerPoint;Keynote;Prezi;Marp;Gamma|SlideShare;PowerPoint Viewer
-everyday-pdf-apps-2026-12-expansion-v1|Acrobat Reader;Preview;Okular;Firefox;Xournal++|PDFBox;PDFCreator
-everyday-audio-editing-2026-12-expansion-v1|Audacity;FruityLoops;REAPER;Ocenaudio;Rosegarden|Spotify;Winamp
-everyday-video-players-2026-12-expansion-v1|VLC;XBMC;mpv;IINA;SMPlayer|Netflix;Disney+
-everyday-screen-recording-2026-12-expansion-v1|OBS;Loom;ShareX;ScreenPal;Kazam|Greenshot;Elgato capture card
-everyday-3d-modeling-2026-12-expansion-v1|Blender;Tinkercad;Maya;FreeCAD;Anim8or|V-Ray;STL
-everyday-animation-2026-12-expansion-v1|FlipaClip;Pencil2D;Synfig;Krita;OpenToonz|GIF;YouTube
-everyday-file-archives-2026-12-expansion-v1|7zip;WinRAR;Keka;PeaZip;gzip;tar|ZIPX;MP3
-everyday-file-managers-2026-12-expansion-v1|Finder;File Explorer;Nautilus;MC;ranger|NTFS;ls
-everyday-email-clients-2026-12-expansion-v1|Thunderbird;Outlook;Gmail;K9 Mail;Mutt|IMAP;Postfix
-everyday-calendars-2026-12-expansion-v1|Google Calendar;iCal;Outlook;Fantastical;Calendly|ICS;cal
-everyday-feed-readers-2026-12-expansion-v1|Feedly;Inoreader;Google Reader;FreshRSS;Newsboat|RSS;Atom
-everyday-ebook-reading-2026-12-expansion-v1|Kindle;Libby;Calibre;FBReader;KOReader|EPUB;Kindle Paperwhite
-everyday-translation-2026-12-expansion-v1|Google Translate;DeepL;Papago;Apertium;IndicTrans2|UTF-8;Duolingo
-everyday-language-learning-2026-12-expansion-v1|Duolingo;Babbel;HelloTalk;LingoDeer;Mango Languages|Codecademy;C++
-everyday-film-streaming-2026-12-expansion-v1|Netflix;Hotstar;ZEE5;Shahid;Tubi;Kanopy|VLC;QuickTime
-everyday-food-delivery-2026-12-expansion-v1|Swiggy;Zomato;DoorDash;Talabat;iFood;PedidosYa|OpenTable;Google Maps
-everyday-travel-booking-2026-12-expansion-v1|Booking.com;IRCTC;redBus;Traveloka;Almosafer|Google Maps;Lonely Planet
-everyday-job-search-2026-12-expansion-v1|LinkedIn;Naukri;Internshala;Rozee;JobStreet;Upwork|Netflix;PostgreSQL
-everyday-game-stores-2026-12-expansion-v1|Steam;GOG;itch.io;Game Pass;WeGame;Desura|Unity;IGN
-everyday-game-creation-2026-12-expansion-v1|Unity;Godot;Roblox Studio;GDevelop;Renpy;Love2D|Steam;C++
-everyday-terminals-2026-12-expansion-v1|PuTTY;iTerm2;Termux;Warp;WezTerm;ZOC|Bash;Zsh;ls
-everyday-printer-brands-2026-12-expansion-v1|HP;Epson;Brother;TVS;Zebra;Olivetti|LaserJet;ink cartridge
-everyday-router-brands-2026-12-expansion-v1|TP-Link;Asus;MikroTik;DrayTek;Teltonika|OpenWrt;Qualcomm
-everyday-ssd-brands-2026-12-expansion-v1|Samsung;WD;Crucial;Kioxia;OWC;Innodisk|NVMe;NAND;990 Pro
-everyday-authenticator-apps-2026-12-expansion-v1|Google Authenticator;Authy;Aegis;Ente Auth;KeePassXC;2FAS|SMS;YubiKey
-everyday-ad-blockers-2026-12-expansion-v1|uBO;ABP;Pi-hole;AdGuard;NextDNS;Blokada|EasyList;YouTube Premium
-everyday-backup-apps-2026-12-expansion-v1|Time Machine;Macrium Reflect;Backblaze;Borg;Duplicati;Restic|USB stick;FTP
-everyday-smartwatch-brands-2026-12-expansion-v1|Apple;Garmin;Amazfit;Noise;Pebble;Withings|Apple Watch;Galaxy Watch
-everyday-monitor-brands-2026-12-expansion-v1|Dell;BenQ;ViewSonic;AOC;Eizo;Iiyama|UltraSharp;DisplayPort
-everyday-code-hosting-2026-12-expansion-v1|GitHub;GitLab;Codeberg;Gitea;SourceHut;Gitee|Git;VS Code
-everyday-ai-video-2026-12-expansion-v1|Sora;Veo;Kling;Pika;Dream Machine;HunyuanVideo|FLUX.1;OpenAI
-everyday-speech-transcription-2026-12-expansion-v1|Whisper;Otter;Wispr Flow;Kaldi;Deepgram;Sonix|microphone;UTF-8
-everyday-ai-coding-2026-12-expansion-v1|GitHub Copilot;Cursor;Claude Code;Aider;Cline;Qodo|Intel;Notepad
+everyday-spreadsheets-2026-12-expansion-v1|Excel;Numbers;Gnumeric;Lotus 123;EtherCalc;Sheets;MS Excel;Microsoft Office;Office 365;Zoho Sheets;Google Spreadsheets;Libre Office|CSV;PostgreSQL
+everyday-presentations-2026-12-expansion-v1|PowerPoint;Keynote;Prezi;Marp;Gamma;MS PowerPoint;Slides;Google Slides;Microsoft Office;Office 365;Gamma AI;WPS Office|SlideShare;PowerPoint Viewer;pptx
+everyday-pdf-apps-2026-12-expansion-v1|Acrobat Reader;Preview;Okular;Firefox;Xournal++;Chrome;Edge;Adobe Acrobat Reader;PDF Expert;Foxit;Safari|PDFBox;PDFCreator
+everyday-audio-editing-2026-12-expansion-v1|Audacity;FruityLoops;REAPER;Ocenaudio;Rosegarden;Voice Memos;QuickTime;Logic Pro X;Apple GarageBand;Adobe Audition;Ableton;Avid Pro Tools;Sound Recorder;BandLab|Spotify;Winamp
+everyday-video-players-2026-12-expansion-v1|VLC;XBMC;mpv;IINA;SMPlayer;Media Player;VLC Player;WMP;Apple QuickTime;Microsoft Windows Media Player;Pot Player;MPC HC|Netflix;Disney+
+everyday-screen-recording-2026-12-expansion-v1|OBS;Loom;ShareX;ScreenPal;Kazam;QuickTime;Apple QuickTime;Xbox Game Bar;Camtasia Studio;Windows Snipping Tool;Screen Studio|Greenshot;Elgato capture card;Print Screen
+everyday-3d-modeling-2026-12-expansion-v1|Blender;Tinkercad;Maya;FreeCAD;Anim8or;Autodesk AutoCAD;3dsMax;Blender 3D;Cinema4D;Rhino;Fusion;Solidworks|V-Ray;STL
+everyday-animation-2026-12-expansion-v1|FlipaClip;Pencil2D;Synfig;Krita;OpenToonz;After Effects;Photoshop;Adobe Flash;Flash;Animate;Procreate;Blender|GIF;YouTube
+everyday-file-archives-2026-12-expansion-v1|7zip;WinRAR;Keka;PeaZip;gzip;tar;GZip;GNU tar;Peazip;WinZip;macOS Archive Utility|ZIPX;MP3;zipx
+everyday-file-managers-2026-12-expansion-v1|Finder;File Explorer;Nautilus;MC;ranger;Explorer;Apple Files;Files;Google Files;Windows Explorer;Total Commander|NTFS;ls
+everyday-email-clients-2026-12-expansion-v1|Thunderbird;Outlook;Gmail;K9 Mail;Mutt;Outlook.com;MS Outlook;Apple Mail;Google Mail;Yahoo|IMAP;Postfix;SMTP
+everyday-calendars-2026-12-expansion-v1|Google Calendar;iCal;Outlook;Fantastical;Calendly;GCal;MS Outlook;Apple Calendar;Notion Calendar|ICS;cal
+everyday-feed-readers-2026-12-expansion-v1|Feedly;Inoreader;Google Reader;FreshRSS;Newsboat;Reeder;NetNewsWire;The Old Reader;RSSOwl|RSS;Atom
+everyday-ebook-reading-2026-12-expansion-v1|Kindle;Libby;Calibre;FBReader;KOReader;Books;Apple iBooks;iBooks;Kobo;Play Books;Adobe Reader|EPUB;Kindle Paperwhite
+everyday-translation-2026-12-expansion-v1|Google Translate;DeepL;Papago;Apertium;IndicTrans2;DeepL Translator;Bing Translator;Microsoft Translate;Apple Translate;Yandex Translate|UTF-8;Duolingo;English
+everyday-language-learning-2026-12-expansion-v1|Duolingo;Babbel;HelloTalk;LingoDeer;Mango Languages;Rosetta Stone;Memrise;Busuu;Mondly;Drops;Anki|Codecademy;C++;Spanish
+everyday-film-streaming-2026-12-expansion-v1|Netflix;Hotstar;ZEE5;Shahid;Tubi;Kanopy;Prime Video;Amazon Prime;Disney Plus;JioHotstar;SonyLiv;Zee5;Apple TV Plus;HBO Max|VLC;QuickTime
+everyday-food-delivery-2026-12-expansion-v1|Swiggy;Zomato;DoorDash;Talabat;iFood;PedidosYa;UberEats;Deliveroo;Foodpanda;EatSure;Magicpin;Dominos|OpenTable;Google Maps
+everyday-travel-booking-2026-12-expansion-v1|Booking.com;IRCTC;redBus;Traveloka;Almosafer;Amazon;Paytm;OYO;ConfirmTkt;MMT;Booking;IRCTC Rail Connect;Trainline;Indigo;Air India;Emirates;Delta;United;Marriott;Hilton;Southwest|Google Maps;Lonely Planet
+everyday-job-search-2026-12-expansion-v1|LinkedIn;Naukri;Internshala;Rozee;JobStreet;Upwork;Indeed;LinkedIn Jobs;Glassdoor;AngelList;Wellfound;Monster.com|Netflix;PostgreSQL;PDF
+everyday-game-stores-2026-12-expansion-v1|Steam;GOG;itch.io;Game Pass;WeGame;Desura;GOG.com;PS Store;PSN Store;Xbox Marketplace;Google Play;App Store|Unity;IGN
+everyday-game-creation-2026-12-expansion-v1|Unity;Godot;Roblox Studio;GDevelop;Renpy;Love2D;Unreal;UE4;UE5;Unity 3D;Godot Engine;GameMaker Studio;Scratch|Steam;C++
+everyday-terminals-2026-12-expansion-v1|PuTTY;iTerm2;Termux;Warp;WezTerm;ZOC;Windows Terminal;iTerm;GNOME Terminal;Alacritty;Ghostty;Kitty|Bash;Zsh;ls
+everyday-printer-brands-2026-12-expansion-v1|HP;Epson;Brother;TVS;Zebra;Olivetti;Hewlett Packard;HP Inc;Canon;Brother Industries;Samsung Electronics;Xerox|LaserJet;ink cartridge
+everyday-router-brands-2026-12-expansion-v1|TP-Link;Asus;MikroTik;DrayTek;Teltonika;TPLink;Cisco Systems;Netgear;D Link;Google;Xiaomi;Ubiquiti Networks|OpenWrt;Qualcomm;WiFi
+everyday-ssd-brands-2026-12-expansion-v1|Samsung;WD;Crucial;Kioxia;OWC;Innodisk;Samsung Electronics;Western Digital;Seagate Technology;Kingston Technology;Corsair|NVMe;NAND;990 Pro
+everyday-authenticator-apps-2026-12-expansion-v1|Google Authenticator;Authy;Aegis;Ente Auth;KeePassXC;2FAS;Microsoft Authenticator;MS Authenticator;Twilio Authy;Duo|SMS;YubiKey
+everyday-ad-blockers-2026-12-expansion-v1|uBO;ABP;Pi-hole;AdGuard;NextDNS;Blokada;AdBlock;Adblock Plus;Brave Browser;Pi Hole;Firefox Focus|EasyList;YouTube Premium;DNS
+everyday-backup-apps-2026-12-expansion-v1|Time Machine;Macrium Reflect;Backblaze;Borg;Duplicati;Restic;Apple Time Machine;Windows Backup;File History;Google One;Acronis|USB stick;FTP;USB
+everyday-smartwatch-brands-2026-12-expansion-v1|Apple;Garmin;Amazfit;Noise;Pebble;Withings;Samsung Electronics;Google;Fitbit;boAt;Fire Boltt|Apple Watch;Galaxy Watch;WatchOS
+everyday-monitor-brands-2026-12-expansion-v1|Dell;BenQ;ViewSonic;AOC;Eizo;Iiyama;LG Electronics;Samsung Electronics;HP Inc;MSI;Sony;Acer|UltraSharp;DisplayPort;HDMI
+everyday-code-hosting-2026-12-expansion-v1|GitHub;GitLab;Codeberg;Gitea;SourceHut;Gitee;Github;Gitlab;Bitbucket;Azure Repos;AWS CodeCommit;SourceForge.net|Git;VS Code
+everyday-ai-video-2026-12-expansion-v1|Sora;Veo;Kling;Pika;Dream Machine;HunyuanVideo;OpenAI Sora;Veo 3;Google Veo 3;Runway ML;Pika Labs;Kling AI;Heygen|FLUX.1;OpenAI;mp4
+everyday-speech-transcription-2026-12-expansion-v1|Whisper;Otter;Wispr Flow;Kaldi;Deepgram;Sonix;OpenAI Whisper;Otter.ai;Siri;Dragon;Google Docs Voice Typing;MacWhisper|microphone;UTF-8;mp3
+everyday-ai-coding-2026-12-expansion-v1|GitHub Copilot;Cursor;Claude Code;Aider;Cline;Qodo;Claude;Codex;Cursor AI;Kiro;OpenCode;Antigravity;Gemini CLI;Chat GPT;Vercel v0|Intel;Notepad
 # Separate guesses with semicolons; write guess=expected canonical when the exact mapping matters.
 # Under a category heading, slugs use that category's authored-bank IDs.
 practical-api-client-v2|postman;Insomnia;Thunder Client;curl;Powershell Invoke-RestMethod|PostgreSQL
@@ -257,38 +257,195 @@ private-dns|Google DNS;Cloudflare;Quad9;OpenDNS;AdGuard DNS;NextDNS;CleanBrowsin
 secure-backup|Time Machine;Restic;Borg;Duplicati;Duplicacy;Kopia;Arq;Backblaze;UrBackup;Veeam;Proxmox Backup Server;rclone crypt;Amanda;Déjà Dup|git public repo
 authenticator-spec|JWT;X.509;SAML assertion;Kerberos ticket;TOTP code;SSH public key;WebAuthn;PASETO;Macaroon;personal access token;access token;OAuth bearer token;refresh token;client certificate|email address
 @
-everyday-browsers-2026-12-v1|chrome=Google Chrome;firefox=Mozilla Firefox;IE=Internet Explorer;Zen=Zen Browser;Lynx;w3m|Google;Microsoft;Blink;WebKit;YouTube
-everyday-search-2026-12-v1|google=Google Search;bing=Bing;Ask Jeeves=Ask.com;DuckDuckGo;Kagi|Chrome;Firefox;Instagram
-everyday-messaging-2026-12-v1|whats app=WhatsApp;Messenger=Facebook Messenger;Teams=Microsoft Teams;BBM=BlackBerry Messenger;SimpleX=SimpleX Chat|SMS;XMPP;SMTP
-everyday-video-calls-2026-12-v1|Meet=Google Meet;Zoom;Webex=Cisco Webex;Jitsi=Jitsi Meet;LINE|YouTube;Netflix;Google
-everyday-social-2026-12-v1|twitter=X;Google Plus=Google+;RedNote=Xiaohongshu;Orkut;Friendica|AWS;Nostr;Bluetooth
-everyday-video-publishing-2026-12-v1|YouTube;TikTok;Vine;PeerTube;Flickr|Netflix;Disney Plus;Final Cut Pro
-everyday-music-2026-12-v1|Spotify;Saavn=JioSaavn;SomaFM;Rdio;YouTube|VLC;Audacity;AirPods
-everyday-email-2026-12-v1|Gmail;hotmail=Outlook.com;ProtonMail=Proton Mail;Tutanota=Tuta;Posteo|Thunderbird;Apple;Google
-everyday-cloud-files-2026-12-v1|Google Drive;OneDrive=OneDrive;S3=Amazon S3;SwissTransfer;Wasabi|USB;Dropbox Paper;FTP
-everyday-notes-2026-12-v1|Notion;OneNote=Microsoft OneNote;Notepad=Windows Notepad;Org-mode=Org mode;SilverBullet|paper;SSD;Spotify
-everyday-photo-editing-2026-12-v1|Photoshop=Adobe Photoshop;GIMP;MS Paint=Microsoft Paint;RawTherapee;PhotoDemon|Canon;Light;Adobe
-everyday-video-editing-2026-12-v1|Premiere=Adobe Premiere Pro;FCP=Final Cut Pro;Resolve=DaVinci Resolve;Kdenlive;Pitivi|VLC;Netflix;Adobe
-everyday-design-2026-12-v1|Figma;Illustrator=Adobe Illustrator;MS Paint=Microsoft Paint;Inkscape;sK1|Adobe;Spotify;CSS
-everyday-tasks-2026-12-v1|Jira;Asana;Monday=Monday.com;Todoist;Taskwarrior;Plane|Monday morning;Microsoft;Google Calendar
-everyday-code-editors-2026-12-v1|VSCode=Visual Studio Code;VS Code=Visual Studio Code;IntelliJ=IntelliJ IDEA;Notepad=Windows Notepad;Helix|Microsoft;Visual;Code;ChatGPT;VS
-everyday-languages-2026-12-v1|JS=JavaScript;Golang=Go;C Sharp=C#;C++;Python;Odin|HTML;CSS;React;C+
-everyday-databases-2026-12-v1|Postgres=PostgreSQL;MSSQL=Microsoft SQL Server;Redis;DynamoDB=Amazon DynamoDB;Valkey|SQL;Oracle;Microsoft
-everyday-website-hosting-2026-12-v1|AWS=Amazon Web Services;GCP=Google Cloud;Azure=Microsoft Azure;Neocities;DigitalOcean|Google Chrome;NGINX;HTML
-everyday-learn-coding-2026-12-v1|YouTube;MDN=MDN Web Docs;SQLBolt;LeetCode;Exercism|Netflix;Python;Harvard
-everyday-phone-brands-2026-12-v1|Apple;Samsung;Mi=Xiaomi;RIM=BlackBerry;Unihertz;Micromax|iPhone;Galaxy;Pixel;MacBook;Nintendo
-everyday-computer-brands-2026-12-v2|HP;Hewlett Packard=HP;International Business Machines=IBM;Lenovo;Acorn;realme=Realme|MacBook;ThinkPad;Surface;Intel;Oppo;Vivo
-everyday-headphones-2026-12-v1|Apple;boat=boAt;B&W=Bowers & Wilkins;B&O=Bang & Olufsen;Truthear|AirPods;Spotify;Canon
-everyday-cameras-2026-12-v1|Fuji=Fujifilm;Canon;RED=RED Digital Cinema;Blackmagic=Blackmagic Design;Voigtländer=Voigtlander|iPhone;Apple;Nintendo
-everyday-consoles-2026-12-v1|PS5=PlayStation 5;Switch=Nintendo Switch;Super Nintendo=SNES;Nintendo Entertainment System=NES;GameCube;Xbox;Playdate|Nintendo;Sony;Atari;Sega;Switchboard
-everyday-operating-systems-2026-12-v1|Windows=Microsoft Windows;Mac OS X=macOS;Android;RHEL=Red Hat Enterprise Linux;OS/2;NixOS|Chrome;Microsoft;Linux Foundation
-everyday-game-makers-2026-12-v2|Nintendo;EA=Electronic Arts;Rockstar=Rockstar Games;Valve;Team Cherry;Finji;Nazara Technologies;Nazara=Nazara Technologies;Nazara Publishing=Nazara Technologies|Mario;PS5;Minecraft
-everyday-shopping-2026-12-v1|Amazon;Flipkart;Myntra;Reverb;Allegro;Discogs|Steam;App Store;Google Play
-everyday-payments-2026-12-v1|GPay=Google Pay;PayPal;BHIM;M-Pesa;TransferWise=Wise;dLocal|Visa;Bitcoin;Mastercard
-everyday-maps-2026-12-v1|Google Maps;Waze;OSM=OpenStreetMap;HERE Maps=HERE WeGo;BRouter;Mapy.cz=Mapy.com|Google;Booking.com;Compass
-everyday-ride-hailing-2026-12-v1|Uber;Ola;Taxify=Bolt;FREENOW=FREE NOW;BiTaksi;SafeBoda|DoorDash;Deliveroo;Moove
-everyday-ai-chat-2026-12-v1|ChatGPT;Bard=Google Gemini;Copilot=Microsoft Copilot;Mistral Le Chat=Le Chat;ELIZA;Grok|OpenAI;Anthropic;Llama;Stable Diffusion
-everyday-ai-images-2026-12-v1|ChatGPT;Dall E=DALL-E;SD=Stable Diffusion;Firefly=Adobe Firefly;ComfyUI;Janus-Pro|OpenAI;Anthropic;Claude
-everyday-passwords-2026-12-v1|OnePassword=1Password;Bitwarden;Chrome=Google Chrome;Firefox=Mozilla Firefox;gopass;Clipperz|Google;Apple;Notepad;Proton
-everyday-antivirus-2026-12-v1|Windows Defender=Microsoft Defender;Norton=Norton Antivirus;Malwarebytes;ClamAV;K7 Antivirus=K7 Total Security|NordVPN;Firefox;Windows
-everyday-vpn-2026-12-v1|NordVPN;ProtonVPN=Proton VPN;PIA=Private Internet Access;Mullvad;RiseupVPN|WireGuard;OpenVPN;Tor;Incognito
+everyday-browsers-2026-12-v1|chrome=Google Chrome;firefox=Mozilla Firefox;IE=Internet Explorer;Zen=Zen Browser;Lynx;w3m;ChatGPT Atlas;Comet;Dia;Zen Browser;Arc Search;Opera Mini;Samsung Internet Browser;Chrome Browser|Google;Microsoft;Blink;WebKit;YouTube;Google Search
+everyday-search-2026-12-v1|google=Google Search;bing=Bing;Ask Jeeves=Ask.com;DuckDuckGo;Kagi;Perplexity;ChatGPT Search;DuckDuckGo Search;Yahoo!;Bing Search;Google.com|Chrome;Firefox;Instagram
+everyday-messaging-2026-12-v1|whats app=WhatsApp;Messenger=Facebook Messenger;Teams=Microsoft Teams;BBM=BlackBerry Messenger;SimpleX=SimpleX Chat;Google Chat;Google Messages;Apple Messages;Telegram Messenger;WhatsApp Business;IG;FB Messenger;Weixin|SMS;XMPP;SMTP
+everyday-video-calls-2026-12-v1|Meet=Google Meet;Zoom;Webex=Cisco Webex;Jitsi=Jitsi Meet;LINE;JioMeet;Zoom Meetings;Webex Meetings;Apple FaceTime;Google Duo;FB Messenger;Signal;Slack|YouTube;Netflix;Google
+everyday-social-2026-12-v1|twitter=X;Google Plus=Google+;RedNote=Xiaohongshu;Orkut;Friendica;Threads;Instagram;IG;FB;X.com;Bluesky Social;Twitter;Substack;ShareChat|AWS;Nostr;Bluetooth;Excel
+everyday-video-publishing-2026-12-v1|YouTube;TikTok;Vine;PeerTube;Flickr;YouTube Shorts;Insta;IG;YT;FB;Twitter;TikTok Live;Instagram Reels;LinkedIn|Netflix;Disney Plus;Final Cut Pro;Spotify Premium
+everyday-music-2026-12-v1|Spotify;Saavn=JioSaavn;SomaFM;Rdio;YouTube;YT Music;Amazon Prime Music;JioSaavn;Gaana;Spotify Music|VLC;Audacity;AirPods;mp3
+everyday-email-2026-12-v1|Gmail;hotmail=Outlook.com;ProtonMail=Proton Mail;Tutanota=Tuta;Posteo;Google Mail;Microsoft Outlook;Yahoo;Proton;Hotmail;Rediffmail;Zoho;Outlook|Thunderbird;Apple;Google;SMTP
+everyday-cloud-files-2026-12-v1|Google Drive;OneDrive=OneDrive;S3=Amazon S3;SwissTransfer;Wasabi;GDrive;Microsoft OneDrive;Apple iCloud;Dropbox;Box.com;Mega.nz|USB;Dropbox Paper;FTP
+everyday-notes-2026-12-v1|Notion;OneNote=Microsoft OneNote;Notepad=Windows Notepad;Org-mode=Org mode;SilverBullet;Keep;Notes;MS OneNote;Notion.so;Joplin;Bear;Google Docs|paper;SSD;Spotify;jpg
+everyday-photo-editing-2026-12-v1|Photoshop=Adobe Photoshop;GIMP;MS Paint=Microsoft Paint;RawTherapee;PhotoDemon;Photoshop Express;Lightroom;Google Photos;Apple Photos;PicsArt Photo Editor;Adobe Photoshop Lightroom|Canon;Light;Adobe;jpeg
+everyday-video-editing-2026-12-v1|Premiere=Adobe Premiere Pro;FCP=Final Cut Pro;Resolve=DaVinci Resolve;Kdenlive;Pitivi;Adobe Premiere;Premiere Pro;Final Cut;Apple iMovie;Blackmagic DaVinci Resolve;VN;Clipchamp|VLC;Netflix;Adobe;mp4
+everyday-design-2026-12-v1|Figma;Illustrator=Adobe Illustrator;MS Paint=Microsoft Paint;Inkscape;sK1;Photoshop;Adobe Express;Affinity Designer;Corel Draw;Canva.com|Adobe;Spotify;CSS;png
+everyday-tasks-2026-12-v1|Jira;Asana;Monday=Monday.com;Todoist;Taskwarrior;Plane;Microsoft Todo;Apple Reminders;Google Tasks;ClickUp;Atlassian Jira|Monday morning;Microsoft;Google Calendar;PDF
+everyday-code-editors-2026-12-v1|VSCode=Visual Studio Code;VS Code=Visual Studio Code;IntelliJ=IntelliJ IDEA;Notepad=Windows Notepad;Helix;Notepad++;Visual Studio Code Insiders;Sublime;JetBrains PyCharm;Kiro;Antigravity|Microsoft;Visual;Code;ChatGPT;VS;HTML
+everyday-languages-2026-12-v1|JS=JavaScript;Golang=Go;C Sharp=C#;C++;Python;Odin;TS;golang;cpp;C sharp;Objective C;Python3;Visual Basic for Applications|HTML;CSS;React;C+
+everyday-databases-2026-12-v1|Postgres=PostgreSQL;MSSQL=Microsoft SQL Server;Redis;DynamoDB=Amazon DynamoDB;Valkey;Mongo;MS SQL;SQL Server;Oracle DB;MariaDB|SQL;Oracle;Microsoft;JSON
+everyday-website-hosting-2026-12-v1|AWS=Amazon Web Services;GCP=Google Cloud;Azure=Microsoft Azure;Neocities;DigitalOcean;Github Pages;Firebase Hosting;Google Cloud Platform;WordPress|Google Chrome;NGINX;HTML;Chrome
+everyday-learn-coding-2026-12-v1|YouTube;MDN=MDN Web Docs;SQLBolt;LeetCode;Exercism;CS50;Harvard CS50;KhanAcademy;Code Academy;Leetcode;W3 Schools;CodeWithHarry;Geeks for Geeks|Netflix;Python;Harvard;Excel
+everyday-phone-brands-2026-12-v1|Apple;Samsung;Mi=Xiaomi;RIM=BlackBerry;Unihertz;Micromax;Razer;NEC;Moto;HMD;OnePlus;Realme;Samsung Electronics;Nothing;Poco;MI|iPhone;Galaxy;Pixel;MacBook;Nintendo
+everyday-computer-brands-2026-12-v2|HP;Hewlett Packard=HP;International Business Machines=IBM;Lenovo;Acorn;realme=Realme;Apple Computer;ASUSTeK;MSI;Acer;Realme;Mi|MacBook;ThinkPad;Surface;Intel;Oppo;Vivo
+everyday-headphones-2026-12-v1|Apple;boat=boAt;B&W=Bowers & Wilkins;B&O=Bang & Olufsen;Truthear;boAt;Noise;Oneplus;Bose;Beats by Dre;Skullcandy;Nothing;Sennheiser|AirPods;Spotify;Canon
+everyday-cameras-2026-12-v1|Fuji=Fujifilm;Canon;RED=RED Digital Cinema;Blackmagic=Blackmagic Design;Voigtländer=Voigtlander;Olympus;Eastman Kodak;HP;Minolta;Leica Camera|iPhone;Apple;Nintendo
+everyday-consoles-2026-12-v1|PS5=PlayStation 5;Switch=Nintendo Switch;Super Nintendo=SNES;Nintendo Entertainment System=NES;GameCube;Xbox;Playdate;PS1;PS2;PS4;Xbox 360;Nintendo Switch 2;NES;Gameboy;Playstation Portable|Nintendo;Sony;Atari;Sega;Switchboard
+everyday-operating-systems-2026-12-v1|Windows=Microsoft Windows;Mac OS X=macOS;Android;RHEL=Red Hat Enterprise Linux;OS/2;NixOS;Mac OS;Win11;Win 10;Ubuntu Linux;GNU/Linux;Apple iOS;Unix;Sequoia;Android 14|Chrome;Microsoft;Linux Foundation
+everyday-game-makers-2026-12-v2|Nintendo;EA=Electronic Arts;Rockstar=Rockstar Games;Valve;Team Cherry;Finji;Nazara Technologies;Nazara=Nazara Technologies;Nazara Publishing=Nazara Technologies;Riot;Activision Blizzard;Mojang;Valve Corporation;Epic|Mario;PS5;Minecraft
+everyday-shopping-2026-12-v1|Amazon;Flipkart;Myntra;Reverb;Allegro;Discogs;Snapdeal;Amazon.in;Amazon.com;Flipkart.com;Swiggy Instamart;Tata Cliq;Reliance Digital;Croma;IndiaMART;Decathlon;DMart|Steam;App Store;Google Play
+everyday-payments-2026-12-v1|GPay=Google Pay;PayPal;BHIM;M-Pesa;TransferWise=Wise;dLocal;BHIM UPI;Amazon Pay;PhonePe;Paytm;Google Tez;Razorpay|Visa;Bitcoin;Mastercard;UPI
+everyday-maps-2026-12-v1|Google Maps;Waze;OSM=OpenStreetMap;HERE Maps=HERE WeGo;BRouter;Mapy.cz=Mapy.com;GMaps;Apple Maps;MapMyIndia;Mappls|Google;Booking.com;Compass;GPS
+everyday-ride-hailing-2026-12-v1|Uber;Ola;Taxify=Bolt;FREENOW=FREE NOW;BiTaksi;SafeBoda;Ola Cabs;Rapido;BluSmart;InDrive;Namma Yatri;Didi Chuxing|DoorDash;Deliveroo;Moove;Google Maps
+everyday-ai-chat-2026-12-v1|ChatGPT;Bard=Google Gemini;Copilot=Microsoft Copilot;Mistral Le Chat=Le Chat;ELIZA;Grok;Chat GPT;Claude AI;Gemini AI;Grok AI;Perplexity AI;Vibe;OpenAI ChatGPT;Microsoft Bing Chat|OpenAI;Anthropic;Llama;Stable Diffusion
+everyday-ai-images-2026-12-v1|ChatGPT;Dall E=DALL-E;SD=Stable Diffusion;Firefly=Adobe Firefly;ComfyUI;Janus-Pro;Dall E 3;Dalle 2;Midjourney AI;SDXL;Google Imagen;Bing Image Creator;Leonardo AI;Nano Banana|OpenAI;Anthropic;Claude;JPEG
+everyday-passwords-2026-12-v1|OnePassword=1Password;Bitwarden;Chrome=Google Chrome;Firefox=Mozilla Firefox;gopass;Clipperz;Safari;iCloud Keychain;Apple Keychain;1Pass;KeePassXC;Dashlane|Google;Apple;Notepad;Proton;OTP
+everyday-antivirus-2026-12-v1|Windows Defender=Microsoft Defender;Norton=Norton Antivirus;Malwarebytes;ClamAV;K7 Antivirus=K7 Total Security;Microsoft Defender Antivirus;McAfee Antivirus;AVG Antivirus;Avast Antivirus|NordVPN;Firefox;Windows;Windows Firewall
+everyday-vpn-2026-12-v1|NordVPN;ProtonVPN=Proton VPN;PIA=Private Internet Access;Mullvad;RiseupVPN;Express VPN;Mullvad VPN;Nord;Surfshark VPN;TunnelBear VPN|WireGuard;OpenVPN;Tor;Incognito;WiFi
+everyday-google-retired-2026-12-review-v1|Google Plus;Stadia;Hangouts;Google Reader;Orkut;GTalk;Picasa;Google Podcasts|Google Search;YouTube;ChromeOS;Gmail
+everyday-whisper-languages-2026-12-review-v1|English;Hindi;Mandarin;Burmese;Castilian;Cantonese;Farsi;Telugu|Klingon;en;Python
+everyday-python-builtins-2026-12-review-v1|print();len;dict;zip;anext;__import__;str|import;math;append;random;os;def
+everyday-apple-removable-2026-12-review-v1|Mail;Notes;Apple Music;Weather;Apple Maps;Freeform;Voice Memos|Settings;Instagram;Camera
+everyday-nes-classic-2026-12-review-v1|Super Mario Bros;Galaga;Zelda 2;Pacman;StarTropics;Dr Mario|Super Mario World;Contra;Tetris
+everyday-smash-roster-2026-12-review-v1|Mario;Sonic;Samus;Pikachu;Banjo;Sora;King K Rool;Wii Fit Trainer|Waluigi;Goku;Master Chief
+everyday-iphone-models-2026-12-review-v1|iPhone 6S;X;16 Pro Max;12 mini;SE;3GS;iPhone 2G|iPhone 9;iPhone 17;iPad;Apple
+
+# Monthly catalog snapshot smoke tests
+@
+month-apple-v1|Beats Electronics;Shazam;Siri;Beats;Beats by Dre|Instagram
+month-google-v1|YouTube;Android;Fitbit|LinkedIn
+month-microsoft-v1|LinkedIn;GitHub;Mojang Studios;Mojang;Activision|YouTube
+month-meta-v1|Instagram;WhatsApp;Oculus VR;Oculus|Snapchat
+month-amazon-v1|Twitch Interactive;Whole Foods Market;Zappos;Twitch;Whole Foods|WhatsApp
+month-adobe-v1|Macromedia;Magento;Behance Inc.|Figma
+month-cisco-v1|Splunk;WebEx;Duo Security|Netflix
+month-oracle-v1|Sun Microsystems;NetSuite;PeopleSoft|Netflix
+month-list8-0-v1|MrBeast;T-Series;Cocomelon - Nursery Rhymes|Wii Sports
+month-list9-0-v1|Baby Shark Dance;Wheels on the Bus;Despacito;Baby Shark|Wii Sports
+month-list10-0-v1|Instagram;Cristiano Ronaldo;Lionel Messi;CR7;Messi|MySpace
+month-list11-0-v1|Khaby Lame;Charli D'Amelio;MrBeast|Wii Sports
+month-list12-0-v1|KaiCenat;Ibai;Ninja|Wii Sports
+month-list13-0-v1|Elon Musk;Barack Obama;Cristiano Ronaldo|Wii Sports
+month-list14-0-v1|Blinding Lights;Shape Of You;Sweater Weather|Wii Sports
+month-list14-17-v1|Un Verano Sin Ti;Starboy;Divide;Multiply;Question Mark|Blinding Lights
+month-list15-1-v1|Justin Bieber;Bruno Mars;The Weeknd|Wii Sports
+month-list15-2-v1|Arijit Singh;Taylor Swift;Billie Eilish|Wii Sports
+month-list21-0-v1|Tetris;Minecraft;Grand Theft Auto V;GTA 5;RDR2|Half-Life 3
+month-list22-0-v1|Mario Kart 8 Deluxe;Animal Crossing: New Horizons;Super Smash Bros. Ultimate|Wii Sports
+month-list25-0-v1|Grand Theft Auto: San Andreas;Gran Turismo 3: A-Spec;Grand Theft Auto: Vice City|Wii Sports
+month-list31-0-v1|Pokémon Go;PUBG Mobile;Free Fire|Wii Sports
+month-list49-0-v1|Google Search;Gmail;GMail Drive|Wii Sports
+month-list49-4-v1|Chromebook Pixel (2013);Chromebook Pixel (2015);Pixel C|Wii Sports
+month-list65-0-v1|Fitbit Charge;Fitbit Charge HR;Fitbit Charge 2|Wii Sports
+month-list67-1-v1|Oculus Quest (Oculus Link);Oculus Quest 2 (Oculus Link);Oculus Quest|Wii Sports
+month-list68-0-v1|Game Boy;Game Boy Color;Game Boy Advance|PS5
+month-list69-0-v1|PlayStation;PlayStation 2;PlayStation 3;PS5;PS2|PSP
+month-list83-0-v1|uBlock Origin;AdBlocker for YouTube™;AdGuard AdBlocker|Wii Sports
+month-list84-0-v1|Mozilla Firefox;Google Chrome;Opera|Wii Sports
+month-list87-0-v1|Wiktionary;Wikimedia Commons;Wikidata|Wii Sports
+month-list139-0-v1|Microsoft Exchange Server;Postfix;Sendmail|Wii Sports
+month-list148-0-v1|Stata;SPSS;MATLAB|Wii Sports
+month-list161-0-v1|VLC Player;iTunes;Winamp;VLC|Wii Sports
+month-list174-0-v1|Arial;Times New Roman;Calibri|Wii Sports
+month-list200-0-v1|Fallout;The Last of Us;Resident Evil|Wii Sports
+month-sales-ps3-v1|Grand Theft Auto V;Call of Duty: Black Ops II;Call of Duty: Modern Warfare 3;GTA 5|Super Mario Odyssey
+month-sales-x360-v1|Kinect Adventures!;Grand Theft Auto V;Call of Duty: Modern Warfare 3|Super Mario Odyssey
+month-sales-ps-v1|Gran Turismo;Final Fantasy VII;Gran Turismo 2|Super Mario Odyssey
+month-sales-wii-v1|Wii Sports;Mario Kart Wii;Wii Sports Resort|Super Mario Odyssey
+month-sales-ds-v1|New Super Mario Bros.;Nintendogs;Mario Kart DS|Super Mario Odyssey
+month-sales-gba-v1|Pokemon Ruby/Pokemon Sapphire;Pokemon FireRed/Pokemon LeafGreen;Pokémon Emerald Version|Super Mario Odyssey
+month-sales-xb-v1|Halo 2;Halo: Combat Evolved;Tom Clancy's Splinter Cell|Super Mario Odyssey
+month-sales-psp-v1|Grand Theft Auto: Liberty City Stories;Monster Hunter Freedom Unite;Grand Theft Auto: Vice City Stories|Super Mario Odyssey
+month-sales-pc-v1|The Sims 3;World of Warcraft;Diablo III|Super Mario Odyssey
+month-sales-ps4-v1|Call of Duty: Black Ops 3;Grand Theft Auto V;FIFA 16|Wii Sports
+month-sales-n64-v1|Super Mario 64;Mario Kart 64;GoldenEye 007|Super Mario Odyssey
+month-sales-gc-v1|Super Smash Bros. Melee;Mario Kart: Double Dash!!;Super Mario Sunshine|Super Mario Odyssey
+month-sales-nes-v1|Super Mario Bros.;Duck Hunt;Super Mario Bros. 3|Super Mario Odyssey
+month-sales-3ds-v1|Pokemon X/Pokemon Y;Mario Kart 7;Pokemon Omega Ruby/Pokemon Alpha Sapphire|Super Mario Odyssey
+month-sales-snes-v1|Super Mario World;Super Mario All-Stars;Donkey Kong Country|Super Mario Odyssey
+month-sales-xone-v1|Call of Duty: Black Ops 3;Call of Duty: Advanced Warfare;Grand Theft Auto V|Wii Sports
+month-sales-gb-v1|Pokemon Red/Pokemon Blue;Tetris;Pokemon Gold/Pokemon Silver;Pokemon Red;Pokemon Blue|Super Mario Odyssey
+month-sales-2600-v1|Pac-Man;Pitfall!;Asteroids|Super Mario Odyssey
+month-sales-wiiu-v1|Mario Kart 8;New Super Mario Bros. U;Super Smash Bros. for Wii U and 3DS|Super Mario Odyssey
+month-iphone-v1|iPhone 15;iPhone 15 Plus;iPhone 15 Pro|Galaxy S23
+month-dex1-v1|Pikachu;Charizard;Eevee|Togepi
+month-dex2-v1|Lugia;Umbreon;Chikorita|Pikachu
+month-dex3-v1|Gardevoir;Rayquaza;Treecko|Pikachu
+month-dex4-v1|Lucario;Arceus;Turtwig|Pikachu
+month-dex5-v1|Victini;Snivy;Servine|Pikachu
+month-dex6-v1|Greninja;Sylveon;Chespin|Pikachu
+month-openai-v1|GPT-4o (2024-11-20);GPT-4o (2024-08-06);GPT-4o-mini|Llama 2
+month-anthropic-v1|Claude Opus 4.5;Claude Opus 4.5 (batch);Claude Sonnet 4.6|Llama 2
+month-gemini-v1|Nano Banana (Gemini 2.5 Flash Image);Gemini 2.5 Flash Lite;Gemini 2.5 Pro Preview 06-05|Llama 2
+month-qwen-v1|Qwen3.8 Max Prime;Qwen3.8 Omni Flash;Qwen3.8 Max (0902)|Llama 2
+month-providers-v1|openai;google;anthropic|Nintendo
+month-host-analytics-v1|Matomo;Plausible Analytics;ANALOG|Adobe Photoshop
+month-host-custom-v1|Rocket.Chat;AnyCable;Apprise|Adobe Photoshop
+month-host-social-v1|Discourse;Mastodon;Akkoma|Adobe Photoshop
+month-host-content-v1|WordPress;Drupal;Alfresco Community Edition|Adobe Photoshop
+month-host-money-v1|Actual;Firefly III;InvoicePlane|Adobe Photoshop
+month-host-project-v1|Taiga;Plane;OpenProject|Adobe Photoshop
+month-host-media-v1|ChannelTube;Deleterr;Downtify|Adobe Photoshop
+month-yc-top-v1|Airbnb;Stripe;Dropbox|Samsung
+month-yc-india-v1|Zepto;Razorpay;Meesho|Samsung
+month-yc-canada-v1|Per Vices;MixRank;Vidyard|Samsung
+month-yc-uk-v1|CircuitHub;GoCardless;Lanyrd|Samsung
+month-yc-robot-v1|CircuitHub;Arc;Double Robotics|Samsung
+month-yc-cyber-v1|CyberFend;ThinAir;Cymmetria|Samsung
+month-yc-dev-v1|Replit;GitLab;Marft|Samsung
+month-yc-edu-v1|CleverDeck;Make School;Codecademy|Samsung
+month-yc-market-v1|Airbnb;DoorDash;The Muse|Samsung
+month-stream-anime-v1|Naruto;DEATH NOTE;ONE PIECE|The Last of Us
+month-stream-india-v1|Sacred Games;Delhi Crime;Kota Factory|The Last of Us
+month-stream-korea-v1|Crash Landing on You;Tayo the Little Bus;Pororo - The Little Penguin|The Last of Us
+month-stream-uk-v1|Sherlock;Frozen Planet;The Making of Frozen Planet|The Last of Us
+month-stream-spain-v1|Frozen Planet;The Making of Frozen Planet;La casa de papel;Money Heist|The Last of Us
+month-stream-crime-v1|DEATH NOTE;Sacred Games;Delhi Crime|The Last of Us
+month-stream-90-v1|The Matrix;Pulp Fiction;Sankofa|The Last of Us
+month-stream-disney-v1|Frozen Fever;Myth: A Frozen Tale;Frozen 2|Breaking Bad
+month-stream-disneyseries-v1|LEGO Disney Frozen: Northern Lights (Shorts);The Simpsons;Disney Take Two With Phineas And Ferb (Shorts)|Breaking Bad
+month-stream-disney90-v1|Toy Story;Toy Story 2;The Lion King 2: Simba's Pride|Breaking Bad
+month-viral-v1|Never Gonna Give You Up;Doge;Nyan Cat|grinning
+month-ghost-v1|Orkut;Google Plus;Vine|Coolors
+month-unicorns-v1|OpenAI;SpaceX;Stripe|Font Awesome
+month-adapted-v1|Harry Potter and the Philosopher’s Stone;Cars;Toy Story|Unsplash
+month-linux-v1|Ubuntu;Debian;Mint|TinyPNG
+month-robot-v1|WALL-E;R2-D2;C-3PO|Dribbble
+month-ollama-v1|Llama 3;DeepSeek R1;Gemma 3|Google Fonts
+month-agents-v1|AutoGPT;BabyAGI;AgentGPT|Snipping Tool
+month-factory-v1|LangChain;CrewAI;LangGraph|Windows Clipboard History
+month-data-v1|ChatGPT;Claude;Gemini|PowerToys
+month-draft-v1|ChatGPT;Grammarly;Claude|OpenWeatherMap
+month-ignore-v1|Python;Java;Node.js|Google Books
+month-emoji-v1|grinning face;grinning face with big eyes;grinning face with smiling eyes|Spotify
+month-palette-v1|Coolors;Adobe Kuler;Color Hunt|FedEx
+month-icons-v1|Font Awesome;Material Symbols;Heroicons|Klarna
+month-stock-v1|Unsplash;Pexels;Pixabay|Intercom
+month-pixels-v1|TinyPNG;Squoosh;Adobe Photoshop|Salesforce
+month-inspire-v1|Dribbble;Behance;Pinterest|Optimizely
+month-type-v1|Google Fonts;Typekit;DaFont|Google Forms
+month-capture-v1|Windows Snipping Tool;PrtSc;macOS Screenshot|Calendly
+month-clipboard-v1|Windows Clipboard;Gboard;Microsoft SwiftKey|Google Classroom
+month-windows-v1|Microsoft PowerToys;Magnet;Rectangle|OneTrust
+month-forecast-v1|OpenWeather;WeatherAPI.com;AccuWeather|Kickstarter
+month-books-v1|Google Books;Open Library;ISBNdb|Auth0
+month-tracks-v1|Spotify;MusicKit;Last.fm|Ahrefs
+month-parcel-v1|FedEx;DHL;UPS|Mailchimp
+month-later-v1|Klarna;Afterpay;Affirm|Cloudflare
+month-support-v1|Intercom;Zopim;Drift|LinkedIn
+month-crm-v1|Salesforce;HubSpot CRM;Zoho|Rickrolling
+month-split-v1|Optimizely;Visual Website Optimizer;Google Optimize|Orkut
+month-forms-v1|Google Forms;Typeform;Microsoft Forms|OpenAI
+month-slots-v1|Calendly;Google Calendar;Cal.com|Harry Potter and the Sorcerer’s Stone
+month-class-v1|Google Classroom;Moodle;Canvas LMS|Ubuntu
+month-consent-v1|OneTrust;Cookiebot;CookieYes|WALL-E
+month-fund-v1|Kickstarter;Indiegogo;GoFundMe|Llama 3
+month-auth-v1|Auth0;Firebase;Clerk|AutoGPT
+month-seo-v1|Ahrefs;Semrush;Search Console|LangChain
+month-newsletter-v1|Mailchimp;Substack;beehiiv|ChatGPT
+month-cdn-v1|Cloudflare;CloudFront;Akamai|ChatGPT
+month-apply-v1|LinkedIn;Indeed;Greenhouse|Python
+play-squad-v1|Messi;Eminem;Darth Vader;Peter Parker;Gojo|Goku
+play-mobs-v1|Creeper;Ender Dragon;Axolotl;Creaking|Steve
+play-chat-v1|LOL;BRB;IYKYK;GGWP|laugh out loud
+play-zoo-v1|dog;unicorn;hippo;ladybug|mermaid
+play-eggs-v1|do a barrel roll;askew;zerg rush;Thanos|spreadsheet
+play-recess-v1|Subway Surfers;Stickman Hook;Drive Mad|Elden Ring
+play-animals-v1|Twitter;Duolingo;Golang;Docker;Linux|Microsoft
+graph-india-v1|Shareit;TikTok;CamScanner;WeChat;MLBB|PUBG Mobile;Instagram
+graph-domains-v1|.in;tv;.AI;io|com;org
+graph-retired-v1|Skype;Zune;IE;Kinect|Gmail;Microsoft
+graph-rename-v1|KiranaKart=Zepto;Justin.tv=Twitch;ZenPayroll=Gusto;ClearTax=Clear|Microsoft
+graph-vision-v1|llava;gemma3;qwen3-vl|gpt-4o
+graph-gear-v1|Samsung;Apple;Razer;NEC;Sony;Google|iPhone;Spotify
+graph-rivals-v1|GTA 5;Minecraft;Skyrim;FIFA 16|Halo 2;Wii Sports

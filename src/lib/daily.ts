@@ -14,9 +14,7 @@ import {
 } from "./game-shared";
 import { DAILY_PROMPTS, getPrompt } from "./prompts";
 import { normalizeAnswer, scoreAnswer, suggestAnswer } from "./scoring";
-import { scheduledPromptIds } from "./daily-schedule";
-import { historicalBroadPrompts } from "./knowledge";
-
+import { planDay } from "./daily-schedule";
 type RunRow = {
   id: string;
   user_id: string;
@@ -45,14 +43,6 @@ type AnswerRow = {
 };
 
 const EPOCH_DAY = "2026-01-01";
-const PUBLISHED_DAILY_PROMPT_IDS = new Set([...DAILY_PROMPTS, ...historicalBroadPrompts].map((prompt) => prompt.id));
-
-function isPublishedDailySet(ids: string[]): boolean {
-  return ids.length === ROUNDS_PER_DIVE &&
-    new Set(ids).size === ids.length &&
-    ids.every((id) => PUBLISHED_DAILY_PROMPT_IDS.has(id));
-}
-
 export function todayKey(now = new Date()): string {
   return now.toISOString().slice(0, 10);
 }
@@ -87,15 +77,13 @@ export async function dailyPromptIds(day: string): Promise<string[]> {
   const existing = await db()
     .prepare("SELECT prompt_ids FROM daily_sets WHERE day = ?")
     .get(day) as { prompt_ids: string } | undefined;
-  if (existing) {
-    const ids = JSON.parse(existing.prompt_ids) as string[];
-    // A content release must not give players different banks on the same day.
-    if (isPublishedDailySet(ids) || day < todayKey()) return ids;
-    // Rebuild sets cached before the concrete-only daily pool was introduced.
-    await db().prepare("DELETE FROM daily_sets WHERE day = ? AND prompt_ids = ?").run(day, existing.prompt_ids);
-  }
-
-  const order = scheduledPromptIds(day, DAILY_PROMPTS);
+  if (existing) return JSON.parse(existing.prompt_ids) as string[];
+  const rows = await db().prepare(
+    "SELECT day, prompt_ids FROM daily_sets WHERE day BETWEEN ? AND ? ORDER BY day"
+  ).all(shiftDay(day, -62), shiftDay(day, 30)) as { day: string; prompt_ids: string }[];
+  const order = planDay(day, DAILY_PROMPTS, rows.map(row => ({
+    day: row.day, ids: JSON.parse(row.prompt_ids) as string[],
+  })));
   const inserted = await db()
     .prepare("INSERT OR IGNORE INTO daily_sets (day, prompt_ids, created_at) VALUES (?, ?, ?)")
     .run(day, JSON.stringify(order), Date.now());
@@ -424,7 +412,7 @@ async function submitAnswerLocked(userId: string, runId: string, raw: string, in
         .run(promptId, cleaned, normalized, now, now);
     }
     if (elapsed < ROUND_MS) {
-      return { rejected: true, error: "Not in this question’s answer list. Try another — the clock is still running.", suggestion: suggestAnswer(prompt, cleaned) ?? undefined };
+      return { rejected: true, error: "We couldn’t verify that answer. Try another while the clock is running.", suggestion: suggestAnswer(prompt, cleaned) ?? undefined };
     }
     timedOut = true;
   }

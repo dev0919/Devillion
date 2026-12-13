@@ -1,6 +1,8 @@
 import "server-only";
+import { withVerifiedLinks } from "./verified-links";
 import type { Prompt } from "../prompts/types";
 import { correctedQuestionDefinitions, originalQuestionDefinitions, questionDefinitions } from "./questions";
+import { includePdfReaders, revise, rosterDefinitions } from "./review";
 import { identityKey } from "./normalize";
 import { expansionQuestionDefinitions } from "./expansion";
 import type { EligibilityEdge, QuestionDefinition, TechEntity } from "./types";
@@ -36,12 +38,22 @@ for (const question of definitions) {
 // Immutable deployment snapshot. Adding an alias or eligibility edge requires
 // a new version before publishing; old question definitions remain available.
 const prompts: Prompt[] = definitions.map((question) => {
+  const entries = new Map<string, string[]>();
+  if (questionScopedAliases) {
+    for (const band of question.tiers) {
+      for (const entry of band.split(";")) {
+        const names = entry.split("=").map((name) => name.trim());
+        entries.set(identityKey(names[0]), names);
+      }
+    }
+  }
   const answers = edges.filter((edge) => edge.questionId === question.id).map((edge) => {
     const entity = entities.get(edge.entityId)!;
-    const entry = questionScopedAliases ? question.tiers.flatMap((band) => band.split(";"))
-      .find((entry) => identityKey(entry.split("=")[0]) === entity.id) : undefined;
-    const aliases = entry ? entry.split("=").slice(1).map((name) => name.trim()) : [...entity.aliases];
-    return { entityId: entity.id, value: entity.name, aliases, tier: edge.tier };
+    const entry = entries.get(entity.id);
+    const aliases = entry ? entry.slice(1) : [...entity.aliases];
+    // Product "Zip" and Python "zip" share a lookup key but not display spelling.
+    const value = question.version?.startsWith("2026-12-review-") && entry ? entry[0] : entity.name;
+    return { entityId: entity.id, value, aliases, tier: edge.tier };
   });
   const owners = new Map<string, string>();
   for (const answer of answers) {
@@ -64,6 +76,7 @@ const prompts: Prompt[] = definitions.map((question) => {
     text: question.text,
     boundary: question.boundary,
     knowledgeVersion: question.version ?? KNOWLEDGE_VERSION,
+    ...(question.match ? { match: question.match } : {}),
     reference: answers.find((answer) => answer.tier === 5)!.value,
     researchSources: question.sources,
     corrections,
@@ -75,24 +88,25 @@ return { entities: [...entities.values()], edges, prompts };
 
 const current = compile(questionDefinitions);
 const expansion = compile(expansionQuestionDefinitions, true);
-// Merge only the discovery index, after immutable prompts have been compiled.
-const entityIndex = new Map(current.entities.map((entity) => [entity.id, entity]));
-for (const entity of expansion.entities) {
-  const existing = entityIndex.get(entity.id);
-  entityIndex.set(entity.id, existing ? {
-    ...existing, aliases: [...new Set([...existing.aliases, ...entity.aliases])],
-    kinds: [...new Set([...existing.kinds, ...entity.kinds])],
-  } : entity);
-}
-export const TECH_ENTITIES: readonly TechEntity[] = [...entityIndex.values()];
-export const ELIGIBILITY_EDGES: readonly EligibilityEdge[] = [...current.edges, ...expansion.edges];
-export const broadPrompts = [...current.prompts, ...expansion.prompts];
+const previous = [...current.prompts, ...expansion.prompts];
+const registry = includePdfReaders([
+  ...[...questionDefinitions, ...expansionQuestionDefinitions].map((definition, index) => revise(definition, previous[index])),
+  ...rosterDefinitions,
+]);
+const priorPhones = compile(registry.filter(q => q.id === "phone-brands"), true).prompts;
+const reviewed = compile(registry.map(withVerifiedLinks), true);
+export const TECH_ENTITIES: readonly TechEntity[] = reviewed.entities;
+export const ELIGIBILITY_EDGES: readonly EligibilityEdge[] = reviewed.edges;
+export const broadPrompts = reviewed.prompts;
 // Compile each entire published registry separately: its shared aliases were also
 // part of the snapshot. Compiling old and new definitions together mutates history.
 export const historicalBroadPrompts = [...new Map([
+  ...previous,
   ...compile(originalQuestionDefinitions).prompts,
   ...compile(correctedQuestionDefinitions).prompts,
 ].map((prompt) => [prompt.id, prompt])).values()]
   .filter((prompt) => !broadPrompts.some((current) => current.id === prompt.id));
 const knownNames = new Set(TECH_ENTITIES.flatMap((entity) => [entity.name, ...entity.aliases].map(identityKey)));
 export function isKnownEntityName(input: string): boolean { return knownNames.has(identityKey(input)); }
+
+export const archivedPhonePrompts = priorPhones;

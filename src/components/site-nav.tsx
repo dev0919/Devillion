@@ -16,49 +16,45 @@ export async function SiteNav() {
 
   return (
     <SiteNavVisibility>
-    <header className="sticky top-0 z-40 border-b border-line/80 bg-abyss/95">
-      <div className="mx-auto flex w-full max-w-6xl items-center gap-4 px-5 py-3 sm:px-8">
-        <Link href="/" className="mono flex shrink-0 items-center gap-2 text-sm font-bold tracking-[0.2em] text-ink">
-          <span className="inline-block h-2 w-2 bg-mint" />
-          TECHILLION
-        </Link>
-
-        <nav className="order-3 -mx-1 flex w-full min-w-0 items-center gap-1 overflow-x-auto text-[11px] sm:order-2 sm:mx-0 sm:w-auto sm:flex-1 sm:text-xs">
-          {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="shrink-0 border border-transparent px-2.5 py-1.5 text-muted transition-colors hover:border-line hover:bg-abyss-800 hover:text-mint"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="order-2 ml-auto flex shrink-0 items-center gap-2 sm:order-3">
-          {user && !user.isGuest ? (
-            <>
+      <header className="sticky top-0 z-40 border-b border-line/80 bg-abyss/95">
+        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-2 px-4 py-3 md:gap-4 md:px-8">
+          <Link href="/" className="site-logo shrink-0" aria-label="Techillion home" />
+          <nav className="order-3 flex w-full min-w-0 items-center justify-between overflow-x-auto text-xs max-[350px]:text-[11px] md:order-2 md:w-auto md:flex-1 md:justify-start md:gap-2 lg:text-sm">
+            {links.map((link) => (
               <Link
-                href="/me"
-                className="mono border border-line px-2 py-1.5 text-[11px] text-mint transition-colors hover:bg-abyss-800"
+                key={link.href}
+                href={link.href}
+                className="shrink-0 border border-transparent px-0.5 py-2 lg:px-2 text-muted transition-colors hover:border-line hover:bg-abyss-800 hover:text-mint"
               >
-                @{user.username}
+                {link.label}
               </Link>
-              <LogoutButton />
-            </>
-          ) : (
-            <>
-              <Link href="/login" className="btn btn-ghost !px-3 !py-2 text-xs">
-                Log in
-              </Link>
-              <Link href="/signup" className="btn btn-primary !px-3 !py-2 text-xs">
-                Sign up
-              </Link>
-            </>
-          )}
+            ))}
+          </nav>
+
+          <div className="order-2 ml-auto flex shrink-0 items-center gap-2 md:order-3">
+            {user && !user.isGuest ? (
+              <>
+                <Link
+                  href="/me"
+                  className="mono max-w-24 truncate border border-line px-2 py-1.5 text-[11px] text-mint transition-colors hover:bg-abyss-800"
+                >
+                  @{user.username}
+                </Link>
+                <LogoutButton />
+              </>
+            ) : (
+              <>
+                <Link href="/login" className="btn btn-ghost !px-2 !py-2 sm:!px-3 text-xs">
+                  Log in
+                </Link>
+                <Link href="/signup" className="btn btn-primary !px-2 !py-2 sm:!px-3 text-xs">
+                  Sign up
+                </Link>
+              </>
+            )}
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
     </SiteNavVisibility>
   );
 }

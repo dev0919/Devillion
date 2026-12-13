@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 80 15" shape-rendering="crispEdges">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="100%">
+      <stop stop-color="white" offset=".51"/>
+      <stop stop-color="#d2fbff" offset=".51"/>
+      <stop stop-color="#d2fbff" offset=".82"/>
+      <stop stop-color="#92eaff" offset=".82"/>
+    </linearGradient>
+    <g id="title" fill-rule="evenodd">
+      <path d="M0 0h7v2.5H5V10H2V2.5H0z"/>
+      <path d="M8 0h6.5v2.3h-3.6V4H14v2h-3.1v1.7h3.6V10H8z"/>
+      <path d="M16.5 0h5v1h1v2.5H20V2.3h-1.7v5.4H20V6.5h2.5V9h-1v1h-5V9h-1V1h1z"/>
+      <path d="M23.5 0h2.8v3.8h1.9V0H31v10h-2.8V6.2h-1.9V10h-2.8z"/>
+      <path id="i" d="M32 0h6v2.2h-1.5v5.6H38V10h-6V7.8h1.5V2.2H32z"/>
+      <path id="l" d="M39 0h3v7.5h3.5V10H39z"/>
+      <use href="#l" x="7.5"/>
+      <use href="#i" x="22"/>
+      <path d="M62 0h5.5v1h1v8h-1v1H62V9h-1V1h1zm1.8 2.3v5.4h1.9V2.3z"/>
+      <path d="M69.5 0h3v1.6h1v1.8h1v1.8h.8V0H78v10h-2.9V8.4h-1V6.6h-1V4.8h-.9V10h-2.7z"/>
+    </g>
+  </defs>
+  <g stroke="#051744" stroke-width="1.8">
+    <use href="#title" y="2.6"/>
+    <use href="#title" y="1.2"/>
+    <use href="#title"/>
+  </g>
+  <use href="#title" y="1.95" fill="#1463bb"/>
+  <use href="#title" y="1" fill="#34c5f9"/>
+  <use href="#title" fill="url(#ice)"/>
+</svg>

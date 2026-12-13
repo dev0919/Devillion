@@ -31,14 +31,17 @@ function load(file) {
 }
 const { scoreAnswer, suggestAnswer } = load(path.resolve("src/lib/scoring.ts"));
 const { PROMPTS, DAILY_PROMPTS, getPrompt, promptAvailability, promptPackReason } = load(path.resolve("src/lib/prompts/index.ts"));
-assert.equal(PROMPTS.length >= 210 && PROMPTS.length <= 300, true, "30 days of active prompts");
+assert.equal(DAILY_PROMPTS.length >= 210, true, "30 days of active prompts");
 assert.equal(new Set(PROMPTS.map((prompt) => prompt.text)).size, PROMPTS.length, "active prompts have distinct wording");
 const abstractDailyWording = /\b(?:algorithm|protocol|paradigm|architecture|data structure|optimizer|embedding model|tokeniz|attention variant|status code|request method|record type|serialization|model family|model or toolkit|format used|type of pointing device|language with|resource a browser|way to write a color|technology used to stream)\b/i;
 for (const prompt of DAILY_PROMPTS) {
   assert.equal(abstractDailyWording.test(prompt.text), false, `${prompt.id}: daily wording is abstract or theoretical`);
 }
 const reporting = process.argv.includes("--coverage-report");
-const byFamily = new Map(PROMPTS.map((prompt) => [prompt.id.replace(/-v\d+$/, ""), prompt]));
+function familyId(id) {
+  return id.replace(/-v\d+$/, "").replace(/^(everyday-.+-2026-12)-(expansion|review)$/, "$1");
+}
+const byFamily = new Map(PROMPTS.map((prompt) => [familyId(prompt.id), prompt]));
 const audited = new Set();
 const failures = [];
 let category = "";
@@ -51,7 +54,7 @@ for (const line of fs.readFileSync(new URL("answer-probes.txt", import.meta.url)
     continue;
   }
   const [id, accepts, rejects] = line.split("|");
-  const family = category ? `${category}-${id}-2026` : id.replace(/-v\d+$/, "");
+  const family = category ? `${category}-${id}-2026` : familyId(id);
   const prompt = byFamily.get(family);
   assert.ok(prompt, `Audit row does not resolve to an active prompt: ${family}`);
   assert.ok(!audited.has(family), `Duplicate audit row: ${family}`);
@@ -74,7 +77,7 @@ for (const line of fs.readFileSync(new URL("answer-probes.txt", import.meta.url)
     if (result.matched) failures.push({ id: prompt.id, type: "reject", raw, actual: result.canonical });
   }
 }
-assert.equal(audited.size, PROMPTS.length, "every active prompt has independently authored acceptance and rejection probes");
+assert.equal(audited.size, PROMPTS.length, "every active prompt has acceptance and rejection probes");
 if (reporting) {
   console.log(JSON.stringify({ prompts: audited.size, acceptedProbes, rejectedProbes, failures }));
   process.exit(0);

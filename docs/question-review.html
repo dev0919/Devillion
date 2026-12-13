@@ -1,0 +1,383 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Techillion · Question review</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f4ec;color:#102f32;font:16px/1.5 system-ui;margin:0}main,nav{max-width:880px;margin:auto;padding:20px}header{background:#083b3e;color:white;padding:26px 0 12px}h1{font: bold clamp(34px,6vw,60px)/1.05 Georgia;margin:16px 0}p{max-width:680px}small,b{font:bold 12px monospace;letter-spacing:.06em}header small{color:#a0ead5}nav,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}aside{position:sticky;top:0;background:#f5f4ec;border-bottom:1px solid #cad4cc}button,select{font:inherit;color:inherit;background:white;border:1px solid #b5c9c4;border-radius:8px;padding:7px 12px;cursor:pointer}button:hover,button[aria-pressed=true],#save{background:#075953;color:white}#progress{margin-right:auto}article{padding:24px;background:white;border:1px solid #d7ded6;border-radius:14px;margin:0 0 15px}h2{font: bold 25px/1.24 Georgia;margin:12px 0}summary,a,b{color:#086558}summary{cursor:pointer;margin:16px 0}details{margin-bottom:20px}input{min-width:120px;flex:1;padding:9px;border:0;border-bottom:1px solid #b5c9c4;font:inherit}em{font:12px monospace;color:#98510e}#list{padding-top:16px}@media(max-width:560px){nav{padding:10px}button,select{font-size:14px;padding:7px}article{padding:16px}input{flex-basis:100%}}
+</style><header><main><small>TECHILLION / EDITORIAL REVIEW 01</small><h1>Would you play this?</h1><p>Seven sample days and one spare question. Try to think of three answers in five seconds before opening the examples.</p><p>These are drafts. The examples and research links are starting points. A full check for 30 distinct answers per question is still pending.</p></main></header>
+<aside><nav><span id=progress></span><select id=day aria-label="Day"><option value="">All days</option></select><select id=filter aria-label="Verdict"><option>All</option><option>Unrated</option><option>Keep</option><option>Rewrite</option><option>Drop</option></select><button id=save>Export votes</button></nav></aside>
+<main id=list></main>
+<script>
+const data=[
+ [
+  "The group chat needs a meme of an animal judging you. Who’s going in?",
+  "Any named animal meme or recognizable animal meme template. The expression is up to you.",
+  "Doge, Grumpy Cat, Cheems",
+  "Polite Cat",
+  "knowyourmeme.com/memes/staring-animals"
+ ],
+ [
+  "The bell rings in the computer lab. Which Flash game gets one last round?",
+  "A specific game with a playable Flash release. Browser portals don’t count.",
+  "Happy Wheels, Club Penguin, Bloons",
+  "The World’s Hardest Game",
+  "flashpointarchive.org"
+ ],
+ [
+  "Your headphones snag a door handle. What gadget just flew out of your pocket?",
+  "A portable device model with a built-in 3.5 mm headphone jack. No adapters.",
+  "iPhone 6, iPod classic, Nintendo Switch",
+  "SanDisk Sansa Clip+",
+  "www.ifixit.com/Device/Phone"
+ ],
+ [
+  "Your breakup text needs a chorus. Which AI could sing it?",
+  "A tool or model that generates sung vocals from supplied lyrics. Instrumentals alone don’t count.",
+  "Suno, Udio, Eleven Music",
+  "ACE-Step",
+  "github.com/mahseema/awesome-ai-tools"
+ ],
+ [
+  "You backed it before it was cool. What product got funded on Kickstarter?",
+  "A named project that reached its funding goal. It didn’t have to ship.",
+  "Pebble, Oculus Rift, Exploding Kittens",
+  "The Coolest Cooler",
+  "www.kickstarter.com/discover/most-funded"
+ ],
+ [
+  "You’re stuck in traffic. Which video game lets you steal a car instead?",
+  "A title where the player can take a car from an NPC during gameplay.",
+  "GTA V, GTA San Andreas, Saints Row 2",
+  "Sleeping Dogs",
+  "www.mobygames.com/"
+ ],
+ [
+  "The emoji keyboard is catering your birthday. What’s on the menu?",
+  "Name a food or drink with its own Unicode emoji. Ingredients count.",
+  "Pizza, cake, bubble tea",
+  "Mooncake",
+  "emojipedia.org/food-drink"
+ ],
+ [
+  "Three seconds into a song, everyone starts dancing. Which viral dance is it?",
+  "A named dance trend or challenge documented with a specific track. Accept the song too.",
+  "Gangnam Style, Harlem Shake, In My Feelings",
+  "Juju on That Beat",
+  "knowyourmeme.com/"
+ ],
+ [
+  "Your computer is from 2005. Which site are you trusting with your photos?",
+  "A website that let ordinary users upload and share photos by the end of 2005.",
+  "Flickr, Photobucket, Myspace",
+  "ImageShack",
+  "en.wikipedia.org/wiki/List_of_image-sharing_websites"
+ ],
+ [
+  "The Wi-Fi died. Which game on your phone still works?",
+  "A specific mobile title with an offline playable mode after installation. Count discontinued versions.",
+  "Subway Surfers, Minecraft, Candy Crush Saga",
+  "Alto’s Odyssey",
+  "play.google.com/store/games"
+ ],
+ [
+  "Your AI assistant needs a body. Which real robot could lend it one?",
+  "A named physical humanoid robot demonstrated publicly, including research prototypes.",
+  "Optimus, Atlas, Sophia",
+  "ASIMO",
+  "spectrum.ieee.org/robots"
+ ],
+ [
+  "Which company paid real money for a video game studio?",
+  "Name the buyer in a completed studio acquisition. Buying a game licence alone doesn’t count.",
+  "Microsoft, Sony, Electronic Arts",
+  "Embracer Group",
+  "en.wikipedia.org/wiki/List_of_most_expensive_video_game_acquisitions"
+ ],
+ [
+  "Pick a video game character who could show up at the Olympics.",
+  "A playable character in an officially licensed Olympic video game, including Mario & Sonic titles.",
+  "Mario, Sonic, Luigi",
+  "Waluigi",
+  "www.mariowiki.com/Mario_%26_Sonic_(series)"
+ ],
+ [
+  "You have to wear a website address on your jersey. What can go after the final dot?",
+  "A delegated top-level domain. Country codes and brand endings count.",
+  ".com, .in, .ai",
+  ".ninja",
+  "www.iana.org/domains/root/db"
+ ],
+ [
+  "Which song could you send as a link and have it count as a meme?",
+  "A song with a documented internet meme built around its recording or video. No view-count cutoff.",
+  "Never Gonna Give You Up, Friday, Baby Shark",
+  "Tunak Tunak Tun",
+  "knowyourmeme.com/"
+ ],
+ [
+  "Your old phone has a keypad. Which game is eating your battery?",
+  "A game released for a keypad phone, including Java ME and preinstalled games.",
+  "Snake, Bounce, Tetris",
+  "Diamond Rush",
+  "www.mobygames.com/platform/j2me/"
+ ],
+ [
+  "You accidentally sent “love you” to your boss. Where can you unsend it?",
+  "A messaging service that has let the sender remove a message for recipients, even within a time limit.",
+  "WhatsApp, Instagram, Telegram",
+  "Viber",
+  "faq.whatsapp.com/"
+ ],
+ [
+  "You get one fictional AI as a roommate. Who gets the spare key?",
+  "A named fictional AI from a film, series, book or game. Software-only characters count.",
+  "JARVIS, HAL 9000, GLaDOS",
+  "Holly from Red Dwarf",
+  "en.wikipedia.org/wiki/List_of_fictional_computers"
+ ],
+ [
+  "Which startup became a cautionary tale after shutting down?",
+  "A venture-backed company that ceased its original operations. Name the company, not a discontinued feature.",
+  "Theranos, Quibi, FTX",
+  "Juicero",
+  "www.failory.com/cemetery"
+ ],
+ [
+  "Which movie could you watch after beating the game it’s based on?",
+  "A released feature film adapted from a video game franchise. Animation counts.",
+  "Sonic the Hedgehog, The Super Mario Bros. Movie, A Minecraft Movie",
+  "Werewolves Within",
+  "en.wikipedia.org/wiki/List_of_films_based_on_video_games"
+ ],
+ [
+  "Your entire desk setup has to be named after animals. What do you buy?",
+  "A consumer electronics product or accessory with an animal in its public name, including the brand. Include the brand if ambiguous.",
+  "Razer Viper, Turtle Beach Stealth 600, Razer BlackWidow",
+  "Razer Basilisk",
+  "www.razer.com/pc/gaming-mice"
+ ],
+ [
+  "Which game did Google let you play instead of getting work done?",
+  "A playable Google Doodle. Name the game or the occasion it celebrated. Search widgets are separate.",
+  "Pac-Man, Cricket, Halloween 2016",
+  "Coding for Carrots",
+  "doodles.google/search/?form_tags=interactive"
+ ],
+ [
+  "It’s 2012 and you need a new profile picture. Where could you post it?",
+  "A social platform with user profiles and custom profile photos by December 2012.",
+  "Facebook, Twitter, Instagram",
+  "Orkut",
+  "en.wikipedia.org/wiki/List_of_social_platforms_with_at_least_100_million_active_users"
+ ],
+ [
+  "Which app lets you send money by scanning a QR code in India?",
+  "An app supporting UPI merchant QR payments. Past and current participants count.",
+  "PhonePe, Paytm, Google Pay",
+  "BHIM",
+  "www.npci.org.in/what-we-do/upi/3rd-party-apps"
+ ],
+ [
+  "Your selfie needs to look like a comic book cover. What AI tool could transform it?",
+  "A tool that accepts an existing image and can restyle it with generative AI.",
+  "ChatGPT, Midjourney, Adobe Firefly",
+  "ComfyUI",
+  "github.com/mahseema/awesome-ai-tools"
+ ],
+ [
+  "Which brand has paid for a Super Bowl ad to sell you tech?",
+  "A tech company or online service advertised during a US Super Bowl broadcast. Name the brand.",
+  "Apple, Google, Amazon",
+  "Pets.com",
+  "www.superbowl-ads.com/"
+ ],
+ [
+  "You’ve got one couch and two controllers. What are you playing?",
+  "A game with simultaneous local multiplayer on one screen or split screen. Give the title.",
+  "Mario Kart 8 Deluxe, It Takes Two, Minecraft",
+  "Lovers in a Dangerous Spacetime",
+  "www.co-optimus.com/"
+ ],
+ [
+  "You’re ordering lunch from the Pokédex. Which Pokémon is based on food?",
+  "A Pokémon explicitly based on a food, fruit, vegetable or prepared drink. No ordinary animals. Species name only.",
+  "Vanillite, Alcremie, Applin",
+  "Poltchageist",
+  "www.pokemon.com/us/pokedex"
+ ],
+ [
+  "Who could invite ten million YouTube subscribers to a party?",
+  "A YouTube channel that reached ten million subscribers. Use the channel name. Physical award not required.",
+  "MrBeast, T-Series, PewDiePie",
+  "Kurzgesagt",
+  "support.google.com/youtube/answer/7682560"
+ ],
+ [
+  "Which app has had an entire country tell it to leave?",
+  "A named app or online service subject to a documented nationwide government block, even temporarily.",
+  "TikTok, PUBG Mobile, Instagram",
+  "CamScanner",
+  "www.pib.gov.in/PressReleasePage.aspx?PRID=1635206"
+ ],
+ [
+  "You have one cable and it’s USB-C. What can you charge?",
+  "A named consumer device model with a USB-C charging port. No adapters or charging cases unless named.",
+  "Nintendo Switch, iPhone 15, Steam Deck",
+  "Playdate",
+  "www.ifixit.com/"
+ ],
+ [
+  "Your voice is gone. Which AI could read your speech aloud?",
+  "A text-to-speech product or model that generates spoken audio from typed words.",
+  "ElevenLabs, Google Cloud Text-to-Speech, Amazon Polly",
+  "Kokoro",
+  "huggingface.co/models?pipeline_tag=text-to-speech"
+ ],
+ [
+  "Which company could send two founders to a startup reunion?",
+  "Name a company started by at least two credited founders. One company name is enough.",
+  "Apple, Microsoft, Airbnb",
+  "Reddit",
+  "www.ycombinator.com/companies"
+ ],
+ [
+  "The villain gets the controller. Which game lets you play as the usual bad guy?",
+  "A title where a named franchise antagonist is playable, including multiplayer or bonus modes.",
+  "Mario Kart 8 Deluxe, Super Smash Bros. Ultimate, LEGO Star Wars: The Complete Saga",
+  "Crash Team Racing",
+  "www.mobygames.com/"
+ ],
+ [
+  "Which everyday English word doubles as an app name?",
+  "A single English dictionary word used as an app’s full name. Proper nouns alone don’t count.",
+  "Slack, Signal, Notion",
+  "Bear",
+  "www.merriam-webster.com/"
+ ],
+ [
+  "Which meme could you recognize even with the caption cropped out?",
+  "A named application with a native Windows XP release. Include built-in programs, exclude games.",
+  "MS Paint, Windows Media Player, MSN Messenger",
+  "Winamp",
+  "archive.org/details/software"
+ ],
+ [
+  "What name did you see on a CD you installed on the family computer?",
+  "A named consumer software product or game distributed on CD-ROM. A web download alone doesn’t count.",
+  "The Sims, Microsoft Office 97, Age of Empires",
+  "Encarta 95",
+  "archive.org/details/cd-roms"
+ ],
+ [
+  "Your phone has 1% battery. Which feature can you switch off to make it last?",
+  "Name a built-in user-toggleable phone feature that consumes power. No app names or vague tips.",
+  "Bluetooth, Wi-Fi, mobile data",
+  "Always-on display",
+  "support.google.com/android/answer/7664692"
+ ],
+ [
+  "You’re hiring an AI intern who works inside a spreadsheet. What could you install?",
+  "An AI feature or add-on that works directly inside a spreadsheet application. Uploading a CSV elsewhere doesn’t count.",
+  "Microsoft Copilot, Gemini, GPT for Sheets",
+  "Numerous.ai",
+  "workspace.google.com/marketplace"
+ ],
+ [
+  "Which Indian startup made it to the stock market?",
+  "A company founded in India since 2000 that completed an IPO. Accept the consumer brand or listed company.",
+  "Zomato, Nykaa, Paytm",
+  "EaseMyTrip",
+  "www.nseindia.com/market-data/all-upcoming-issues-ipo"
+ ],
+ [
+  "Which game lets you ignore the main quest and go fishing?",
+  "A title with an interactive fishing mechanic. A main quest is optional.",
+  "Minecraft, Stardew Valley, Animal Crossing: New Horizons",
+  "Hades",
+  "www.mobygames.com/"
+ ],
+ [
+  "A time traveller opens your laptop. Which keyboard key would confuse them?",
+  "Name a labelled key found on a physical PC or Mac keyboard. Only non-letter, non-number keys count.",
+  "Escape, Enter, Shift",
+  "Scroll Lock",
+  "developer.mozilla.org/en-US/docs/Web/API/UI_Events/Keyboard_event_key_values"
+ ],
+ [
+  "Which viral challenge could your entire group chat recognize?",
+  "A named viral participation challenge documented online. No need to actually attempt it.",
+  "Ice Bucket Challenge, Mannequin Challenge, Bottle Flip Challenge",
+  "Pillow Challenge",
+  "knowyourmeme.com/"
+ ],
+ [
+  "You’re allowed one website from the ’90s. Which one do you bring back?",
+  "A site that was publicly accessible before January 2000. Sites still online count.",
+  "Yahoo, Amazon, Google",
+  "GeoCities",
+  "en.wikipedia.org/wiki/List_of_websites_founded_before_1995"
+ ],
+ [
+  "You can only keep one app with a streak counter. Which survives?",
+  "An app with a built-in count of consecutive days or weeks of activity. Third-party integrations don’t count.",
+  "Duolingo, Snapchat, Reddit",
+  "Finch",
+  "blog.duolingo.com/how-duolingo-streak-builds-habit/"
+ ],
+ [
+  "You’re making an AI film with no actors. Who could supply a talking presenter?",
+  "A tool that generates a speaking avatar from text or audio. Voice-only tools don’t count.",
+  "HeyGen, Synthesia, D-ID",
+  "Colossyan",
+  "github.com/mahseema/awesome-ai-tools"
+ ],
+ [
+  "Which online product used to go by a completely different name?",
+  "Name either side of a documented public rebrand. Internal code names don’t count.",
+  "Twitter → X, Square Cash → Cash App, Google Bard → Gemini",
+  "TransferWise → Wise",
+  "en.wikipedia.org/wiki/List_of_company_name_changes"
+ ],
+ [
+  "Game over. Which game actually counts how many lives you have left?",
+  "A specific game that tracks a finite number of lives. A health bar alone doesn’t qualify.",
+  "Super Mario Bros., Pac-Man, Sonic the Hedgehog",
+  "Contra",
+  "www.mobygames.com/"
+ ],
+ [
+  "Which real city could you visit without leaving a video game?",
+  "Name a real city depicted as a playable location under its real name. Fictional stand-ins don’t count.",
+  "London, Tokyo, New York City",
+  "Florence",
+  "www.mobygames.com/"
+ ],
+ [
+  "Who has played a concert inside a video game?",
+  "A credited artist with an official in-game concert or avatar performance. Soundtrack appearances alone don’t count.",
+  "Travis Scott, Ariana Grande, Marshmello",
+  "Lil Nas X",
+  "www.fortnite.com/news"
+ ]
+];
+const categories=['Internet culture','Nostalgia','Everyday tech','AI','Business','Gaming','Wildcard'];
+const check=new Set([4,6,13,17,21,28,38,39,40,43,45,46,50]);
+const key='techillion-review-01', $=id=>document.getElementById(id);
+let votes={};try{votes=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
+for(let i=1;i<=8;i++)$('day').add(new Option(i===8?'Spare':'Day '+i,i));
+function persist(){try{localStorage.setItem(key,JSON.stringify(votes))}catch{$('progress').textContent='Export to save'}}
+function render(){
+ $('progress').textContent=Object.values(votes).filter(v=>v.vote).length+' / 50 rated';
+ $('list').replaceChildren();
+ data.forEach(([q,rule,e,r,link],i)=>{
+ const n=i+1,d=Math.floor(i/7)+1,v=votes[n]||{},f=$('filter').value;
+ if(($('day').value&&+$('day').value!==d)||(f!=='All'&&f!==(v.vote||'Unrated')))return;
+ const card=document.createElement('article');
+ card.innerHTML='<b>'+String(n).padStart(2,'0')+' / '+(n===50?'Spare':'Day '+d+' · '+categories[i%7])+'</b> '+(check.has(n)?'<em>Check answer range</em>':'')+'<h2>'+q+'</h2><details><summary>Show answers and scoring rule</summary><p>'+rule+'</p><p><strong>First guesses</strong> · '+e+'<br><strong>Deep cut</strong> · '+r+'</p><a target="_blank" rel="noopener" href="https://'+link+'">Research lead ↗ '+link.split('/')[0]+'</a></details><footer></footer>';
+ const bar=card.querySelector('footer');
+ for(const tag of ['Keep','Rewrite','Drop']){
+ const btn=document.createElement('button');btn.textContent=tag;btn.setAttribute('aria-pressed',v.vote===tag);
+ btn.onclick=()=>{votes[n]={...v,vote:v.vote===tag?'':tag};persist();render()};bar.append(btn)}
+ const input=document.createElement('input');input.placeholder='Suggested change…';input.value=v.note||'';input.oninput=()=>{v.note=input.value;votes[n]=v;persist()};bar.append(input);$('list').append(card)
+ });if(!$('list').children.length)$('list').textContent='No questions match this filter.'
+}
+$('day').onchange=$('filter').onchange=render;
+$('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data.map(([question],i)=>({id:i+1,question,...votes[i+1]})),null,2)],{type:'application/json'}));a.download='techillion-votes.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};render()
+</script></html>

@@ -7,7 +7,16 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "smoke": "python3 scripts/smoke.py"
+    "graph:review": "node scripts/graph/discover.mjs",
+    "graph:check": "node scripts/graph/test.mjs",
+    "graph:candidate": "node scripts/graph/compile.mjs",
+    "smoke": "python3 scripts/smoke.py",
+    "editorial": "node scripts/editorial/server.mjs",
+    "editorial:check": "node scripts/editorial/check.mjs",
+    "pitch": "node scripts/editorial/pitch/server.mjs",
+    "discover": "python3 scripts/discovery/collect.py",
+    "discovery": "python3 scripts/discovery/desk.py",
+    "pitch:tech": "node scripts/editorial/pitch/server.mjs --tech"
   },
   "dependencies": {
     "next": "16.4.6",

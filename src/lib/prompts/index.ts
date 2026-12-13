@@ -1,3 +1,6 @@
+import { graphPrompts } from "./graph-v2";
+import { graphPrompts as archivedGraph } from "./graph-v1";
+import { monthPrompts, retiredCharts } from "./month";
 import type { Prompt } from "./types";
 import { programming } from "./programming";
 import { internet } from "./internet";
@@ -16,7 +19,7 @@ import { programmingBank } from "./sets/programming";
 import { securityBank } from "./sets/security";
 import { startupBank } from "./sets/startups";
 import { expandAuditedPrompt } from "./answer-expansions";
-import { broadPrompts, historicalBroadPrompts } from "../knowledge";
+import { archivedPhonePrompts, broadPrompts, historicalBroadPrompts } from "../knowledge";
 
 export { CATEGORIES, type CategoryId, type Prompt, type AnswerSpec } from "./types";
 
@@ -127,7 +130,8 @@ const specialistPrompts: Prompt[] = [
   ...securityBank,
 ].map(expandAuditedPrompt);
 
-export const PROMPTS: Prompt[] = [...broadPrompts, ...specialistPrompts];
+
+export const PROMPTS: Prompt[] = [...broadPrompts, ...monthPrompts, ...graphPrompts, ...specialistPrompts];
 
 // The daily dive is made of concrete names players can reasonably type:
 // products, services, companies, people, commands, and physical devices.
@@ -265,6 +269,11 @@ export const DAILY_PACK_REASONS: Record<string, string> = {
   "startups-early-ai-company-2026-v1": "date-sensitive research-history prompt",
 };
 
+// These are still addressable in published games and specialist packs.
+export const formerDaily = monthPrompts.filter(p =>
+  /^month-sales-(ps3|x360|ps4|xone|2600|wiiu|xb)-v1$/.test(p.id));
+for (const p of formerDaily) DAILY_PACK_REASONS[p.id] = "Platform sales variants moved to the gaming pack";
+
 for (const id of Object.keys(DAILY_PACK_REASONS)) packOnlyFromDaily.add(id);
 for (const prompt of specialistPrompts) {
   packOnlyFromDaily.add(prompt.id);
@@ -296,7 +305,10 @@ export function promptPackReason(prompt: Prompt): string | null {
 // Saved dives and archives retain their original prompt IDs and answer sets.
 const allPrompts: Prompt[] = [
   ...PROMPTS,
+  ...archivedGraph,
+  ...retiredCharts,
   ...historicalBroadPrompts,
+  ...archivedPhonePrompts,
   ...culture.filter((legacyPrompt) => !PROMPTS.some(({ id }) => id === legacyPrompt.id)),
   ...practical,
   ...programming,

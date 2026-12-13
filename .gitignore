@@ -18,3 +18,7 @@ data/
 .vercel
 .env*
 !.env.example
+/scripts/graph/candidate.ts.txt
+/docs/tech-graph.html
+
+__pycache__/

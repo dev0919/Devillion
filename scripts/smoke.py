@@ -7,6 +7,7 @@ Assumes a server is running (dev or production).
 import http.cookiejar
 import json
 from pathlib import Path
+import subprocess
 import sys
 import time
 import urllib.error
@@ -237,6 +238,15 @@ for source in sorted((Path(__file__).resolve().parents[1] / "src/lib/prompts/set
 
 RARE["Name a code editor or IDE with built-in AI."] = "Void"
 RARE["Name a platform where businesses can sell products online."] = "Saleor"
+
+# Daily prompts are versioned and may have been rewritten since the legacy sets.
+daily_key = subprocess.check_output([
+    "node", "--input-type=module", "-e",
+    "import {load} from './scripts/test-runtime.mjs';"
+    "const {DAILY_PROMPTS} = load('src/lib/prompts/index.ts');"
+    "console.log(JSON.stringify(Object.fromEntries(DAILY_PROMPTS.map(p => [p.text, p.reference]))));",
+], cwd=Path(__file__).resolve().parents[1])
+RARE.update(json.loads(daily_key))
 
 checks = 0
 

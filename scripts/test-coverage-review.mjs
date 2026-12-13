@@ -22,7 +22,7 @@ function load(file) {
 const { broadPrompts, historicalBroadPrompts, ELIGIBILITY_EDGES, TECH_ENTITIES } = load(path.resolve("src/lib/knowledge/index.ts"));
 const { COVERAGE_REVIEW } = load(path.resolve("src/lib/knowledge/coverage-review.ts"));
 const { scoreAnswer, suggestAnswer } = load(path.resolve("src/lib/scoring.ts"));
-const old = [...historicalBroadPrompts].sort((a, b) => a.id.localeCompare(b.id));
+const old = historicalBroadPrompts.filter((p) => /-2026-12-v[12]$/.test(p.id)).sort((a, b) => a.id.localeCompare(b.id));
 assert.equal(old.length, 37);
 assert.equal(createHash("sha256").update(JSON.stringify(old)).digest("hex"),
   "50d5b7106ac3b43ebe81b82993ed2562df2b6797da7df5d66c823aa7f8d77e6f",
@@ -71,7 +71,7 @@ let positives = 0, negatives = 0, additions = 0, inherited = 0;
 assert.equal(cases.length, 35);
 assert.equal(new Set(cases.map(([id]) => id)).size, 35);
 for (const [slug, accepts, rejects] of cases) {
-  const prompt = broadPrompts.find((item) => item.id === `everyday-${slug}-2026-12-v3`);
+  const prompt = historicalBroadPrompts.find((item) => item.id === `everyday-${slug}-2026-12-v3`);
   assert.ok(prompt, slug);
   for (const answer of accepts.split(";")) {
     assert.ok(scoreAnswer(prompt, answer).matched, `${slug}: omitted valid answer ${answer}`);
@@ -109,7 +109,7 @@ if (process.argv.includes("--inventory")) {
   console.log("\n| Question | Before | Now | New | Individually supported | Review focus |\n|---|---:|---:|---:|---:|---|");
   for (const [slug] of cases) {
     const previous = old.filter((p) => p.id.startsWith(`everyday-${slug}-2026-12-`)).at(-1);
-    const current = broadPrompts.find((p) => p.id === `everyday-${slug}-2026-12-v3`);
+    const current = historicalBroadPrompts.find((p) => p.id === `everyday-${slug}-2026-12-v3`);
     const priorIds = new Set(previous.answers.map((a) => a.entityId));
     const reviewed = ELIGIBILITY_EDGES.filter((e) => e.questionId === slug && e.evidence.length).length;
     console.log(`| ${slug} | ${previous.answers.length} | ${current.answers.length} | ${current.answers.filter((a) => !priorIds.has(a.entityId)).length} | ${reviewed} | ${COVERAGE_REVIEW[slug].focus} |`);
